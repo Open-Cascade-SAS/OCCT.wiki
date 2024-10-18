@@ -1275,7 +1275,6 @@ disp d_*
 
 <h4><a id="occt_draw_4_1_15">repaint, dflush</a></h4>
 
-
 Syntax:
 
 ~~~~{.php}
@@ -2424,7 +2423,6 @@ ivtkdump D:/ConeSnapshot.png rgb 768 768
 
 <h4><a id="occt_draw_4_6_10">ivtkbgcolor</a></h4>
 
-
 Syntax:
 ~~~~{.php}
 ivtkbgcolor r g b [r2 g2 b2]
@@ -2452,7 +2450,6 @@ This chapter contains a set of commands for Open CASCADE Technology Application 
 
 
 <h3><a id="occt_draw_5_1">Application commands</a></h3>
-
 
 <h4><a id="occt_draw_5_1_1">NewDocument</a></h4>
 
@@ -2808,7 +2805,6 @@ DumpDocument D
 
 <h3><a id="occt_draw_5_4">Data Framework commands</a></h3>
 
-
 <h4><a id="occt_draw_5_4_1">MakeDF</a></h4>
 
 Syntax:
@@ -2894,7 +2890,6 @@ XDumpDF D
 ~~~~
 
 <h3><a id="occt_draw_5_5">General attributes commands</a></h3>
-
 
 <h4><a id="occt_draw_5_5_1">SetInteger</a></h4>
 
@@ -3225,7 +3220,6 @@ GetShape2 D 0:2 b
 
 <h3><a id="occt_draw_5_6">Geometric attributes commands</a></h3>
 
-
 <h4><a id="occt_draw_5_6_1">SetPoint</a></h4>
 
 Syntax:
@@ -3407,7 +3401,6 @@ puts "Units=${units}"
 ~~~~
 
 <h3><a id="occt_draw_5_7">Tree attributes commands</a></h3>
-
 
 <h4><a id="occt_draw_5_7_1">RootNode</a></h4>
 
@@ -3604,7 +3597,6 @@ Moves to the next *Brother*. If there is none, goes up. This method is interesti
 
 
 <h3><a id="occt_draw_5_8">Standard presentation commands</a></h3>
-
 
 <h4><a id="occt_draw_5_8_1">AISInitViewer</a></h4>
 
@@ -4499,7 +4491,6 @@ Modifications for bspline:
 
 <h4><a id="occt_draw_6_4_1">reverse, ureverse, vreverse</a></h4>
 
-
 Syntax:
 ~~~~{.php}
 reverse curvename 
@@ -5074,7 +5065,6 @@ Let us pick points and they will be fitted
 ~~~~
 
 <h4><a id="occt_draw_6_8_2">surfapp, grilapp, surfint</a></h4>
-
 
 Syntax:
 ~~~~{.php}
@@ -9850,8 +9840,6 @@ XShapeVolume a 0
 
 <h2><a id="occt_draw_9">Shape Healing commands</a></h2>
 
-
-
 <h3><a id="occt_draw_9_1">General commands </a></h3>
 
 <h4><a id="occt_draw_9_1_1">bsplres</a></h4>
@@ -10344,7 +10332,6 @@ DT_ToBspl res sh
 ~~~~
 
 <h2><a id="occt_draw_10">Performance evaluation commands</a></h2>
-
 
 <h3><a id="occt_draw_10_1">VDrawSphere</a></h3>
 
@@ -10880,7 +10867,6 @@ mdist
 
 <h2><a id="occt_draw_13">Inspector commands</a></h2>
 
-
 This section describes commands that make possible to use Inspector.
 
 <h3><a id="occt_draw_13_1">tinspector</a></h3>
@@ -10960,7 +10946,6 @@ tinspector -update -select box_1
 
 
 <h2><a id="occt_draw_11">Extending Test Harness with custom commands</a></h2>
-
 
 The following chapters explain how to extend Test Harness with custom commands and how to activate them using a plug-in mechanism. 
 

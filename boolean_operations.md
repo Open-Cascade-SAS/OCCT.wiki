@@ -509,6 +509,7 @@ The information about common block is stored in objects of type *BOPDS_CommonBlo
 
 
 <h3><a id="specification__boolean_4_5">Points and Curves</a></h3>
+
 The information about intersection point is stored in objects of type *BOPDS_Point*. 
 
 | Name	| Contents |
@@ -528,6 +529,7 @@ The information about intersection curve is stored in objects of type *BOPDS_Cur
 | *myBox* | The bounding box of the curve (in terms of *Bnd_Box* ) |
 
 <h3><a id="specification__boolean_4_6">FaceInfo</a></h3>
+
 The information about *FaceInfo* is stored in a structure *BOPDS_FaceInfo*. 
 The structure *BOPDS_FaceInfo* has the following contents.
 
@@ -546,6 +548,7 @@ The objects of type *BOPDS_FaceInfo* are stored in one container of array type. 
 <h2><a id="specification__boolean_root_classes">Root Classes</a></h2>
 
 <h3><a id="specification__boolean_root_classes_1">Class BOPAlgo_Options</a></h3>
+
 The class *BOPAlgo_Options* provides the following options for the algorithms:
 * Set the appropriate memory allocator;
 * Check the presence of the Errors and Warnings;
@@ -579,6 +582,7 @@ IP is implemented in the class *BOPAlgo_PaveFiller*.
 The description provided in the next paragraphs is coherent with the implementation of the method *BOPAlgo_PaveFiller::Perform()*.
 
 <h3><a id="specification__boolean_5_1">Initialization</a></h3>
+
 The input data for the step is the Arguments. The description of initialization step is shown in the Table.
 
 | No	| Contents |	Implementation |
@@ -627,6 +631,7 @@ The input data for this step is the DS after computing Vertex/Vertex interferenc
 | 6	| Append Vertex/Edge interferences in DS | *BOPDS_DS::AddInterf()* |
 
 <h3><a id="specification__boolean_5_4">Update Pave Blocks</a></h3>
+
 The input data for this step is the DS after computing Vertex/Edge Interferences.
 
 | No | Contents | Implementation | 
@@ -671,6 +676,7 @@ The input data for this step is the DS after computing Edge/Edge interferences.
 | 5	| Repeat steps 2-4 for each new vertex *VNXi (i=1, 2…,NbVNX),* where *NbVNX* is the number of vertices. | *BOPAlgo_PaveFiller::TreatVerticesEE()* |
 
 <h3><a id="specification__boolean_5_7">Compute Edge/Face Interferences</a></h3>
+
 The input data for this step is the DS after computing Vertex/Face Interferences. 
 
 | No | Contents	| Implementation |
@@ -729,6 +735,7 @@ The input data for this step is the DS after computing Face/Face interferences.
 | 4	| Update face info (sections about pave blocks and vertices) | *BOPAlgo_PaveFiller::PerformFF()* |
 
 <h3><a id="specification__boolean_5_11">Build P-Curves</a></h3>
+
 The input data for this step is the DS after building section edges.
 
 | No | Contents	| Implementation |
@@ -737,6 +744,7 @@ The input data for this step is the DS after building section edges.
 | 2	| For each pave block that is common for faces *nFi* and *nFj* build p-Curves on *nFi* and *nFj*. |	*BOPAlgo_PaveFiller::MakePCurves()* |
 
 <h3><a id="specification__boolean_5_12">Process Degenerated Edges</a></h3>
+
 The input data for this step is the DS  after building P-curves.
 
 | No | Contents | Implementation |
@@ -767,7 +775,9 @@ The class *BOPAlgo_BuilderShape* provides the interface for algorithms that have
 * History information (in terms of <i>\::Generated(), \::Modified()</i> and <i>\::IsDeleted()).</i>
 
 <h2><a id="specification__boolean_7">General Fuse Algorithm</a></h2>
+
 <h3><a id="specification__boolean_7_1">Arguments</a></h3>
+
 The arguments of the algorithm are shapes (in terms of *TopoDS_Shape*). The main requirements for the arguments are described in [Data Structure](#specification__boolean_4) chapter.
 
 <h3><a id="specification__boolean_7_2">Results</a></h3>
@@ -1108,9 +1118,11 @@ The example of chains of same domain faces is given in the image:
 * The pairs produce the three chains: <i>(F11, F21), (F22, F31)</i> and <i>(F41, F51, F6)</i>.
 
 <h4><a id="specification__boolean_7_4_10">Build Result of Type Face</a></h4>
+
 This step is the same as [Building Result of Type Vertex](#specification__boolean_7_4_4) but for the type *Face*.
 
 <h4><a id="specification__boolean_7_4_11">Build Images for Shells</a></h4>
+
 The input data for this step is:
 * *BOPAlgo_Builder* object  after building result of type face;
 * *Original Shape* -- a Shell;
@@ -1119,6 +1131,7 @@ The input data for this step is:
 The procedure is the same as for building images for wires. 
 
 <h4><a id="specification__boolean_7_4_12">Build Result of Type Shell</a></h4>
+
 This step is the same as [Building Result of Type Vertex](#specification__boolean_7_4_4) but for the type *Shell*.
 
 <h4><a id="specification__boolean_7_4_13">Build Images for Solids</a></h4>
@@ -1137,6 +1150,7 @@ The following procedure is executed for all interfered DS shapes *Si* of type *S
 | 6	| Add internal vertices to split solids	| *BOPAlgo_Builder::FillInternalShapes()* |
 
 <h4><a id="specification__boolean_7_4_14">Build Result of Type Solid</a></h4>
+
 This step is the same as [Building Result of Type Vertex](#specification__boolean_7_4_4), but for the type Solid.
 
 <h4><a id="specification__boolean_7_4_15">Build Images for Type CompSolid</a></h4>
@@ -1149,9 +1163,11 @@ The input data for this step is:
 The procedure is the same as for building images for wires. 
 
 <h4><a id="specification__boolean_7_4_16">Build Result of Type Compsolid</a></h4>
+
 This step is the same as [Building Result of Type Vertex](#specification__boolean_7_4_4), but for the type Compsolid.
 
 <h4><a id="specification__boolean_7_4_17">Build Images for Compounds</a></h4>
+
 The input data for this step is as follows:
 * *BOPAlgo_Builder* object after building results of type *compsolid*;
 * *Original Shape* -- a Compound;
@@ -1164,6 +1180,7 @@ The procedure is the same as for building images for wires.
 This step is the same as [Building Result of Type Vertex](#specification__boolean_7_4_4), but for the type Compound.
 
 <h4><a id="specification__boolean_7_4_19">Post-Processing</a></h4>
+
 The purpose of the step is to correct tolerances of the result to provide its validity in terms of *BRepCheck_Analyzer.*
 
 The input data for this step is a *BOPAlgo_Builder* object after building result of type compound.
@@ -1918,6 +1935,7 @@ This is explained by non-manifold nature of open solids: in some cases classific
 The arguments of BOA are shapes in terms of *TopoDS_Shape*. The main requirements for the arguments are described in the Algorithms.
 
 <h3><a id="specification__boolean_10a_2">Results and general rules</a></h3>
+
 * The result of Section operation is a compound. Each sub-shape of the compound has shared sub-shapes in accordance with interferences between the arguments. 
 * The result of Section operation contains shapes that have dimension that is  less then 2 i.e. vertices and edges. 
 * The result of Section operation contains standalone vertices if these vertices do not belong to the edges of the result.
@@ -1949,6 +1967,7 @@ The result of *Section* operation is the compound that contains vertex *V1*.
 <img src="images/boolean_image083.png" alt="" width="230">
 
 <h4><a id="specification__boolean_10a_3_3">Case 1: Case 2: A Vertex and a Face</a></h4>
+
  
 Let us consider vertex *V1* and face *F2*, that intersect in a 3D point:
 
@@ -2504,6 +2523,7 @@ The face *F* has been obtained by revolution of edge *E* around line *L*.
 In spite of the fact that face *F* is valid (in terms of *BRepCheck_Analyzer*) it is a self-interfered shape and cannot be used as the argument of the Algorithms.
 
 <h4><a id="specification__boolean_10_1_4">Self-interferences due to tolerances</a></h4>
+
 #### Example 1: Non-closed Edge
 
 Let us consider edge *E* based on a non-closed circle. <img src="images/operations_image040.png" alt="Edge based on a non-closed circle" width="230">
@@ -2524,6 +2544,7 @@ The value of  tolerance Tol(V)= 50.000075982061.
 In spite of the fact that solid *S* is valid in terms of *BRepCheck_Analyzer* it is a self-interfered shape because vertex *V* is interfered with a lot of sub-shapes from *S* without any topological connection with them. Thus solid *S* cannot be used as an argument of the Algorithms.
 
 <h4><a id="specification__boolean_10_1_5">Parametric representation</a></h4>
+
 The parameterization of some surfaces (cylinder, cone, surface of revolution) can be the cause of limitation.
 
 ####	Example 1: Cylindrical surface
@@ -2569,6 +2590,7 @@ The values of tolerances *Tol(V1)* and *Tol(V2)* are big enough to fix the gaps 
 
 
 <h3><a id="specification__boolean_11_1">Intersection problems</a></h3>
+
 <h4><a id="specification__boolean_11_1_1">Pure intersections and common zones </a></h4>
 
 #### Example: Intersecting Edges
@@ -2634,6 +2656,7 @@ The comments and recommendations are the same as for 1D case above.
 
 
 <h4><a id="specification__boolean_11_2_3">Acquired Self-interferences</a></h4>
+
 ####	Example 1: Vertex and edge
 
 Let us consider vertex *V1* and edge *E2*. 
@@ -2677,6 +2700,7 @@ With the Fuzzy option it is possible to get the expected result -- it is just ne
 Fuzzy option is included in interface of Intersection Part (class *BOPAlgo_PaveFiller*) and application programming interface (class  *BRepAlgoAPI_BooleanOperation*)
 
 <h4><a id="specification__boolean_11a_1_1">Examples</a></h4>
+
 The following examples demonstrate the advantages of usage Fuzzy option operations over the Basic Operations in typical situations.
 
 #### Case 1
@@ -2793,6 +2817,7 @@ bglue 1
 ~~~~
 
 <h4><a id="specification__boolean_11a_2_2">Examples</a></h4>
+
 #### Case1 - Fusing the 64 bspline boxes into one solid
 
 <img src="images/glue_options_image004.png" alt="BSpline Boxes with partial coincidence" width="240">
@@ -3159,6 +3184,7 @@ The package consists of the following classes:
 The detailed description of the classes can be found in the corresponding .hxx files. The examples are below in this chapter.
 
 <h3><a id="specification__boolean_11b_2">Package BOPTest</a></h3>
+
 The package *BOPTest* provides the usage of the Boolean Component on Tcl level. The method *BOPTest::APICommands* contains corresponding Tcl commands: 
 
 * *bapibuild* -- for General Fuse Operator;

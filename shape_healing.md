@@ -204,6 +204,7 @@ and you can also use classes for fixing specific types of sub-shapes such as sol
 For each type of sub-shapes there are specific types of fixing tools such as *ShapeFix_Solid, ShapeFix_Shell, ShapeFix_Face, ShapeFix_Wire,* etc.
 
 <h4><a id="occt_shg_2_2_1">Fixing sub-shapes</a></h4>
+
 If you want to make a fix on one sub-shape of a certain shape it is possible to take the following steps:
   * create a tool for a specified sub-shape type and initialize this tool by the sub-shape;
   * create a tool for rebuilding the shape and initialize it by the whole shape (section 5.1);
@@ -272,6 +273,7 @@ Modification history for the shape and its sub-shapes can be obtained from the t
 ~~~~
  
 <h4><a id="occt_shg_2_3_2">Flags Management</a></h4>
+
  
 The flags *Fix...Mode()* are used to control the execution of fixing procedures from the API fixing methods.
 By default, these flags have values equal to -1, this means that the corresponding procedure will either be called or not called, depending on the situation.
@@ -906,6 +908,7 @@ if (aCheckShell.HasFreeEdges())
 ~~~~
 
 <h3><a id="occt_shg_3_2">Analysis of shape properties</a></h3>
+
 <h4><a id="occt_shg_3_2_1">Analysis of tolerance on shape</a></h4>
 
 Class *ShapeAnalysis_ShapeTolerance* allows computing tolerances of the shape and its sub-shapes.
@@ -1518,6 +1521,7 @@ This method returns a new shape with all surfaces of linear extrusion, revolutio
 It uses the tool *ShapeCustom_ConvertToBSpline*.
 
 <h4><a id="occt_shg_4_4_6">Getting the history of modification of sub-shapes.</a></h4>
+
 If, in addition to the resulting shape, you want to get the history of modification of sub-shapes you should not use the package methods described above and should use your own code instead:
 1. Create a tool that is responsible for the necessary modification.
 2. Create the tool *BRepTools_Modifier* that performs a specified modification in the shape.

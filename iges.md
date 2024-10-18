@@ -27,7 +27,9 @@ All definitions in IGES  version 5.3 are recognized but only 3D geometric entiti
 [Shape Healing](shape_healing.md#occt_user_guides__shape_healing) toolkit provides tools to heal various problems, which may be encountered in translated shapes, and to make them valid in Open CASCADE. The Shape Healing is smoothly connected to IGES translator using the same API, only the names of API packages change.
 
 <h2><a id="occt_iges_2">Reading IGES</a></h2>
+
 <h3><a id="occt_iges_2_1">Procedure</a></h3>
+
 You can translate an  IGES file to an OCCT shape by following the steps below: 
   -# Load the file,
   -# Check file consistency,
@@ -35,7 +37,9 @@ You can translate an  IGES file to an OCCT shape by following the steps below:
   -# Perform the file translation,
   -# Fetch the results.
 <h3><a id="occt_iges_2_2">Domain covered</a></h3>
+
 <h4><a id="occt_iges_2_2_1">Translatable entities</a></h4>
+
 The types of IGES  entities, which can be translated, are: 
   * Points
   * Lines
@@ -49,13 +53,17 @@ The types of IGES  entities, which can be translated, are:
 **Note** that all non-millimeter  length unit values in the IGES file are converted to millimeters.
  
 <h4><a id="occt_iges_2_2_2">Attributes</a></h4>
+
 Entity attributes in the Directory Entry Section of the  IGES file (such as layers, colors and thickness) are translated to Open CASCADE  Technology using XDE. 
 <h4><a id="occt_iges_2_2_3">Administrative data</a></h4>
+
 Administrative data, in the Global Section of the IGES  file (such as the file name, the name of the author, the date and time a model  was created or last modified) is not translated to Open CASCADE Technology.  Administrative data can, however, be consulted in the IGES file. 
 
 
 <h3><a id="occt_iges_2_3">Description of the process</a></h3>
+
 <h4><a id="occt_iges_2_3_1">Loading the IGES file</a></h4>
+
 Before performing any  other operation, you have to load the file using the syntax below.
 
 ~~~~{.cpp}
@@ -65,6 +73,7 @@ IFSelect_ReturnStatus stat  = reader.ReadFile(“filename.igs”);
 The loading operation  only loads the IGES file into computer memory; it does not translate it. 
 
 <h4><a id="occt_iges_2_3_2">Checking the IGES file</a></h4>
+
 This step is not obligatory.  Check the loaded file with:
 
 ~~~~{.cpp}
@@ -90,9 +99,11 @@ Your analysis of the  file can be either message-oriented or entity-oriented. Ch
 * *EntitiesByItem*    gives the number of IGES entities with their  types, rank numbers and Directory Entry numbers per message. 
 
 <h4><a id="occt_iges_2_3_3">Setting translation parameters</a></h4>
+
 The following parameters can be used to translate an IGES  file to an OCCT shape. If you give a value that is not within the range of  possible values, it will be ignored. 
 
 <h4>read.iges.bspline.continuity</h4>
+
 manages the continuity of BSpline curves (IGES entities  106, 112 and 126) after translation to Open CASCADE Technology (Open CASCADE  Technology requires that the curves in a model be at least C1 continuous; no  such requirement is made by IGES).  
 * 0:    no change; the curves are taken as they are  in the IGES file. C0 entities of Open CASCADE Technology may be produced.  
 * 1:    if an IGES BSpline, Spline or CopiousData  curve is C0 continuous, it is broken down into pieces of C1 continuous *Geom_BSplineCurve*.  
@@ -115,6 +126,7 @@ This parameter does not change the continuity of curves  that are used in the co
 
 
 <h4>read.precision.mode</h4>
+
 reads the precision  value.  
 * File  (0)       the precision value is read in the IGES file header (default).  
 * User  (1)     the precision value is that of the read.precision.val parameter.  
@@ -133,6 +145,7 @@ if  (!Interface_Static::SetIVal ("read.precision.mode",1))
 Default value is  *File* (0).  
 
 <h4>read.precision.val</h4>
+
 User defined precision value. This parameter gives the precision for shape construction when the read.precision.mode parameter value is 1. By default it is 0.0001, but can be any real positive (non null) value.
 
 This value is in the  measurement unit defined in the IGES file header.  
@@ -155,6 +168,7 @@ The value given to  this parameter is a target value that is applied to *TopoDS_
 Value of tolerance used for computation is calculated by  multiplying the value of *read.precision.val* and the value of coefficient of  transfer from the file units to millimeters. 
 
 <h4>read.maxprecision.mode</h4>
+
 defines the mode of  applying the maximum allowed tolerance. Its possible values are:  
 
 * *Preferred(0)*           maximum  tolerance is used as a limit but sometimes it can be exceeded (currently, only  for deviation of a 3D curve of an edge from its pcurves and from vertices of  such edge) to ensure shape validity; 
@@ -174,6 +188,7 @@ if  (!Interface_Static::SetIVal ("read.maxprecision.mode",1))
 Default value is  *Preferred (0)*.  
 
 <h4>read.maxprecision.val</h4>
+
 defines the maximum  allowable tolerance (in internal units, which are specified in xstep.cascade.unit) of the shape.
 It should be not less than the basis  value of tolerance set in processor (either Resolution from the file or  *read.precision.val*).
 Actually, the maximum between *read.maxprecision.val* and  basis tolerance is used to define maximum allowed tolerance.  
@@ -191,6 +206,7 @@ if  (!Interface_Static::SetRVal ("read.maxprecision.val",0.1))
 Default value is 1.  
 
 <h4>read.stdsameparameter.mode</h4>
+
 defines the using of  *BRepLib\::SameParameter*. Its possible values are:  
 * 0 (Off) -- *BRepLib\::SameParameter* is not called,  
 * 1 (On) -- *BRepLib\::SameParameter* is called.  
@@ -209,6 +225,7 @@ if  (!Interface_Static::SetIVal ("read.stdsameparameter.mode",1))
 Default value is 0 (Off).  
 
 <h4>read.surfacecurve.mode</h4>
+
 preference for the  computation of curves in case of 2D/3D inconsistency in an entity which has  both 2D and 3D representations.  
 
 Here we are talking  about entity types 141 (Boundary), 142 (CurveOnSurface) and 508 (Loop). These  are entities representing a contour lying on a surface, which is translated to  a *TopoDS_Wire*, formed by *TopoDS_Edges*. Each *TopoDS_Edge* must have a 3D curve  and a 2D curve that reference the surface.  
@@ -252,6 +269,7 @@ if  (!Interface_Static::SetIVal ("read.surfacecurve.mode",3))
 Default value is  Default (0). 
 
 <h4>read.encoderegularity.angle</h4>
+
 This parameter is used within the *BRepLib::EncodeRegularity()*  function which is called for a shape read from an IGES or a STEP file at the  end of translation process. This function sets the regularity flag of an edge  in a shell when this edge is shared by two faces. This flag shows the  continuity, which these two faces are connected with at that edge.  
 
 Read this parameter  with:
@@ -268,6 +286,7 @@ if  (!Interface_Static::SetRVal ("read.encoderegularity.angle",0.1))
 Default value is 0.01.  
 
 <h4>read.iges.bspline.approxd1.mode</h4>
+
 This parameter is obsolete (it is rarely used in real  practice). If set to True, it affects the translation of bspline curves of  degree 1 from IGES: these curves (which geometrically are polylines) are split  by duplicated points, and the translator attempts to convert each of the  obtained parts to a bspline of a higher continuity.  
 
 Read this parameter with:
@@ -285,6 +304,7 @@ Default value is Off.
 
 
 <h4>read.iges.resource.name and read.iges.sequence</h4>
+
 These two parameters define the name of the resource file  and the name of the sequence of operators   (defined in that file) for Shape Processing, which is automatically performed  by the IGES   translator. The Shape Processing is a user-configurable step, which is  performed after   the translation and consists in application of a set of operators to a  resulting shape. This is   a very powerful tool allowing to customize the shape and to adapt it to the  needs of   a receiving application. By default, the sequence consists of a single operator  *ShapeFix* that calls Shape Healing from the IGES translator.  
 
 Find an example of the resource file for IGES (which  defines parameters corresponding to the sequence applied by default, i.e. if the resource file is  not found) in the Open CASCADE Technology sources by the path <i>%CASROOT%/src/XSTEPResource/IGES</i>. 
@@ -296,6 +316,7 @@ Default values:
 * read.iges.sequence -- FromIGES. 
 
 <h4>xstep.cascade.unit</h4>
+
 This parameter defines units to which a shape should be  converted when translated   from IGES or STEP to CASCADE. Normally it is MM; only those applications that   work internally in units other than MM should use this parameter.
   
 Default value is MM. 
@@ -348,6 +369,7 @@ faces =  Reader.GiveList(“xst-type(!=SurfaceOfRevolution)”);
 ~~~~
 
 <h4>List of predefined operators that can be used:</h4>
+
   * *xst-model-all* -- selects all entities. 
   * *xst-model-roots* -- selects all roots. 
   * *xst-transferrable-all* -- selects all translatable entities. 
@@ -369,6 +391,7 @@ faces =  Reader.GiveList(“xst-type(!=SurfaceOfRevolution)”);
   * *iges-basic-curves-3d* -- selects the same entities as iges-curves-3d.  Composite Curves are broken down into their components and the components are  selected. 
   
 <h4><a id="occt_iges_2_3_5">Performing the  IGES file translation</a></h4>
+
 Perform translation  according to what you want to translate:  
 1.  Translate an entity identified  by its rank with:
 
@@ -404,6 +427,7 @@ reader.TransferRoots(onlyvisible)
 ~~~~
 
 <h4><a id="occt_iges_2_3_6">Getting the  translation results</a></h4>
+
 Each successful  translation operation outputs one shape. A series of translations gives a  series of shapes.  
 Each time you invoke  *TransferEntity, Transfer* or *Transferlist*, their results are accumulated and  NbShapes increases. You can clear the results (Clear function) between two  translation operations, if you do not do this, the results from the next  translation will be added to the accumulation. *TransferRoots* operations  automatically clear all existing results before they start.
 
@@ -458,6 +482,7 @@ If *failsonly* is  *IFSelect_FailOnly*, only fail messages will be output, if it
 | 116: Point     | TopoDS_Vertex  | |
 
 <h4><a id="occt_iges_2_4_2">Curves</a></h4>
+
 Curves, which form the 2D of face boundaries, are translated  as *Geom2D_Curves* (Geom2D circles, etc.). 
 
 | IGES entity type | CASCADE shape | Comments |
@@ -476,6 +501,7 @@ Curves, which form the 2D of face boundaries, are translated  as *Geom2D_Curves*
 The type of OCCT shapes (either *TopDS_Edges* or  *TopoDS_Wires*) that result from the translation of IGES entities 106, 112 and  126 depends on the continuity of the curve in the IGES file and the value of  the *read.iges.bspline.continuity* translation parameter. 
 
 <h4><a id="occt_iges_2_4_3">Surfaces</a></h4>
+
 Translation of a surface outputs either a *TopoDS_Face* or a  *TopoDS_Shell*.  
 If a *TopoDS_Face* is output, its geometrical support is a  *Geom_Surface* and its outer and inner boundaries (if it has any) are  *TopoDS_Wires*. 
 
@@ -528,6 +554,7 @@ If a *TopoDS_Face* is output, its geometrical support is a  *Geom_Surface* and i
 
 
 <h3><a id="occt_iges_2_5">Messages</a></h3>
+
 Messages are displayed concerning the normal functioning of  the processor (transfer, loading, etc.).  
 You must declare an include file:
 
@@ -556,6 +583,7 @@ IDT_SetStandard();
 restores screen output. 
 
 <h3><a id="occt_iges_2_6">Tolerance management</a></h3>
+
 <h4><a id="occt_iges_2_6_1">Values used for tolerances during reading IGES</a></h4>
 
 During the transfer of IGES to Open CASCADE Technology  several parameters are used as tolerances and precisions for different  algorithms. Some of them are computed from other using specific functions. 
@@ -576,6 +604,7 @@ During the transfer of IGES to Open CASCADE Technology  several parameters are u
 * Methods *Resolution(tolerance3d)* of the class *GeomAdaptor_Curve* or *BRepAdaptor_Curve* return tolerance in the parametric space of a curve computed  from 3d tolerance. 
 
 <h4>Zero-dimensional tolerances</h4>
+
 * Field *Epsilon* of the  class *IGESToBRep_CurveAndSurface* is set for each object of class *IGESToBRep_CurveAndSurface* and returned by call to method *GetEpsilon*. It is used in comparing angles  and converting transformation matrices. In most cases, it is reset to a fixed  value (10<sup>-5</sup> - 10<sup>-3</sup>) right before use. The default value is 10<sup>-4</sup>.
  
 <h4><a id="occt_iges_2_6_2">Initial setting of tolerances in translating  objects</a></h4>
@@ -593,7 +622,9 @@ Parameter *EpsCoeff* is set by default to 10<sup>-6</sup> and  is not changed.
 During the transfer of a shape, new objects of type  *IGESToBRep_CurveAndSurface* are created for translating subshapes. All of them  have the same tolerances as the root object. 
 
 <h4><a id="occt_iges_2_6_3">Transfer process</a></h4>
+
 <h4>Translating into Geometry</h4>
+
 Geometrical entities are translated by classes  *IGESToBRep_BasicCurve* and *IGESToBRep_BasicSurface*. Methods of these classes  convert curves and surfaces of an IGES file to Open CASCADE Technology geometry  objects: *Geom_Curve,  Geom_Surface,*  and *Geom_Transformation*.
  
 Since these objects are not BRep objects, they do not have  tolerances. Hence, tolerance parameters are used in these classes only as  precisions: to detect specific cases (e.g., to distinguish a circle, an  ellipse, a parabola and a hyperbola) and to detect bad cases (such as  coincident points). 
@@ -637,6 +668,7 @@ All faces created by this class have tolerance  *Precision::Confusion*.
   * *IGESToBRep_BRepEntity::TransferFace* -- the face from the *Face* IGES entity is constructed with  tolerance *Precision::Confusion*.
   
 <h5>Shape Healing classes</h5>
+
 After performing a simple mapping, shape-healing algorithms  are called (class *ShapeFix_Shape*) by *IGESToBRep_Actor::Transfer()*. Shape-healing algorithm performs the correction of the resulting OCCT shape.  
 Class *ShapeFix_Wire* can increase the tolerance of a shape.  This class is used in *IGESToBRep_BRepEntity::TransferLoop*, *IGESToBRep_TopoCurve::TransferBoundaryOnFace*  and *IGESToBRep_TopoCurve::TransferCurveOnFace* for correcting a wire. The  maximum possible tolerance applied to the edges or vertices after invoking the  methods of this class is *MaxTolerance* (set by method *ShapeFix_Wire::MaxTolerance()* ). 
 
@@ -674,6 +706,7 @@ TopoDS_Shape sh = myIgesReader.OneShape();
 ~~~~
 
 <h2><a id="occt_iges_3">Writing IGES</a></h2>
+
 <h3><a id="occt_iges_3_1">Procedure</a></h3>
 
 You can translate OCCT shapes to IGES entities in the  following steps: 
@@ -685,11 +718,13 @@ You can translate OCCT shapes to IGES entities in the  following steps:
 You can translate several shapes before writing a file. Each  shape will be a root entity in the IGES model. 
 
 <h3><a id="occt_iges_3_2">Domain covered</a></h3>
+
 There are two families of OCCT objects that can be  translated: 
   * geometrical,
   * topological.
   
 <h3><a id="occt_iges_3_3">Description of the process</a></h3>
+
 <h4><a id="occt_iges_3_3_1">Initializing the process</a></h4>
 
 Choose the unit and the mode you want to use to write the  output file as follows: 
@@ -783,6 +818,7 @@ where *geom* is *Handle(Geom_Curve)* or *Handle(Geom_Surface)*;
 *ok* is True if the  translation was correctly performed and False if there was at least one entity  whose geometry was not among the allowed types. 
 
 <h4><a id="occt_iges_3_3_4">Writing the IGES  file</a></h4>
+
 Write the IGES file  with:
 
 ~~~~{.cpp}
@@ -861,6 +897,7 @@ Translated objects depend on the write mode that you chose.  If you chose the Fa
 | TopoDS_Compound | 402 Form1 Group or no equivalent | Group is created only if *TopoDS_Compound* contains more than one item. One IGES entity is created per *TopoDS_Shape* in the *TopoDS_Compound*. If *TopoDS_Compound* is nested into another *TopoDS_Compound* it is not mapped. | 
 
 <h3><a id="occt_iges_3_5">Tolerance  management</a></h3>
+
 <h4><a id="occt_iges_3_5_1">Setting  resolution in an IGES file</a></h4>
 
 There are several  possibilities to set resolution in an IGES file. They are controlled by  write.precision.mode parameter; the dependence between the value of this  parameter and the set resolution is described in paragraph [Setting the translation parameters](#occt_iges_3_3_2). 
@@ -868,7 +905,9 @@ There are several  possibilities to set resolution in an IGES file. They are con
 If the value of  parameter *write.precision.mode* is -1, 0 or 1, resolution is computed from  tolerances of sub-shapes inside the shape to be translated. In this  computation, only tolerances of *TopoDS_Edges* and *TopoDS_Vertices* participate  since they reflect the accuracy of the shape. *TopoDS_Faces* are ignored in  computations since their tolerances may have influence on resulting computed  resolution while IGES resolution mainly concerns points and curves but not  surfaces.  
 
 <h3><a id="occt_iges_3_6">Code architecture</a></h3>
+
 <h4><a id="occt_iges_3_6_1">Graph of calls</a></h4>
+
 The following diagram illustrates the class structure in  writing IGES. 
 The highlighted classes are intended to translate geometry. 
 
@@ -922,6 +961,7 @@ Command *xtrace* is  intended to view and change these parameters:
 * *Draw xtrace* -- directs all messages to the standard output.  
 
 <h3><a id="occt_iges_4_3">Reading IGES files</a></h3>
+
 For a description of  parameters used in reading an IGES file refer to [Setting the translation parameters](#occt_iges_2_3_3).  
 
 These parameters are set  by command *param* :  
@@ -1057,6 +1097,7 @@ Entities in the IGES file are numbered in the succeeding  order. An entity can b
 * *Draw> estat \#* -- provides the list of entities referenced by a given entity and the list of entities referencing to it.
 
 <h4><a id="occt_iges_4_4_2">Estimating the results of reading IGES</a></h4>
+
 All of the following commands are available only after the  data are converted into OCCT shapes (i.e. after command **igesbrep**). 
 
 ~~~~{.php}

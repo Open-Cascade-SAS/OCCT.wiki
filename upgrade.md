@@ -1563,6 +1563,7 @@ The method *BRepAdaptor_CompCurve::SetPeriodic* has been eliminated.
 Since the new version, the method *BRepAdaptor_CompCurve::IsPeriodic()* will always return FALSE. Earlier, it could return TRUE in case if the wire contained only one edge based on a periodic curve. 
 
 <h3><a id="upgrade_730_removed">Removed features</a></h3>
+
 * The methods *SetDeflection*, *SetEpsilonT*, *SetDiscretize* of the class *IntTools_EdgeFace* have been removed as redundant.
 * Deprecated functionality *V3d_View::Export()*, related enumerations Graphic3d_ExportFormat, Graphic3d_SortType
   as well as optional dependency from gl2ps library have been removed.
@@ -1600,9 +1601,11 @@ To use the custom printer in OCAF, it can be either added to default messenger o
 <h2><a id="upgrade_occt740">Upgrade to OCCT 7.4.0</a></h2>
 
 <h3><a id="upgrade_740_BRepPrimAPI_MakeRevol">Changes in BRepPrimAPI_MakeRevol algorithm</a></h3>
+
 Previously the algorithm could create a shape with the same degenerated edge shared between some faces. Now it is prevented. The algorithm creates the different copy of this edge for each face. The method *Generated(...)* has been changed in order to apply restriction to the input shape: input shape can be only of type VERTEX, EDGE, FACE or SOLID. For input shape of another type the method always returns empty list.
 
 <h3><a id="upgrade_740_removed">Removed features</a></h3>
+
 * The following methods of the class *BRepAlgoAPI_BooleanOperation* have been removed as obsolete or replaced:
   - *BuilderCanWork* can be replaced with *IsDone* or *HasErrors* method.
   - *FuseEdges* removed as obsolete.
@@ -1880,6 +1883,7 @@ The following API changes have been made:
 * The RunParallel flag has been removed from the list of parameters of BOPAlgo_Tools::IntersectVertices method. Earlier, it performed selection from the UB tree in parallel mode. Now all interfering pairs are found in one pass, using pair traverse of the same BVH tree.
 
 <h3><a id="upgrade_740_stdnamespace">Standard_Stream.hxx no more has "using std::" statements</a></h3>
+
 *Standard_Stream.hxx* header, commonly included by other OCCT header files, does no more add entities from *std namespace* related to streams (like *std::cout*, *std::istream* and others) into global namespace.
 The application code relying on this matter should be updated to either specify std namespace explicitly (like std::cout) or add "using std::" statements locally.
 

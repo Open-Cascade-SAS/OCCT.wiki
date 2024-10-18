@@ -90,6 +90,7 @@ These include:
   * Progress indication and user break interfaces, giving a possibility even for low-level algorithms to communicate with the user in a universal and convenient way.
 
 <h2><a id="occt_fcug_2">Basics</a></h2>
+
 This chapter deals with basic services such as library organization, persistence, data types, memory management, programming with handles, exception handling, genericity by downcasting and plug-in creation.
 
 <h3><a id="occt_fcug_2_a">Library organization</a></h3>
@@ -106,6 +107,7 @@ Physically a toolkit is represented by a shared library (e.g. .so or .dll).
 The toolkit is built from one or several packages.
 
 <h4><a id="occt_fcug_2_a_2">Packages</a></h4>
+
 A **package** groups together a number of classes which have semantic links.
 For example, a geometry package would contain Point, Line, and Circle classes.
 A package can also contain enumerations, exceptions and package methods (functions).
@@ -129,6 +131,7 @@ There are three categories of methods:
 * **Class method** Does not work on individual instances, only on the class itself.
 
 <h4><a id="occt_fcug_2_a_3">Classes</a></h4>
+
 The fundamental software component in object-oriented software development is the class.
 A class is the implementation of a **data type**.
 It defines its **behavior** (the services offered by its functions) and its **representation** (the data structure of the class -- the fields, which store its data).
@@ -144,6 +147,7 @@ Classes fall into three categories:
   Instantiation of a template class requires that a data type is given for its argument(s).
 
 <h4><a id="occt_fcug_2_a_5">Inheritance</a></h4>
+
 The purpose of inheritance is to reduce the development workload.
 The inheritance mechanism allows a new class to be declared already containing the characteristics of an existing class.
 This new class can then be rapidly specialized for the task in hand.
@@ -252,6 +256,7 @@ The table below presents the equivalence existing between C++ fundamental types 
   *ExtString* is implemented as a *typedef* of the C++ *char16_t* fundamental type.
 
 <h4><a id="occt_fcug_2_1_2">Types manipulated by value</a></h4>
+
 There are three categories of types which are manipulated by value:
   * Primitive types
   * Enumerated types
@@ -478,6 +483,7 @@ aPnt = new Geom_CartesianPoint (0, 0, 0);
 Unlike for a pointer, the **delete** operator does not work on a handle; the referenced object is automatically destroyed when no longer in use.
 
 <h4><a id="occt_fcug_2_2_4">Invoking Methods</a></h4>
+
 Once you have a handle to an object, you can use it like a pointer in C++.
 To invoke a method which acts on the referenced object, you translate this method by the standard *arrow* operator, or alternatively, by function call syntax when this is available.
 
@@ -1628,6 +1634,7 @@ If you do not need a single instance of a geometric primitive but a set of them 
 In particular, this package provides standard and frequently used instantiations of generic classes with geometric objects, i.e. *gp_XY*, *gp_XYZ*, *gp_Pnt*, *gp_Pnt2d*, *gp_Vec*, *gp_Vec2d*, *gp_Lin*, *gp_Lin2d*, *gp_Circ*, *gp_Circ2d*.
 
 <h3><a id="occt_occt_fcug_4_5">Basic Geometric Libraries</a></h3>
+
 There are various library packages available which offer a range of basic computations on curves and surfaces.
 If you are dealing with objects created from the *gp* package, the useful algorithms are in the elementary curves and surfaces libraries -- the *ElCLib* and *ElSLib* packages.
 * *EICLib* provides methods for analytic curves.
@@ -1641,6 +1648,7 @@ If you are dealing with objects created from the *gp* package, the useful algori
 Additionally, *Bnd* package provides a set of classes and tools to operate with bounding boxes of geometric objects in 2d and 3d space.
 
 <h3><a id="occt_occt_fcug_4_6">Common Math Algorithms</a></h3>
+
 The common math algorithms library provides a C++  implementation of the most frequently used mathematical algorithms. These  include: 
   * Algorithms to solve a set of linear algebraic equations,
   * Algorithms to find the minimum of a function of one or more independent variables,

@@ -103,6 +103,7 @@ gp_Pnt& P = Intersector.Point(Index);
 Where *Index* is an  integer between 1 and *nb*, calls the intersection points.
 
 <h4><a id="occt_modalg_2_2_3">Intersection of two Surfaces</a></h4>
+
 The *GeomAPI_IntSS* class  is used to compute the intersection of two surfaces from *Geom_Surface* with  respect to a given tolerance. 
 
 This class is  instantiated as follows:
@@ -137,6 +138,7 @@ Such functions can be used to define, for example, the evolution law of a fillet
 The validity of the function built is never checked: the Law package does not know for what application or to what end the function will be used. In particular, if the function is used as the evolution law of a fillet, it is important that the function is always positive. The user must check this.
 
 <h4><a id="occt_modalg_2_3_1">Geom2dAPI_Interpolate</a></h4>
+
 This class is used to  interpolate a BSplineCurve passing through an array of points. If tangency is  not requested at the point of interpolation, continuity will be *C2*. If  tangency is requested at the point, continuity will be *C1*. If  Periodicity is requested, the curve will be closed and the junction will be the  first point given. The curve will then have a continuity of *C1* only. 
 This class may be  instantiated as follows:
 
@@ -1445,6 +1447,7 @@ The *Error* method returns  an error status, which is a term from the *BRepBuild
 * *ParametersOutOfRange* -- the parameters  *umin, umax, vmin, vmax* are out of the surface. 
 
 <h3><a id="occt_modalg_3_6">Wire</a></h3>
+
 The wire is a composite shape built not from a geometry, but by the assembly of edges. *BRepBuilderAPI_MakeWire* class can build a wire from one or more edges or connect new edges to an  existing wire. 
 
 Up to four edges can be used directly, for example:
@@ -1490,10 +1493,12 @@ The Error method returns  a term of the *BRepBuilderAPI_WireError* enumeration:
 *NonManifoldWire* -- the  wire with some singularity. 
 
 <h3><a id="occt_modalg_3_7">Shell</a></h3>
+
 The shell is a composite shape built not from a geometry, but by the assembly of faces.
 Use *BRepBuilderAPI_MakeShell* class  to build a Shell from a set of Faces. What may be important is that each face  should have the required continuity. That is why an initial surface is broken  up into faces. 
 
 <h3><a id="occt_modalg_3_8">Solid</a></h3>
+
 The solid is a composite shape built not from a geometry, but by the assembly of shells. Use  *BRepBuilderAPI_MakeSolid* class  to build a Solid from a set of Shells. Its use is similar to the use of the  MakeWire class: shells are added to the solid in the same way that edges are  added to the wire in MakeWire. 
 
 
@@ -1521,6 +1526,7 @@ Sweeps are objects obtained by sweeping a profile along a path. The profile can 
 It is not allowed to sweep Solids and Composite Solids. Swept constructions along complex profiles such as BSpline curves also available in the <i> BRepOffsetAPI </i> package. This API provides simple, high level calls for the most common operations.
 
 <h3><a id="occt_modalg_4_1">Making  Primitives</a></h3>
+
 <h4><a id="occt_modalg_4_1_1">Box</a></h4>
 
 The class *BRepPrimAPI_MakeBox* allows building a parallelepiped box. The result is either a **Shell** or a **Solid**. There are  four ways to build a box: 
@@ -1541,6 +1547,7 @@ The four methods to build a box are shown in the figure:
 <img src="images/modeling_algos_image026.png" alt="Making Boxes" width="420">
 
 <h4><a id="occt_modalg_4_1_2">Wedge</a></h4>
+
 *BRepPrimAPI_MakeWedge* class allows building a wedge, which is a slanted box, i.e. a  box with angles. The wedge is constructed in much the same way as a box i.e.  from three dimensions dx,dy,dz plus arguments or from an axis system, three  dimensions, and arguments. 
 
 The following figure  shows two ways to build wedges. One is to add a dimension *ltx*, which is the length in *x* of the face at *dy*. The second is to add *xmin, xmax, zmin* and *zmax* to  describe the face at *dy*. 
@@ -1551,6 +1558,7 @@ To make a centered  pyramid you can use *xmin = xmax = dx / 2, zmin = zmax = dz 
 <img src="images/modeling_algos_image027.png" alt="Making Wedges" width="420">
 
 <h4><a id="occt_modalg_4_1_3">Rotation object</a></h4>
+
 *BRepPrimAPI_MakeOneAxis* is a deferred class used as a root class for all classes constructing rotational primitives. Rotational primitives are  created by rotating a curve around an axis. They cover the cylinder, the cone,  the sphere, the torus, and the revolution, which provides all other curves. 
 
 The particular  constructions of these primitives are described, but they all have some common  arguments, which are: 
@@ -1564,6 +1572,7 @@ The result of the  OneAxis construction is a Solid, a Shell, or a Face. The face
 <img src="images/modeling_algos_image028.png" alt="MakeOneAxis arguments" width="360">
 
 <h4><a id="occt_modalg_4_1_4">Cylinder</a></h4>
+
 *BRepPrimAPI_MakeCylinder* class allows creating cylindrical primitives. A cylinder is created either in the  default coordinate system or in a given coordinate system *gp_Ax2*. There are  two constructions: 
 
   * Radius and height, to build a  full cylinder.
@@ -1583,6 +1592,7 @@ BRepPrimAPI_MakeCylinder(axes,R,DY,PI/2.);
 <img src="images/modeling_algos_image029.png" alt="Cylinder" width="360">
 
 <h4><a id="occt_modalg_4_1_5">Cone</a></h4>
+
 *BRepPrimAPI_MakeCone* class allows creating conical primitives. Like a cylinder, a cone is created either in  the default coordinate system or in a given coordinate system (gp_Ax2). There  are two constructions: 
 
   * Two radii and height, to  build a full cone. One of the radii can be null to make a sharp cone.
@@ -1598,6 +1608,7 @@ TopoDS_Solid S = BRepPrimAPI_MakeCone(R1,R2,H);
 <img src="images/modeling_algos_image030.png" alt="Cone" width="360">
 
 <h4><a id="occt_modalg_4_1_6">Sphere</a></h4>
+
 *BRepPrimAPI_MakeSphere* class allows creating spherical primitives. Like a cylinder, a  sphere is created either in the default coordinate system or in a given  coordinate system *gp_Ax2*. There are four constructions: 
 
   * From a radius -- builds a full  sphere. 
@@ -1622,6 +1633,7 @@ Note that we could  equally well choose to create Shells instead of Solids.
 
 
 <h4><a id="occt_modalg_4_1_7">Torus</a></h4>
+
 *BRepPrimAPI_MakeTorus* class allows creating toroidal primitives. Like the other  primitives, a torus is created either in the default coordinate system or in a  given coordinate system *gp_Ax2*. There are four constructions similar to the  sphere constructions: 
 
   * Two radii -- builds a full  torus.
@@ -1646,6 +1658,7 @@ TopoDS_Shell S4 =
 Note that we could  equally well choose to create Solids instead of Shells. 
 
 <h4><a id="occt_modalg_4_1_8">Revolution</a></h4>
+
 *BRepPrimAPI_MakeRevolution* class allows building a uniaxial primitive from a curve. As other uniaxial primitives it can be created in the default coordinate system  or in a given coordinate system. 
 
 The curve can be any  *Geom_Curve*, provided it is planar and lies in the same plane as the Z-axis of  local coordinate system. There are four modes of construction: 
@@ -1657,6 +1670,7 @@ The curve can be any  *Geom_Curve*, provided it is planar and lies in the same p
 
 
 <h3><a id="occt_modalg_4_2">Sweeping:  Prism, Revolution and Pipe</a></h3>
+
 <h4><a id="occt_modalg_4_2_1">Sweeping</a></h4>
 
 Sweeps are the objects  you obtain by sweeping a **profile** along a **path**. The profile can be of any topology. The path is usually a curve or a wire. The profile generates  objects according to the following rules: 
@@ -1678,6 +1692,7 @@ It is forbidden to sweep  Solids and Composite Solids. A Compound generates a Co
 
 
 <h4><a id="occt_modalg_4_2_2">Prism</a></h4>
+
 *BRepPrimAPI_MakePrism* class allows creating a linear **prism** from a shape and a vector or a direction. 
 * A vector allows creating a finite  prism;
 * A direction allows creating an infinite or semi-infinite prism. The semi-infinite or infinite  prism is toggled by a Boolean argument. All constructors have a boolean argument to copy the original  shape or share it (by default). 
@@ -1702,6 +1717,7 @@ TopoDS_Solid P3 =  BRepPrimAPI_MakePrism(F,direc,Standard_False);
 <img src="images/modeling_algos_image034.png" alt="Finite, infinite, and semi-infinite prisms" width="420">
 
 <h4><a id="occt_modalg_4_2_3">Rotational Sweep </a></h4>
+
 *BRepPrimAPI_MakeRevol* class allows creating a rotational sweep from a shape, an axis  (gp_Ax1), and an angle. The angle has a default value of 2*PI which means a  closed revolution. 
 
 *BRepPrimAPI_MakeRevol* constructors have a last argument to copy or share the original shape.
@@ -1903,6 +1919,7 @@ The following methods allow getting the normal direction for the face/surface:
 
 
 <h2><a id="occt_modalg_3a">The Topology API</a></h2>
+
   
 The Topology  API of Open  CASCADE Technology (**OCCT**) includes the following six packages: 
   * *BRepAlgoAPI*
@@ -2095,6 +2112,7 @@ The following cases are addressed:
 If there is a concavity, both surfaces that need to be extended and those, which do not, are processed.
 
 <h4><a id="occt_modalg_6_1">Fillets  </a></h4>
+
 <h4><a id="occt_modalg_6_1_1">Fillet on shape</a></h4>
 
 A fillet is a smooth  face replacing a sharp edge.
@@ -2408,6 +2426,7 @@ BRepOffsetAPI_MakeEvolved(Spine,Profile);
 <h3><a id="occt_modalg_3b">Object Modification</a></h3>
 
 <h4><a id="occt_modalg_3b_1">Transformation</a></h4>
+
 *BRepBuilderAPI_Transform* class can be used to apply a transformation to a shape (see class  *gp_Trsf*). The methods have a boolean argument to copy or share the  original shape, as long as the transformation allows (it is only possible for  direct isometric transformations). By default, the original shape is shared. 
 
 The following example  deals with the rotation of shapes.

@@ -71,6 +71,7 @@ The *Application* is an abstract class in charge of handling documents during th
   * Initializing document views.
   
 <h4><a id="occt_ocaf_1_2_2">Document   </a></h4>
+
  
   The document, implemented by the concrete class  *Document*, is the container for the application data. Documents offer access to the data framework and serve the following purposes: 
 
@@ -188,8 +189,10 @@ In addition,  application-specific data can be added by defining new attribute c
   
   
 <h2><a id="occt_ocaf_3">The Data  Framework</a></h2>
+
  
 <h3><a id="occt_ocaf_3_1">Data Structure</a></h3>
+
  
   The OCAF Data Framework is the Open CASCADE Technology  realization 
   of the reference-key model in a tree structure. It offers a single environment where data from different application components can be handled. This allows exchanging and modifying data simply, consistently, with a maximum level of information and stable semantics.
@@ -517,6 +520,7 @@ If the type of transformation is changed to rotation, the data tree looks like t
 The attribute *TDataStd_UAttribute* with the chosen unique GUID identifies the data type. The interface class initialized by the label of this attribute allows access to the data container (type of transformation and the data of transformation according to the type). 
   
 <h3><a id="occt_ocaf_3_6">Compound documents</a></h3>
+
  
   As the identification of data is persistent, one document can reference data contained in another document, 
   the referencing and  referenced documents being saved in two separate files.  
@@ -540,6 +544,7 @@ The attribute *TDataStd_UAttribute* with the chosen unique GUID identifies the d
   (an update function importing the data  referenced by an XLink into the referencing document is also provided).  
  
  <h3><a id="occt_ocaf_3_7">Transaction mechanism</a></h3>
+
  
   The Data Framework also provides a transaction mechanism inspired from database management systems: 
   the data are modified within a transaction which is terminated either by a Commit 
@@ -840,6 +845,7 @@ XLinkTool.Copy(target, source);
 
 
 <h2><a id="occt_ocaf_5">OCAF Shape Attributes</a></h2>
+
 <h3><a id="occt_ocaf_5_1">Overview</a></h3>
 
 A topological attribute can be seen as a hook into the topological structure. It is possible to attach data to define references to it.
@@ -1420,6 +1426,7 @@ The procedure of its creation is as follows:
   * the driver rebuilds fillet *L* and adds the label of the fillet to the logbook as impacted.
   
  <h2><a id="occt_ocaf_8a">Example of Function Mechanism Usage</a></h2>
+
  
  <h3><a id="occt_ocaf_8a_1">Introduction</a></h3>
 

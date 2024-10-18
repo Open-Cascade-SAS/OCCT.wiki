@@ -2,7 +2,6 @@
 
 <h2><a id="sec1">Overview </a></h2>
 
-
 This tutorial will teach you how to use Open CASCADE Technology services to model a 3D object. The purpose of this tutorial is not to describe all Open CASCADE Technology classes but to help you start thinking in terms of Open CASCADE Technology as a tool. 
 
 
@@ -78,6 +77,7 @@ Standard_Real xValue1 = aPnt1.X();
 ~~~~
 
 <h3><a id="OCCT_TUTORIAL_SUB2_2">Profile: Defining the Geometry</a></h3>
+
 With the help of the previously defined points, you can compute a part of the bottle's profile geometry. As shown in the figure below, it will consist of two segments and one arc.
 
 <img src="images/tutorial_image004.png" alt="" width="240">
@@ -113,7 +113,6 @@ All *GC* classes provide a casting method to obtain a result automatically with 
 
 
 <h3><a id="OCCT_TUTORIAL_SUB2_3">Profile: Defining the Topology</a></h3>
-
 
 You have created the support geometry of one part of the profile but these curves are independent with no relations between each other.
 To simplify the modeling, it would be right to manipulate these three curves as a single entity.
@@ -167,7 +166,6 @@ When building a wire from less than four edges, as in the present case, you can 
 
 
 <h3><a id="OCCT_TUTORIAL_SUB2_4">Profile: Completing the Profile</a></h3>
-
 
 Once the first part of your wire is created you need to compute the complete profile. A simple way to do this is to:
 
@@ -243,9 +241,7 @@ The bottle's profile is almost finished. You have created two wires: *aWire* and
 
 <h2><a id="sec3">Building the Body</a></h2>
 
-
 <h3><a id="OCCT_TUTORIAL_SUB3_1">Prism the Profile</a></h3>
-
 
 To compute the main body of the bottle, you need to create a solid shape. The simplest way is to use the previously created profile and sweep it along a direction. The *Prism* functionality of Open CASCADE Technology is the most appropriate for that task. It accepts a shape and a direction as input and generates a new shape according to the following rules:
 
@@ -286,7 +282,6 @@ All the necessary data to create the main body of your bottle is now available. 
 
 
 <h3><a id="OCCT_TUTORIAL_SUB3_2">Applying Fillets</a></h3>
-
 
 The edges of the bottle's body are very sharp. To replace them by rounded faces, you use the *Fillet* functionality of Open CASCADE Technology.
 For our purposes, we will specify that fillets must be:
@@ -346,7 +341,6 @@ Once this is done, you perform the last step of the procedure by asking for the 
 
 <h3><a id="OCCT_TUTORIAL_SUB3_3">Adding the Neck</a></h3>
 
-
 To add a neck to the bottle, you will create a cylinder and fuse it to the body. The cylinder is to be positioned on the top face of the body with a radius of *myThickness* / 4. and a height of *myHeight* / 10.
 
 <img src="images/tutorial_image009.png" alt="" width="240" height=350px>
@@ -382,7 +376,6 @@ Use *BRepAlgoAPI_Fuse* to fuse the two shapes:
 
 
 <h3><a id="OCCT_TUTORIAL_SUB3_4">Creating a Hollowed Solid</a></h3>
-
 
 Since a real bottle is used to contain liquid material, you should now create a hollowed solid from the bottle's top face.
 In Open CASCADE Technology, a hollowed solid is called a *Thick* *Solid* and is internally computed as follows:
@@ -481,9 +474,7 @@ All the necessary data are now available so you can create your hollowed solid b
 
 <h2><a id="sec4">Building the Threading</a></h2>
 
-
 <h3><a id="OCCT_TUTORIAL_SUB4_1">Creating Surfaces</a></h3>
-
 
 Up to now, you have learned how to create edges out of 3D curves.
 You will now learn how to create an edge out of a 2D curve and a surface.
@@ -507,7 +498,6 @@ Notice that one of the cylindrical surfaces is smaller than the neck. There is a
 
 
 <h3><a id="OCCT_TUTORIAL_SUB4_2">Defining 2D Curves</a></h3>
-
 
 To create the neck of the bottle, you made a solid cylinder based on a cylindrical surface. You will create the profile of threading by creating 2D curves on such a surface.
 All geometries defined in the *Geom* package are parameterized. This means that each curve or surface from Geom is computed with a parametric equation.
@@ -617,7 +607,6 @@ In 2D geometry, this kind of algorithms is found in the *GCE2d* package. Class n
 
 <h3><a id="OCCT_TUTORIAL_SUB4_3">Building Edges and Wires</a></h3>
 
-
 As you did when creating the base profile of the bottle, you can now:
 
   * compute the edges of the neck's threading.
@@ -658,7 +647,6 @@ When a shape contains all the necessary information except 3D curves, Open CASCA
 
 <h3><a id="OCCT_TUTORIAL_SUB4_4">Creating Threading</a></h3>
 
-
 You have computed the wires of the threading. The threading will be a solid shape, so you must now compute the faces of the wires, the faces allowing you to join the wires, the shell out of these faces and then the solid itself. This can be a lengthy operation.
 There are always faster ways to build a solid when the base topology is defined. You would like to create a solid out of two wires. Open CASCADE Technology provides a quick way to do this by building a loft: a shell or a solid passing through a set of wires in a given sequence.   
 The loft function is implemented in the *BRepOffsetAPI_ThruSections* class, which you use as follows:
@@ -680,7 +668,6 @@ The loft function is implemented in the *BRepOffsetAPI_ThruSections* class, whic
 
 <h2><a id="sec5">Building the Resulting Compound</a></h2>
 
-
 You are almost done building the bottle. Use the *TopoDS_Compound* and *BRep_Builder* classes to build single shape from *myBody* and *myThreading*:
 
 ~~~~{.cpp}
@@ -700,7 +687,6 @@ If you want to know more and develop major projects using Open CASCADE Technolog
 
 
 <h2><a id="sec6">Appendix</a></h2>
-
 
 Complete definition of MakeBottle function (defined in the file src/MakeBottle.cxx of the Tutorial):
 

@@ -497,6 +497,7 @@ aMainSelector->AllowOverlapDetection (true);
 ~~~~
 
 <h2><a id="occt_visu_3">Application Interactive Services</a></h2>
+
 <h3><a id="occt_visu_3_1">Introduction</a></h3>
 
 Application Interactive Services allow managing presentations and dynamic selection in a viewer in a simple and transparent manner.
@@ -1162,6 +1163,7 @@ The following relations are provided by *PrsDim*:
 The list of relations is not exhaustive.
 
 <h4><a id="occt_visu_3_5_4">Dimensions</a></h4>
+
   * *PrsDim_AngleDimension*
   * *PrsDim_Chamf3dDimension*
   * *PrsDim_DiameterDimension*
@@ -1350,6 +1352,7 @@ The attributes of the descendant structures do not affect the parent.
 Recursive structure networks are not supported.
 
 <h4><a id="occt_visu_4_2_3">Graphic primitives</a></h4>
+
 * **Markers**
   * Have one or more vertices,
   * Have a type, a scale factor, and a color,
@@ -1722,6 +1725,7 @@ The following features support this method:
 * *BVH_BinnedBuilder* class splits several objects with null bounding box.
 
 <h4><a id="occt_visu_4_4_9">View background styles</a></h4>
+
 There are several types of background styles available for *V3d_View*: solid color, gradient color, image and environment cubemap.
 
 To set solid color for the background you can use the following method:

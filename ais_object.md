@@ -466,6 +466,7 @@ After reversing vertex normal direction, cylinder looks exactly like when `Prs3d
 Front / back face orientation might be displayed using different material based on `Graphic3d_Aspects::SetDistinguish()` flag and `::FrontMaterial()` / `::BackMaterial()` setup.
 
 <h2><a id="ais_selection">Computing selection</a></h2>
+
 In the first part of the tutorial we have created a custom `AIS` object `MyAisObject` computing presentation by implementing the `PrsMgr_PresentableObject::Compute()` interface.
 In this part we will extend our object with interactive capabilities and make it selectable through implementing `SelectMgr_SelectableObject` interface.
 

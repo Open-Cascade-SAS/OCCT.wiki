@@ -5,6 +5,7 @@
 This manual explains how to use the Inspector.
 
 <h3><a id="occt_inspector_1_1">Overview</a></h3>
+
 Inspector is a Qt-based library that provides functionality to interactively inspect low-level content of the OCAF data model, OCCT viewer and Modeling Data.
 This component is aimed to assist the developers of OCCT-based applications to debug the problematic situations that occur in their applications.
 
@@ -397,6 +398,7 @@ Shows the table for WallClock Metric statistic option.
 <img src="images/messageview_property_panel_custom.png" alt="MessageView 3D View" width="360">
 
 <h4><a id="occt_inspector_2_5_5">Elements</a></h4>
+
 <img src="images/messageview_elements.svg" alt="MessageView elements" width="360">
 
 <h2><a id="occt_inspector_3">Common controls</a></h2>
@@ -451,6 +453,7 @@ Context popup menu:
 <img src="images/3DView_set_orientation.png" alt="Set view orientation" width="360">
 
 <h4><a id="occt_inspector_3_2_3">3D View preferences.</a></h4>
+
 View preferences store the current view orientation.
 
 <h3><a id="occt_inspector_3_3">Preferences context menu</a></h3>
@@ -505,6 +508,7 @@ By default, TInspectorEXE opens the following files for plugins:
 These files are found relatively to *CSF_OCCTDataPath*.
 
 <h4><a id="occt_inspector_4_1_1">TInspectorEXE preferences</a></h4>
+
 The application stores recently loaded files. On the application start, the last file is activated.
 **Open file** dialog contains recently loaded files.
 Selection of a new file updates the container of recently loaded files and rewrites preferences.
@@ -589,7 +593,6 @@ Give one the following objects for a plugin using a container of parameters:
 
 <h2><a id="occt_inspector_5">Build procedure</a></h2>
 
-
 <h3><a id="occt_inspector_5_1">Building with CMake within OCCT</a></h3>
 
 By default the Inspector compilation is off.
@@ -626,6 +629,7 @@ Other packages:
 In MSVC studio, a separate folder contains Inspector projects.
 
 <h2><a id="occt_inspector_7">Glossary</a></h2>
+
 * **Component** -- a part of OCCT , e.g. OCAF, VISUALIZATION, MODELING and others. 
 * **Plugin** -- a library that is loaded in some executable/library. Here, the plugins are:
   * DFBrowser,

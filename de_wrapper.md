@@ -70,6 +70,7 @@ provider.STEP.OCC.read.precision.val :   0.0001
 ~~~~
 
 <h4><a id="occt_de_wrapper_3_2_1">Configuration resource: graph of scopes</a></h4>
+
    * **global.** is a scope of global parameters
      *  **priority.** is a scope of priority to use vendors with their providers.
      *  **general.** is a scope of global configuration parameter values

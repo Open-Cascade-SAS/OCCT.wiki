@@ -372,6 +372,7 @@ Example:
 ~~~~
 
 <h4><a id="testmanual_2_2_6">Directory "data"</a></h4>
+
 The test group may contain subdirectory *data*, where test scripts shared by different test grids can be put. See also [Directory data](#testmanual_2_3_5).
 
 <h3><a id="testmanual_2_3">Test Grids</a></h3>

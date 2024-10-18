@@ -188,8 +188,11 @@ For example:
 
 ```
   <h2><a id="occt_ocaf_1">Basic Concepts</a></h2>
+
   <h3><a id="occt_ocaf_1_1">Applications and Documents</a></h3>
+
   <h4><a id="occt_ocaf_1_1_1">The document and the data framework</a></h4>
+
 ```
 
 **Note** that section names can be used for references within the document and in other documents, so it is necessary to use the common prefix indicative of the document name for all section names in the given document. 

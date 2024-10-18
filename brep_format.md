@@ -40,6 +40,7 @@ The following sample code reads a shape from ASCII file and writes it to a binar
 ~~~~
  
 <h2><a id="specification__brep_format_3">Format Common Structure</a></h2>
+
  
   ASCII encoding is used to read/write BREP format from/to  file. The format data are stored in a file as text data.  
    
@@ -75,6 +76,7 @@ The following sample code reads a shape from ASCII file and writes it to a binar
   Sections \<locations\>, \<geometry\> and \<shapes\> are described below in separate chapters of the document.  
  
 <h2><a id="specification__brep_format_4">Locations</a></h2>
+
  
 **Example**  
 
@@ -217,6 +219,7 @@ $$
 ```
  
 <h3><a id="specification__brep_format_5_1">3D curves</a></h3>
+
  
 **Example**
 
@@ -261,6 +264,7 @@ $$
 ```
  
 <h4><a id="specification__brep_format_5_1_1">Line - <3D curve record 1></a></h4>
+
  
 **Example**  
 
@@ -284,6 +288,7 @@ The example record is interpreted as a line which  passes through a point *P*=(1
  
  
 <h4><a id="specification__brep_format_5_1_2">Circle - <3D curve record 2></a></h4>
+
  
 **Example**  
 
@@ -317,6 +322,7 @@ The  example record is interpreted as a circle which has its center *P*=(1, 2, 3
  
  
 <h4><a id="specification__brep_format_5_1_3">Ellipse - <3D curve record 3></a></h4>
+
  
 **Example**  
 
@@ -355,6 +361,7 @@ The  example record is interpreted as an ellipse which has its center *P*=(1, 2,
 $$ C(u) = (1,2,3) + 5 \cdot cos(u) \cdot(1,0,0) + 4 \cdot sin(u) \cdot (0,1,0) $$
 
 <h4><a id="specification__brep_format_5_1_4">Parabola - <3D curve record 4></a></h4>
+
  
 **Example**  
 
@@ -390,6 +397,7 @@ The  example record is interpreted as a parabola in plane which passes through a
  
  
 <h4><a id="specification__brep_format_5_1_5">Hyperbola - <3D curve record 5></a></h4>
+
  
 **Example**  
 
@@ -425,6 +433,7 @@ The  example record is interpreted as a hyperbola in plane which passes through 
  
  
 <h4><a id="specification__brep_format_5_1_6">Bezier Curve - <3D curve record 6></a></h4>
+
  
 **Example**  
 
@@ -465,6 +474,7 @@ $$ C(u)=\frac{(0,1,0) \cdot 4 \cdot (1-u)^{2}+(1,-2,0) \cdot 5 \cdot 2 \cdot u \
  
  
 <h4><a id="specification__brep_format_5_1_7">B-Spline Curve - <3D curve record 7></a></h4>
+
  
 **Example**  
 
@@ -544,6 +554,7 @@ C(u)=\frac{(0,1,0) \cdot 4 \cdot N_{1,2}(u) + (1,-2,0) \cdot 5 \cdot N_{2,2}(u)+
 $$
 
 <h4><a id="specification__brep_format_5_1_8">Trimmed Curve - <3D curve record 8></a></h4>
+
  
 **Example**  
 
@@ -572,6 +583,7 @@ The  example record is interpreted as a trimmed curve with *u<sub>min</sub>*=-4 
  
  
 <h4><a id="specification__brep_format_5_1_9">Offset Curve - <3D curve record 9></a></h4>
+
  
 **Example**  
 
@@ -602,6 +614,7 @@ $$ C(u)=B(u)+d \cdot \frac{[B'(u), D]}{|[B'(u), D]|}, u \in domain(B) . $$
 The example record is interpreted as an offset curve with a distance *d*=2, direction *D*=(0, 1, 0), base curve $B(u)=(1,2,3)+u \cdot (1,0,0)$ and defined by the  following parametric equation: $C(u)=(1,2,3)+u \cdot (1,0,0)+2 \cdot (0,0,1)$.  
  
 <h3><a id="specification__brep_format_5_2">Surfaces</a></h3>
+
  
 **Example**  
 
@@ -662,6 +675,7 @@ The example record is interpreted as a plane which  passes through a point *P*=(
  
  
 <h4><a id="specification__brep_format_5_2_2">Cylinder - < surface record 2 ></a></h4>
+
  
 **Example**  
 
@@ -685,6 +699,7 @@ The  example record is interpreted as a cylinder which axis passes through a poi
  
  
 <h4><a id="specification__brep_format_5_2_3">Cone - < surface record 3 ></a></h4>
+
  
 **Example**  
 
@@ -712,6 +727,7 @@ $$ S(u,v)=(1,2,3)+( 4 + v \cdot sin(0.75)) \cdot ( cos(u) \cdot (1,0,0) + sin(u)
  
 
 <h4><a id="specification__brep_format_5_2_4">Sphere - < surface record 4 ></a></h4>
+
  
 **Example**  
 
@@ -737,6 +753,7 @@ $$ S(u,v)=(1,2,3)+ 4 \cdot cos(v) \cdot ( cos(u) \cdot (1,0,0) + sin(u) \cdot (0
  
  
 <h4><a id="specification__brep_format_5_2_5">Torus - < surface record 5 ></a></h4>
+
  
 **Example**  
 
@@ -762,6 +779,7 @@ $$ S(u,v)=(1,2,3)+ (8+4 \cdot cos(v)) \cdot ( cos(u) \cdot (1,0,0) + sin(u) \cdo
  
  
 <h4><a id="specification__brep_format_5_2_6">Linear Extrusion - < surface record 6 ></a></h4>
+
  
 **Example**  
 
@@ -788,6 +806,7 @@ $$ S(u,v)=(1,2,3)+4 \cdot (cos(u) \cdot (1,0,0)+sin(u) \cdot (0,1,0))+v \cdot (0
  
  
 <h4><a id="specification__brep_format_5_2_7">Revolution Surface - < surface record 7 ></a></h4>
+
  
 **Example**  
 
@@ -818,6 +837,7 @@ where $V(v)=(5,2,0)+4 \cdot (cos(v) \cdot (1,0,0)+sin(v) \cdot (0,1,0)), V_{D}(v
  
  
 <h4><a id="specification__brep_format_5_2_8">Bezier Surface - < surface record 8 ></a></h4>
+
  
 **Example**  
 
@@ -873,6 +893,7 @@ S(u,v)= [ (0,0,1) \cdot 7 \cdot (1-u)^{2} \cdot (1-v)+(1,0,-4) \cdot 10 \cdot (1
 $$
 
 <h4><a id="specification__brep_format_5_2_9">B-spline Surface - < surface record 9 ></a></h4>
+
  
 **Example**  
 
@@ -992,6 +1013,7 @@ S(u,v)= [ (0,0,1) \cdot 7 \cdot N_{1,2}(u) \cdot M_{1,2}(v)+(1,0,-4) \cdot 10 \c
 $$
 
 <h4><a id="specification__brep_format_5_2_10">Rectangular Trim Surface - < surface  record 10 ></a></h4>
+
  
 **Example**  
 
@@ -1025,6 +1047,7 @@ The example record is interpreted as a rectangular  trim surface to the set [-1,
  
  
 <h4><a id="specification__brep_format_5_2_11">Offset Surface - < surface record 11 ></a></h4>
+
  
 **Example**  
  
@@ -1062,6 +1085,7 @@ The example record is interpreted as an offset surface  with a distance *d*=-2 a
  
  
 <h3><a id="specification__brep_format_5_3">2D curves</a></h3>
+
  
 **Example**  
 
@@ -1117,6 +1141,7 @@ The example record is interpreted as an offset surface  with a distance *d*=-2 a
 ```
  
 <h4><a id="specification__brep_format_5_3_1">Line - <2D curve record 1></a></h4>
+
  
 **Example**  
 
@@ -1140,6 +1165,7 @@ The example record is interpreted as a line which  passes through a point *P*=(3
  
  
 <h4><a id="specification__brep_format_5_3_2">Circle - <2D curve record 2></a></h4>
+
  
 **Example**  
 
@@ -1171,6 +1197,7 @@ The example record is interpreted as a circle which  has a center *P*=(1,2).  Th
  
  
 <h4><a id="specification__brep_format_5_3_3">Ellipse - <2D curve record 3></a></h4>
+
  
 **Example**  
 
@@ -1205,6 +1232,7 @@ The example record is interpreted as an ellipse which  has a center *P*=(1,2),  
  
  
 <h4><a id="specification__brep_format_5_3_4">Parabola - <2D curve record 4></a></h4>
+
  
 **Example**  
 
@@ -1238,6 +1266,7 @@ The example record is interpreted as a parabola in plane which passes through a 
  
  
 <h4><a id="specification__brep_format_5_3_5">Hyperbola - <2D curve record 5></a></h4>
+
 **Example**  
  
 5 1 2 1 0 -0 1 3 4  
@@ -1270,6 +1299,7 @@ The example record is interpreted as a hyperbola with  coordinate system which h
  
  
 <h4><a id="specification__brep_format_5_3_6">Bezier Curve - <2D curve record 6></a></h4>
+
  
 **Example**  
 
@@ -1310,6 +1340,7 @@ $$ C(u)= \frac{(0,1) \cdot 4 \cdot (1-u)^{2}+(1,-2) \cdot 5 \cdot 2 \cdot u \cdo
  
  
 <h4><a id="specification__brep_format_5_3_7">B-spline Curve -  <2D curve record 7></a></h4>
+
  
 **Example**  
 
@@ -1373,6 +1404,7 @@ $$ C(u)= \frac{(0,1) \cdot 4 \cdot N_{1,2}(u)+(1,-2) \cdot 5 \cdot N_{2,2}(u)+(2
  
  
 <h4><a id="specification__brep_format_5_3_8">Trimmed Curve - <2D curve record 8></a></h4>
+
  
 **Example**  
 
@@ -1402,6 +1434,7 @@ The example record is interpreted as a trimmed curve with *u<sub>min</sub>*=-4, 
  
  
 <h4><a id="specification__brep_format_5_3_9">Offset Curve - <2D curve record 9></a></h4>
+
  
 **Example**  
 
@@ -1427,6 +1460,7 @@ $$C(u)=B(u)+d \cdot (B'_Y(u), -B'_X(u)), u \in domain(B)$$
 The example record is interpreted as an offset curve  with a distance *d*=2 and  base curve $B(u)=(1,2)+u \cdot (1,0)$ and is defined by the following parametric equation: $C(u)=(1,2)+u \cdot (1,0)+2 \cdot (0,-1)$.  
  
 <h3><a id="specification__brep_format_5_4">3D polygons</a></h3>
+
  
 **Example**  
 
@@ -1482,6 +1516,7 @@ The example record describes a polyline from *m*=2 nodes with a parameter presen
  
  
 <h3><a id="specification__brep_format_6_4">Triangulations</a></h3>
+
  
 **Example**  
 
@@ -1567,6 +1602,7 @@ describes a triangulation with *m*=4 nodes, *k*=2 triangles, parameter presence 
  
  
 <h3><a id="specification__brep_format_6_5">Polygons on triangulations</a></h3>
+
  
 **Example**  
 
@@ -1669,11 +1705,13 @@ Parameter $u_{i}\; (1\leq i\leq m)$ is *n<sub>i</sub>*-th node *C(u<sub>i</sub>)
  
  
 <h3><a id="specification__brep_format_6_6">Geometric Sense of a Curve</a></h3>
+
  
 Geometric sense of curve *C* described above is determined by the direction  of parameter *u* increasing.  
  
  
 <h2><a id="specification__brep_format_7">Shapes</a></h2>
+
  
 An example of section shapes and a whole  *.brep file are given in chapter 7 [Appendix](#specification__brep_format_8).  
  
@@ -1756,6 +1794,7 @@ The flags are used in a special way [1].
 \<shape final record\> determines the orientation  and location for the whole model.  
  
 <h3><a id="specification__brep_format_7_1">Common Terms</a></h3>
+
  
 The terms below are used by \<vertex data\>, \<edge data\> and \<face data\>.  
  
@@ -1806,6 +1845,7 @@ The terms below are used by \<vertex data\>, \<edge data\> and \<face data\>.
  
  
 <h3><a id="specification__brep_format_7_2">Vertex data</a></h3>
+
  
 **BNF-like Definition**
 
@@ -1855,6 +1895,7 @@ $$ \underset{P \in R }{max} |P-V| \leq t . $$
  
  
 <h3><a id="specification__brep_format_7_3">Edge data</a></h3>
+
  
 **BNF-like Definition**
 
@@ -1925,6 +1966,7 @@ $$ \underset{C \in R}{max}\;\underset{P \in E}{max}\;\underset{Q \in C}{min}|Q-P
  
  
 <h3><a id="specification__brep_format_7_4">Face data</a></h3>
+
  
 **BNF-like Definition**
 
@@ -1948,6 +1990,7 @@ Flag \<face data natural restriction flag\> is  used in a special way [1].
 
 
 <h2><a id="specification__brep_format_8">Appendix</a></h2>
+
  
   This chapter contains a *.brep file example.  
  
