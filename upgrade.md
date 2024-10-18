@@ -406,6 +406,7 @@ Most of typical changes required for upgrading code for OCCT 7.0 can be done aut
 This tool is a Tcl script, thus Tcl should be available on your workstation to run it.
 
 Example:
+
 ~~~~{.php}
  $ tclsh
  % source <path_to_occt>/adm/upgrade.tcl

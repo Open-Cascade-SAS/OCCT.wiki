@@ -803,6 +803,7 @@ Instances can be controlled by the following DRAW commands:
 * *vlistconnected* : Lists objects in the assembly.
 
 Have a look at the examples below:
+
 ~~~~{.php}
 pload MODELING VISUALIZATION
 vinit

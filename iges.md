@@ -942,7 +942,7 @@ In the description of  commands, square brackets ([]) are used to indicate optio
 
 <h3><a id="occt_iges_4_2">Setting interface  parameters</a></h3>
 
-A set of parameters for  importing and exporting IGES files is defined in the XSTEP resource file. In  XSTEPDRAW, these parameters can be viewed or changed using command  
+A set of parameters for  importing and exporting IGES files is defined in the XSTEP resource file. In  XSTEPDRAW, these parameters can be viewed or changed using command
 
 ~~~~{.php}
 Draw> param [<parameter_name> [<value>]]  
@@ -975,13 +975,15 @@ These parameters are set  by command *param* :
 
 It is possible either only to load an IGES file into memory  (i.e. to fill the model with data from the file), or to read it (i.e. to load  and convert all entities to OCCT shapes).  
 
-Loading is done by the command 
+Loading is done by the command
+
 ~~~~{.php}
 Draw> xload <file_name>
 ~~~~
 Once the file is loaded, it is possible to investigate the  structure of the loaded data. To learn how to do it see [Analyzing the  transferred](#occt_iges_4_4).
  
-Reading of an IGES file is done by the command  
+Reading of an IGES file is done by the command
+
 ~~~~{.php}
 Draw> igesbrep <file_name> <result_shape_name> [<selection>]
 ~~~~
@@ -1005,10 +1007,12 @@ The second parameter of the *igesbrep* command defines  the name of the loaded s
 
 
 Instead of *igesbrep* it is possible to use commands:
+
 ~~~~{.php}
 Draw> trimport <file_name> <result_shape_name> <selection>
 ~~~~
 which outputs the result of translation of each selected  entity into one shape, or
+
 ~~~~{.php}
 Draw> trimpcomp <file_name> <result_shape_name> <selection>
 ~~~~
@@ -1032,7 +1036,8 @@ The procedure of analysis of the data import can be divided  into two stages:
 
 <h4><a id="occt_iges_4_4_1">Checking file contents</a></h4>
 
-General statistics on the loaded data can be obtained by  using command  
+General statistics on the loaded data can be obtained by  using command
+
 ~~~~{.php}
 Draw> data <symbol> 
 ~~~~
@@ -1055,15 +1060,17 @@ There is a set of special objects, which can be used to  operate with the loaded
 | Counters | Calculate statistics on the model data |
 
 
-A list of these objects defined in the current session can  be printed in DRAW by command 
+A list of these objects defined in the current session can  be printed in DRAW by command
+
 ~~~~{.php}
 Draw> listitems 
 ~~~~
-In the following commands if several <i>\<selection\></i>  arguments are specified the results of each following selection are applied to the results of the previous one. 
+In the following commands if several <i>\<selection\></i>  arguments are specified the results of each following selection are applied to the results of the previous one.
+
 ~~~~{.php}
 Draw> givelist <selection_name> [<selection_name>]
 ~~~~
-prints a list of loaded entities defined by selection argument. 
+prints a list of loaded entities defined by selection argument.
 
 ~~~~{.php}
 Draw> givecount <selection_name> [<selection_name>]
@@ -1084,6 +1091,7 @@ Optional <i>\<selection\></i> argument, if specified, defines a subset of entiti
 | iges-levels | Calculates how much entities lie in different IGES levels |
 
 The command:
+
 ~~~~{.php}
 Draw> listtypes <selection_name> ...
 ~~~~
@@ -1098,7 +1106,7 @@ Entities in the IGES file are numbered in the succeeding  order. An entity can b
 
 <h4><a id="occt_iges_4_4_2">Estimating the results of reading IGES</a></h4>
 
-All of the following commands are available only after the  data are converted into OCCT shapes (i.e. after command **igesbrep**). 
+All of the following commands are available only after the  data are converted into OCCT shapes (i.e. after command **igesbrep**).
 
 ~~~~{.php}
 Draw> tpstat [*|?]<symbol> [<selection>]
@@ -1121,11 +1129,13 @@ The sign ‘*’ before the parameters **n**, **s**, **b**,  **t**, **r** makes 
 Optional argument <i>\<selection\></i> can limit the action of  the command with a selected subset of entities. 
 To get help, run this command without arguments. 
 
-For example, to get translation ratio on IGES faces, you can use. 
+For example, to get translation ratio on IGES faces, you can use.
+
 ~~~~{.php}
 Draw:> tpstat *l iges-faces
 ~~~~
-The second version of the same command is TPSTAT (not  capital spelling). 
+The second version of the same command is TPSTAT (not  capital spelling).
+
 ~~~~{.php}
 Draw:> TPSTAT <symbol> 
 ~~~~
@@ -1139,6 +1149,7 @@ Symbol can be of the following values:
 Sometimes the trimming contours of IGES faces (i.e., entity  141 for 143, 142 for 144) can be lost during translation due to fails. 
 
 The number of lost trims and the corresponding IGES entities can be obtained by the command:
+
 ~~~~{.php}
 Draw> tplosttrim [<IGES_type>] 
 ~~~~
@@ -1146,11 +1157,13 @@ It outputs the rank and DE numbers of faces that  lost their trims and their num
 
 Optional parameter <i>\<IGES_type\></i> can be *TrimmedSurface,  BoundedSurface* or *Face* to specify the only type of IGES faces. 
 
-For example, to get untrimmed 144 entities, use command 
+For example, to get untrimmed 144 entities, use command
+
 ~~~~{.php}
 Draw> tplosttrim TrimmedSurface 
 ~~~~
-To get the information on OCCT shape contents, use command 
+To get the information on OCCT shape contents, use command
+
 ~~~~{.php}
 Draw> statshape <shape_name> 
 ~~~~
@@ -1158,7 +1171,8 @@ It outputs the number of each kind of shapes (vertex, edge,  wire, etc.) in a sh
 
 Note. The number of faces is returned as a number of  references. To obtain the number of single instances the standard command (from  TTOPOLOGY executable) **nbshapes** can be used. 
 
-To analyze the internal validity of a shape, use command  
+To analyze the internal validity of a shape, use command
+
 ~~~~{.php}
 Draw> checkbrep <shape_name> <expurged_shape_name>
 ~~~~
@@ -1166,7 +1180,8 @@ It checks the geometry and topology of a shape for  different cases of inconsist
 
 <i>\<expurged_shape_name\></i> will contain the original shape  without invalid subshapes. 
 
-To get information on tolerances of subshapes, use command 
+To get information on tolerances of subshapes, use command
+
 ~~~~{.php}
 Draw> tolerance <shape_name> [<min> [<max>] [<symbol>]]
 ~~~~
@@ -1192,7 +1207,8 @@ Refer to [Setting the translation parameters](#occt_iges_3_3_2) for a descriptio
 | Write mode for shapes | XSTEP.iges.writebrep.mode | 0/Faces or 1/BRep |
 | Measurement units | XSTEP.iges.unit | 1-11 (or a string value) |
 
-Several shapes can be written in one file. To start writing  a new file, enter command 
+Several shapes can be written in one file. To start writing  a new file, enter command
+
 ~~~~{.php}
 Draw> newmodel 
 ~~~~

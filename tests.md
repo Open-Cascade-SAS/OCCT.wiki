@@ -102,6 +102,7 @@ The results and detailed logs of the tests are saved by default to a new subdire
 If necessary, a non-default output directory can be specified using option <i> -outdir</i> followed by a path to the directory. This directory should be new or empty; use option <i>-overwrite</i> to allow writing results in the existing non-empty directory. 
 
 Example:
+
 ~~~~{.php}
 Draw[]> testgrid -outdir d:/occt/last_results -overwrite
 ~~~~
@@ -111,6 +112,7 @@ To re-run the test cases, which were detected as regressions on the previous run
 <i>dirname</i> is a path to the directory containing the results of the previous run. Only the test cases with *FAILED* and *IMPROVEMENT* statuses will be tested.
 
 Example:
+
 ~~~~{.php}
 Draw[]> testgrid -regress d:/occt/last_results
 ~~~~
@@ -329,6 +331,7 @@ Note: *TEST COMPLETED* string should be present in the output to indicate that t
 See [Creation and modification of tests](#testmanual_3) chapter for more information.
 
 Example:
+
 ~~~~{.php}
     if { [isdraw result] } {
         checkshape result
@@ -524,6 +527,7 @@ The test should run commands necessary to perform the tested operations, in gene
 Usually the script represents a set of commands that a person would run interactively to perform the operation and see its results, with additional comments to explain what happens.
 
 Example:
+
 ~~~~{.php}
 # Simple test of fusing box and sphere
 box b 10 10 10 
@@ -599,6 +603,7 @@ The test system can recognize an image file (snapshot) and include it in HTML lo
 The image format (defined by extension) should be *png*.
 
 Example:
+
 ~~~~{.php}
 xwd $::imagedir/${::casename}.png
 vdisplay result; vfit
@@ -642,6 +647,7 @@ The new test created for an unsolved problem should return BAD. The new test cre
 If the test produces an invalid result at a certain moment then the corresponding bug should be created in the OCCT issue tracker located at https://tracker.dev.opencascade.org, and the problem should be marked as TODO in the test script.
 
 The following statement should be added to such a test script:
+
 ~~~~{.php}
 puts "TODO BugNumber ListOfPlatforms: RegularExpression"
 ~~~~
@@ -651,6 +657,7 @@ Here:
 * *ListOfPlatforms* is a list of platforms, at which the bug is reproduced (Linux, Windows, MacOS, or All). Note that the platform name is custom for the OCCT test system; Use procedure *checkplatform* to get the platform name.
 
 Example:
+
 ~~~~{.php}
 Draw[2]> checkplatform
 Windows
@@ -659,6 +666,7 @@ Windows
 * RegularExpression is a regular expression, which should be matched against the line indicating the problem in the script output. 
 
 Example:
+
 ~~~~{.php}
 puts "TODO #22622 Mandriva2008: Abort .* an exception was raised"
 ~~~~
@@ -691,6 +699,7 @@ Here *ListOfPlatforms* and *RegularExpression* have the same meaning as in TODO 
 The REQUIRED statement can also be used to mask the message that would normally be interpreted as error (according to the rules defined in *parse.rules*) but should not be considered as such within the current test.
 
 Example:
+
 ~~~~{.php}
 puts "REQUIRED Linux: Faulty shapes in variables faulty_1 to faulty_5"
 ~~~~
@@ -726,6 +735,7 @@ You can extend the test system by adding your own tests. For that it is necessar
 Use Tcl command <i>_path_separator</i> to insert a platform-dependent separator to the path list.
 
 For example:
+
 ~~~~{.php}
 set env(CSF_TestScriptsPath) \
   $env(TestScriptsPath)[_path_separator]d:/MyOCCTProject/tests
@@ -1104,6 +1114,7 @@ This group allows  testing extended data exchange packages.
 Run command *checkshape* on the result (or intermediate) shape and make sure that *parse.rules* of the test grid or group reports bad shapes (usually recognized by word "Faulty") as error.
 
 Example
+
 ~~~~{.php}
 checkshape result
 ~~~~
@@ -1113,6 +1124,7 @@ To check the number of faults in the shape command *checkfaults* can be used.
 Use: checkfaults shape source_shape [ref_value=0]
 
 The default syntax of *checkfaults* command:
+
 ~~~~{.php}
 checkfaults results a_1
 ~~~~
@@ -1120,6 +1132,7 @@ checkfaults results a_1
 The command will check the number of faults in the source shape (*a_1*) and compare it
 with number of faults in the resulting shape (*result*). If shape *result* contains
 more faults, you will get an error:
+
 ~~~~{.php}
 checkfaults results a_1
 Error : Number of faults is 5
@@ -1160,6 +1173,7 @@ Allowed options are:
  *   <i>-multi_tol</i> -- tolerance multiplier.
 
 The default syntax of *checkmaxtol* command for comparison with the reference value:
+
 ~~~~{.php}
 checkmaxtol result -ref 0.00001
 ~~~~
@@ -1186,6 +1200,7 @@ set maxtol [checkmaxtol result]
 Use command *vprops, sprops,* or *lprops* to correspondingly measure volume, area, or length of the shape produced by the test. The value can be extracted from the result of the command by *regexp*.
 
 Example:
+
 ~~~~{.php}
 # check area of shape result with 1% tolerance
 regexp {Mass +: +([-0-9.+eE]+)} [sprops result] dummy area
@@ -1201,7 +1216,8 @@ The test system measures the amount of memory used by each test case. Considerab
 To check memory leak on a particular operation, run it in a cycle, measure the memory consumption at each step and compare it with a threshold value.
 The command *checktrend* (defined in *tests/bugs/begin*) can be used to analyze a sequence of memory measurements and to get a statistically based evaluation of the leak presence.
 
-Example: 
+Example:
+
 ~~~~{.php}
 set listmem {}
 for {set i 1} {$i < 100} {incr i} {
@@ -1218,7 +1234,7 @@ for {set i 1} {$i < 100} {incr i} {
 
 <h4><a id="testmanual_5_3_5">Visualization</a></h4>
 
-The following command sequence allows you to take a snapshot of the viewer, give it the name of the test case, and save in the directory indicated by Tcl variable *imagedir*. 
+The following command sequence allows you to take a snapshot of the viewer, give it the name of the test case, and save in the directory indicated by Tcl variable *imagedir*.
 
 ~~~~{.php}
 vinit
@@ -1254,6 +1270,7 @@ Allowed options are:
 Note that is required to use either option <i> -2d </i> or option <i> -3d</i>.
 
 Examples:
+
 ~~~~{.php}
 checkview -display result -2d -path ${imagedir}/${test_image}.png
 checkview -display result -3d -path ${imagedir}/${test_image}.png
@@ -1352,6 +1369,7 @@ This procedure checks color with tolerance (5x5 area).
 
 Next example will compare color of point with coordinates x=100 y=100 with RGB color R=1 G=0 B=0.
 If colors are not equal, procedure will check the nearest ones points (5x5 area)
+
 ~~~~{.php}
 checkcolor 100 100 1 0 0
 ~~~~
@@ -1436,32 +1454,38 @@ Note that options <i> -tri, -nod </i> and <i> -defl </i> do not work together wi
 Examples:
 
 Comparison with some reference values:
+
 ~~~~{.php}
 checktrinfo result -tri 129 -nod 131 -defl 0.01
 ~~~~
 
 Comparison with another mesh:
+
 ~~~~{.php}
 checktrinfo result -ref [tringo a]
 ~~~~
 
 Comparison of deflection with the max possible value:
+
 ~~~~{.php}
 checktrinfo result -max_defl 1
 ~~~~
 
 Check that the current values are not equal to zero:
+
 ~~~~{.php}
 checktrinfo result -tri -nod -defl
 ~~~~
 
 Check that the number of triangles and the number of nodes are not equal to some specific values:
+
 ~~~~{.php}
 checktrinfo result -tri !10 -nod !8
 ~~~~
 
 It is possible to compare current values with reference values with some tolerances.
 Use options <i>-tol_\* </i> for that.
+
 ~~~~{.php}
 checktrinfo result -defl 1 -tol_abs_defl 0.001
 ~~~~

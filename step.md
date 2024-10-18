@@ -1426,7 +1426,8 @@ In the description of commands, square brackets ([]) are used to indicate option
  
 <h3><a id="occt_step_6_2">Setting the interface parameters</a></h3>
 
-A set of parameters for importing and exporting STEP data is defined in the XSTEP resource file. In XSDRAW, these parameters can be viewed or changed using the command 
+A set of parameters for importing and exporting STEP data is defined in the XSTEP resource file. In XSDRAW, these parameters can be viewed or changed using the command
+
 ~~~~{.php}
 Draw:> param [<parameter_name> [<value>]] 
 ~~~~
@@ -1457,12 +1458,14 @@ For reading a STEP file, the following parameters are defined (see above, [the c
 | | read.maxprecision.val | real | Value of maximum precision | 
 
 It is possible either only to load a STEP file into memory (i.e. fill the *InterfaceModel* with data from the file), or to read it (i.e. load and convert all entities to OCCT shapes). 
-Loading is done by the command 
+Loading is done by the command
+
 ~~~~{.php}
 Draw:> xload <file_name>
 ~~~~
 Once the file is loaded, it is possible to investigate the structure of the loaded data. To find out how you do it, look in the beginning of the analysis subsection. 
-Reading a STEP file is done by the command 
+Reading a STEP file is done by the command
+
 ~~~~{.php}
 Draw:> stepread <file_name> <result_shape_name> [selection] 
 ~~~~
@@ -1498,7 +1501,7 @@ The procedure of analysis of data import can be divided into two stages:
 
 <h4><a id="occt_step_6_4_1">Checking file contents</a></h4>
 
-General statistics on the loaded data can be obtained by using the command 
+General statistics on the loaded data can be obtained by using the command
 
 ~~~~{.php}
 Draw:> data <symbol> 
@@ -1531,7 +1534,8 @@ The command *listtypes* gives a list of entity types, which were encountered in 
 
 The list cannot be shown for all entities but for a subset of them. This subset is defined by an optional selection argument (for the list of possible values for STEP, see the table above).
  
-Two commands are used to calculate statistics on the entities in the model: 
+Two commands are used to calculate statistics on the entities in the model:
+
 ~~~~{.php}
 Draw:> count <counter> [<selection>] 
 Draw:> listcount <counter> [<selection>] 
@@ -1606,7 +1610,7 @@ For writing shapes to a STEP file, the following parameters are defined (see abo
 | Value of uncertainty | Write.precision.val | real | Value of uncertainty (used if previous parameter is 2). | 
 
 Several shapes can be written in one file. To start writing a new file, enter command *Draw:> newmodel*. 
-Actually, command *newmodel* will clear the *InterfaceModel* to empty it, and the next command will convert the specified shape to STEP entities and add them to the *InterfaceModel*: 
+Actually, command *newmodel* will clear the *InterfaceModel* to empty it, and the next command will convert the specified shape to STEP entities and add them to the *InterfaceModel*:
 
 ~~~~{.php}
 Draw:> stepwrite <mode> <shape_name> [<file_name>] 
@@ -1619,7 +1623,8 @@ The following  modes are available :
     * *w* -- *geometric_curve_set* 
     * *s* -- *shell_based_surface_model* 
  
-After a successful translation, if *file_name* parameter is not specified, the procedure asks you whether to write a STEP model in the file or not: 
+After a successful translation, if *file_name* parameter is not specified, the procedure asks you whether to write a STEP model in the file or not:
+
 ~~~~{.php}
 execution status : 1 
 Mode (0 end, 1 file) : 

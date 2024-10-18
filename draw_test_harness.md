@@ -45,7 +45,7 @@ This documentation describes:
   * Data Exchange commands
   * Shape Healing commands
 
-This document is a reference manual. It contains a full description of each command. All descriptions have the format illustrated below for the exit command. 
+This document is a reference manual. It contains a full description of each command. All descriptions have the format illustrated below for the exit command.
 
 ~~~~{.php}
 exit
@@ -53,7 +53,7 @@ exit
 
 Terminates the Draw, TCL session. If the commands are read from a file using the source command, this will terminate the file. 
 
-**Example:** 
+**Example:**
 
 ~~~~{.php}
 # this is a very short example 
@@ -94,7 +94,7 @@ AISV               : TKViewerTest
 
 <h4><a id="occt_draw_1_3_3">Activation of commands implemented in the plug-in</a></h4>
 
-To load a plug-in declared in the resource file and to activate the commands the following command must be used in Test Harness: 
+To load a plug-in declared in the resource file and to activate the commands the following command must be used in Test Harness:
 
 ~~~~{.php}
 pload [-PluginFileName] [[Key1] [Key2]...]
@@ -105,12 +105,12 @@ Where:
 * <i>-PluginFileName</i> -- defines the name of a plug-in resource file (prefix "-" is mandatory) described above. If this parameter is omitted then the default name *DrawPlugin* is used. 
 * *Key* -- defines the key(s) enumerating plug-ins to be loaded. If no keys are specified then the key named *DEFAULT* is used (if there is no such key in the file then no plug-ins are loaded). 
 
-According to the OCCT resource file management rules, to access the resource file the environment variable *CSF_PluginFileNameDefaults* (and optionally *CSF_PluginFileNameUserDefaults*) must be set and point to the directory storing the resource file. If it is omitted then the plug-in resource file will be searched in the <i>$CASROOT/src/DrawResources</i> directory. 
+According to the OCCT resource file management rules, to access the resource file the environment variable *CSF_PluginFileNameDefaults* (and optionally *CSF_PluginFileNameUserDefaults*) must be set and point to the directory storing the resource file. If it is omitted then the plug-in resource file will be searched in the <i>$CASROOT/src/DrawResources</i> directory.
 
 ~~~~{.php}
 Draw[]        pload -DrawPlugin OCAF 
 ~~~~
-This command will search the resource file *DrawPlugin* using variable *CSF_DrawPluginDefaults* (and *CSF_DrawPluginUserDefaults*) and will start with the OCAF key. Since the *DrawPlugin* is the file shipped with Open CASCADE Technology it will be found in the <i>$CASROOT/src/DrawResources</i> directory (unless this location is redefined by user's variables). The OCAF key will be recursively extracted into two toolkits/plug-ins: *TKDCAF* and *TKViewerTest* (e.g. on Windows they correspond to *TKDCAF.dll* and *TKViewerTest.dll*). Thus, commands implemented for Visualization and OCAF will be loaded and activated in Test Harness. 
+This command will search the resource file *DrawPlugin* using variable *CSF_DrawPluginDefaults* (and *CSF_DrawPluginUserDefaults*) and will start with the OCAF key. Since the *DrawPlugin* is the file shipped with Open CASCADE Technology it will be found in the <i>$CASROOT/src/DrawResources</i> directory (unless this location is redefined by user's variables). The OCAF key will be recursively extracted into two toolkits/plug-ins: *TKDCAF* and *TKViewerTest* (e.g. on Windows they correspond to *TKDCAF.dll* and *TKViewerTest.dll*). Thus, commands implemented for Visualization and OCAF will be loaded and activated in Test Harness.
 
 ~~~~{.php}
 Draw[]        pload (equivalent to pload -DrawPlugin DEFAULT). 
@@ -135,7 +135,7 @@ This chapter is designed to give you a short outline of both the TCL language an
 
 TCL is an interpreted command language, not a structured language like C, Pascal, LISP or Basic. It uses a shell similar to that of csh. TCL is, however, easier to use than csh because control structures and procedures are easier to define. As well, because TCL does not assign a process to each command, it is faster than csh. 
 
-The basic program for TCL is a script. A script consists of one or more commands. Commands are separated by new lines or semicolons. 
+The basic program for TCL is a script. A script consists of one or more commands. Commands are separated by new lines or semicolons.
 
 ~~~~{.php}
 set a 24 
@@ -153,7 +153,8 @@ The following substitutions are performed by TCL:
 
 Variable substitution is triggered by the $ character (as with csh), the content of the variable is substituted; { } may be used as in csh to enclose the name of the variable.
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 # set a variable value 
 set file documentation 
@@ -175,7 +176,8 @@ Command substitution is triggered by the [ ] characters. The brackets must enclo
 
 Compare command construction in csh. 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 set degree 30 
 set pi 3.14159265 
@@ -189,7 +191,8 @@ TCL uses two forms of *quoting* to prevent substitution and word breaking.
 
 Double quote *quoting* enables the definition of a string with space and tabs as a single word. Substitutions are still performed inside the inverted commas " ". 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 # set msg to ;the price is 12.00; 
 set price 12.00 
@@ -198,7 +201,8 @@ set msg ;the price is $price;
 
 Braces *quoting* prevents all substitutions. Braces are also nested. The main use of braces is to defer evaluation when defining procedures and control structures. Braces are used for a clearer presentation of TCL scripts on several lines. 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 set x 0 
 # this will loop for ever 
@@ -221,7 +225,8 @@ set x [expr $x+1]
 
 Comments start with a \# character as the first non-blank character in a command. To add a comment at the end of the line, the comment must be preceded by a semi-colon to end the preceding command. 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 # This is a comment 
 set a 1 # this is not a comment 
@@ -231,7 +236,8 @@ set b 1; # this is a comment
 The number of words is never changed by substitution when parsing in TCL. For example, the result of a substitution is always a single word. This is different from csh but convenient as the behavior of the parser is more predictable. It may sometimes be necessary to force a second round of parsing. **eval** accomplishes this: it accepts several arguments, concatenates them and executes the resulting script. 
 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 # I want to delete two files 
 
@@ -257,7 +263,8 @@ There are many kinds of Draw variables, and new ones may be added with C++. Geom
 
 Draw numeric variables can be used within an expression anywhere a Draw command requires a numeric value. The *expr* command is useless in this case as the variables are stored not as strings but as floating point values. 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 # dset is used for numeric variables 
 # pi is a predefined Draw variable 
@@ -281,7 +288,8 @@ Without a value, *set* returns the content of the variable.
 
 *unset* deletes variables. It is also used to delete Draw variables.
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 set a "Hello world"
 set b "Goodbye" 
@@ -308,7 +316,8 @@ dval name
 *dval* evaluates an expression containing Draw numeric variables and returns the result as a string, even in the case of a single variable. This is not used in Draw commands as these usually interpret the expression. It is used for basic TCL commands expecting strings. 
 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 # z is set to 0 
 dset x 10 y 15 z 
@@ -327,6 +336,7 @@ puts ;x = [dval x], cos(x/pi) = [dval cos(x/pi)];
 <h4><a id="occt_draw_2_3_3">del, dall</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 del varname_pattern [varname_pattern ...] 
 dall
@@ -342,7 +352,8 @@ TCL uses lists. A list is a string containing elements separated by spaces or ta
 
 This allows you to insert lists within lists. 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 # a list of 3 strings 
 ;a b c; 
@@ -363,7 +374,7 @@ TCL allows looping using control structures. The control structures are implemen
 
 <h4><a id="occt_draw_2_5_1">if</a></h4>
 
-Syntax       
+Syntax
 
 ~~~~{.php}
 if condition script [elseif script .... else script] 
@@ -373,7 +384,8 @@ if condition script [elseif script .... else script]
 
 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 if {$x > 0} { 
 puts ;positive; 
@@ -388,7 +400,6 @@ puts ;negative;
 
 Syntax:
 
-
 ~~~~{.php}
 while condition script 
 for init condition reinit script 
@@ -397,7 +408,8 @@ foreach varname list script
 
 The three loop structures are similar to their C or csh equivalent. It is important to use braces to delay evaluation. **foreach** will assign the elements of the list to the variable before evaluating the script. \
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 # while example 
 dset x 1.1 
@@ -428,7 +440,8 @@ Within loops, the **break** and **continue** commands have the same effect as in
 
 **break** interrupts the innermost loop and **continue** jumps to the next iteration. 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 # search the index for which t$i has value ;secret; 
 for {set i 1} {$i <= 100} {incr i} { 
@@ -459,7 +472,8 @@ proc argumentlist script
 
 **return** gives a return value to the procedure. 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 # simple procedure 
 proc hello {} { 
@@ -494,7 +508,8 @@ upvar varname localname [varname localname ...]
 
 **Note** that in the following examples the \$ character is always necessarily used to access the arguments.
  
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 # convert degree to radian 
 # pi is a global variable 
@@ -545,7 +560,8 @@ Provides help or modifies the help information.
 
 Specifying the command returns its syntax and in some cases, information on the command, The joker \* is automatically added at the end so that all completing commands are returned as well. 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 # Gives help on all commands starting with *a* 
 ~~~~
@@ -576,7 +592,8 @@ If a command returns an error it is saved with a comment mark.
 
 The file created by **spy** can be executed with the **source** command. 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 # all commands will be saved in the file ;session; 
 spy session 
@@ -596,7 +613,8 @@ cpulimit [nbseconds]
 
 **cpulimit**limits a process after the number of seconds specified in nbseconds. It is used in tests to avoid infinite loops. **cpulimit** without arguments removes all existing limits. 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 #limit cpu to one hour 
 cpulimit 3600 
@@ -605,10 +623,11 @@ cpulimit 3600
 <h4><a id="occt_draw_3_1_5">wait</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 wait [nbseconds] 
 ~~~~
-Suspends execution for the number of seconds specified in *nbseconds*. The default value is ten (10) seconds. This is a useful command for a slide show. 
+Suspends execution for the number of seconds specified in *nbseconds*. The default value is ten (10) seconds. This is a useful command for a slide show.
 
 ~~~~{.php}
 # You have ten seconds ... 
@@ -633,7 +652,8 @@ With arguments, **chrono** is used to manage activated chronometers. You can per
   * display the current time (show).
   * display the current time with specified text (output example - *COUNTER text: N*), command <i>testdiff</i> will compare such outputs between two test runs (counter).
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 chrono 
 ==Chronometers activated. 
@@ -648,6 +668,7 @@ ptorus t 20 5
 <h4><a id="occt_draw_3_2_1">isdraw, directory</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 isdraw varname 
 directory [pattern] 
@@ -657,7 +678,8 @@ directory [pattern]
 
 Use **directory** to return a list of all Draw global variables matching a pattern. 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 set a 1 
 isdraw a 
@@ -689,7 +711,8 @@ dump varname [varname ...]
 
 **dump** returns a brief type description, the coordinates, and if need be, the parameters of a Draw variable. 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 circle c 0 0 1 0 5 
 whatis c 
@@ -711,6 +734,7 @@ Radius :5
 <h4><a id="occt_draw_3_2_3">renamevar, copy</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 renamevar varname tovarname [varname tovarname ...] 
 copy varname tovarname [varname tovarname ...] 
@@ -719,7 +743,8 @@ copy varname tovarname [varname tovarname ...]
   * **renamevar** changes the name of a Draw variable. The original variable will no longer exist. Note that the content is not modified. Only the name is changed. 
   * **copy** creates a new variable with a copy of the content of an existing variable. The exact behavior of **copy** is type dependent; in the case of certain topological variables, the content may still be shared. 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 circle c1 0 0 1 0 5 
 renamevar c1 c2 
@@ -731,6 +756,7 @@ copy c2 c3
 <h4><a id="occt_draw_3_2_4">datadir, save, restore</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 datadir [directory] 
 save variable [filename] 
@@ -747,7 +773,8 @@ If the path starts with a dot (.) only the last directory name will be changed i
 
 The exact content of the file is type-dependent. They are usually ASCII files and so, architecture independent. 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 # note how TCL accesses shell environment variables 
 # using $env() 
@@ -809,7 +836,7 @@ Handle(Geom2d_Circle) C1 = new Geom2d_Circle
 DrawTrSurf::Set(char*, C1); 
 ~~~~
 
-Example of *DBRep* 
+Example of *DBRep*
 
 ~~~~{.php}
 TopoDS_Solid B; 
@@ -820,7 +847,7 @@ DBRep::Set(char*,B);
 <h4><a id="occt_draw_3_3_2">get</a></h4>
 
 #### In DrawTrSurf package:
- 
+
 ~~~~{.php}
 Handle_Geom_Geometry Get(Standard_CString& Name) ; 
 ~~~~
@@ -869,6 +896,7 @@ Graphic commands are used to manage the Draw graphic system. Draw provides a 2d 
 <h4><a id="occt_draw_4_1_1">view, delete</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 view index type [X Y W H] 
 delete [index] 
@@ -889,7 +917,8 @@ Type selects from the following range:
 
 The index, the type, the current zoom are displayed in the window title . 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 # this is the content of the mu4 procedure 
 proc mu4 {} { 
@@ -943,7 +972,8 @@ perform the same on one or all 2d views.
 * **zoom** and **2dzoom** set the zoom factor to a value specified by you. The current zoom factor is always displayed in the window’s title bar. Zoom 20 represents a full screen view in a large window; zoom 10, a full screen view in a small one. 
 * **wzoom** (window zoom) allows you to select the area you want to zoom in on with the mouse. You will be prompted to give two of the corners of the area that you want to magnify and the rectangle so defined will occupy the window of the view. 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
     # set a zoom of 2.5 
     zoom 2.5 
@@ -965,7 +995,8 @@ pu [index]
 pd [index] 
 ~~~~
 
-The <i>p_</i> commands are used to pan. **pu** and **pd** pan up and down respectively; **pl** and **pr** pan to the left and to the right respectively. Each time the view is displaced by 40 pixels. When no index is given, all views will pan in the direction specified. 
+The <i>p_</i> commands are used to pan. **pu** and **pd** pan up and down respectively; **pl** and **pr** pan to the left and to the right respectively. Each time the view is displaced by 40 pixels. When no index is given, all views will pan in the direction specified.
+
 ~~~~{.php}
 # you have selected one anonometric view
 pu
@@ -991,7 +1022,8 @@ fit [index]
 
 When fitting all views a unique zoom is computed for all the views. All views are on the same scale. 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 # fit only view 1 
 fit 1 
@@ -1014,7 +1046,8 @@ r [index]
 
 **u**, **d**, **l**, **r** Rotate the object in view around its axis by five degrees up, down, left or right respectively. This command is restricted to axonometric and perspective views. 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 # rotate the view up 
 u 
@@ -1023,6 +1056,7 @@ u
 <h4><a id="occt_draw_4_1_7">focal, fu, fd</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 focal [f] 
 fu [index] 
@@ -1032,7 +1066,8 @@ fd [index]
 * **focal** changes the vantage point in perspective views. A low f value increases the perspective effect; a high one give a perspective similar to that of an axonometric view. The default value is 500. 
 * **fu** and **fd** increase or decrease the focal value by 10%. **fd** makes the eye closer to the object. 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 pers 
 repeat 10 fd 
@@ -1054,7 +1089,8 @@ color index name
 
 The default values are: 0 White, 1 Red, 2 Green, 3 Blue, 4 Cyan, 5 Gold, 6 Magenta, 7 Marron, 8 Orange, 9 Pink, 10 Salmon, 11 Violet, 12 Yellow, 13 Khaki, 14 Coral. 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 # change the value of blue 
 color 3 "navy blue" 
@@ -1066,6 +1102,7 @@ color 3 "navy blue"
 <h4><a id="occt_draw_4_1_9">dtext</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 dtext [x y [z]] string 
 ~~~~
@@ -1074,7 +1111,8 @@ dtext [x y [z]] string
 
 The coordinates are real space coordinates. 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 # mark the origins 
 dtext 0 0 bebop 
@@ -1084,6 +1122,7 @@ dtext 0 0 0 bebop
 <h4><a id="occt_draw_4_1_10">hardcopy, hcolor, xwd</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 hardcopy [index] 
 hcolor index width gray 
@@ -1094,7 +1133,8 @@ xwd [index] filename
 * **hcolor** lets you change the aspect of lines in the postscript file. It allows to specify a width and a gray level for one of the 16 colors. **width** is measured in points with default value as 1, **gray** is the gray level from 0 = black to 1 = white with default value as 0. All colors are bound to the default values at the beginning. 
 * **xwd** creates an X window xwd file from an active view. By default, the index is set to1. To visualize an xwd file, use the unix command **xwud**. 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 # all blue lines (color 3) 
 # will be half-width and gray 
@@ -1119,6 +1159,7 @@ See also: **color**
 <h4><a id="occt_draw_4_1_11">wclick, pick</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 wclick 
 pick index X Y Z b [nowait] 
@@ -1137,7 +1178,8 @@ This option is useful for tracking the pointer.
 
 **Note** that the results are stored in Draw numeric variables.
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 # make a circle at mouse location 
 pick index x y z b 
@@ -1167,7 +1209,8 @@ The variable name "." (dot) has a special status in Draw. Any Draw command expec
   * If the dot is an output argument, an unnamed object will be created. Of course this makes sense only for graphic objects: if you create an unnamed number you will not be able to access it. This feature is used when you want to create objects for display only.
   * If you do not see what you expected while executing loops or sourcing files, use the **repaint** and **dflush** commands.
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 # OK use dot to dump an object on the screen 
 dump . 
@@ -1206,7 +1249,8 @@ By default, Draw automatically displays any graphic object as soon as it is crea
 
 When **autodisplay** is off, using the dot return argument is ineffective. 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 # c is displayed 
 circle c 0 0 1 0 5 
@@ -1223,6 +1267,7 @@ display c
 <h4><a id="occt_draw_4_1_13">display, donly</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 display varname [varname ...] 
 donly varname [varname ...] 
@@ -1231,7 +1276,8 @@ donly varname [varname ...]
 * **display** makes objects visible. 
 * **donly** *display only* makes objects visible and erases all other objects. It is very useful to extract one object from a messy screen. 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 \# to see all objects 
 foreach var [directory] {display $var} 
@@ -1256,7 +1302,8 @@ clear
 **clear** erases only 3d objects and **2dclear** only 2d objects. **erase** without arguments is similar to  **clear; 2dclear**.
 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 # erase eveerything with a name starting with c_ 
 foreach var [directory c_*] {erase $var} 
@@ -1269,6 +1316,7 @@ foreach var [directory c_*] {erase $var}
 
 These commands have the same meaning as correspondingly display, donly and erase, but with the difference that they evaluate the arguments using glob pattern rules.
 For example, to display all objects with names d_1, d_2, d_3, etc. it is enough to run the command:
+
 ~~~~{.php}
 disp d_*
 ~~~~
@@ -1311,6 +1359,7 @@ Syntax:
 @snippet ViewerTest_ViewerCommands.cxx vtop
 
 **Example:**
+
 ~~~~{.php}
 vinit
 box b 10 10 10
@@ -1325,6 +1374,7 @@ Syntax:
 @snippet ViewerTest_ViewerCommands.cxx vaxo
 
 **Example:**
+
 ~~~~{.php}
 vinit
 box b 10 10 10
@@ -1404,6 +1454,7 @@ Syntax:
 @snippet ViewerTest_ViewerCommands.cxx vcamera
 
 **Example:**
+
 ~~~~{.php}
 vinit
 box b 10 10 10
@@ -1418,6 +1469,7 @@ Syntax:
 @snippet ViewerTest_ViewerCommands.cxx vstereo
 
 **Example:**
+
 ~~~~{.php}
 vinit
 box b 10 10 10
@@ -1437,6 +1489,7 @@ Syntax:
 @snippet ViewerTest.cxx vdisplay
 
 **Example:**
+
 ~~~~{.php}
 vinit
 box b 40 40 40 10 10 10
@@ -1451,6 +1504,7 @@ Syntax:
 @snippet ViewerTest.cxx vdonly
 
 **Example:**
+
 ~~~~{.php}
 vinit
 box b 40 40 40 10 10 10
@@ -1465,6 +1519,7 @@ Syntax:
 @snippet ViewerTest.cxx vdisplayall
 
 **Example:**
+
 ~~~~{.php}
 vinit
 box b 40 40 40 10 10 10
@@ -1479,6 +1534,7 @@ Syntax:
 @snippet ViewerTest.cxx verase
 
 **Example:**
+
 ~~~~{.php}
 vinit
 box b1  40  40  40 10 10 10
@@ -1498,6 +1554,7 @@ Syntax:
 @snippet ViewerTest.cxx veraseall
 
 **Example:**
+
 ~~~~{.php}
 vinit
 box b1  40  40  40 10 10 10
@@ -1517,6 +1574,7 @@ Syntax:
 @snippet ViewerTest.cxx vsetdispmode
 
 **Example:**
+
 ~~~~{.php}
 vinit
 box b 10 10 10
@@ -1546,6 +1604,7 @@ Syntax:
 @snippet ViewerTest.cxx vaspects
 
 Aliases:
+
 ~~~~{.php}
 vsetcolor [-noupdate|-update] [name] ColorName
 ~~~~
@@ -1587,6 +1646,7 @@ Manages presentation properties (color, material, transparency) of all objects, 
 *STEELBLUE*, *STEELBLUE1*, *STEELBLUE2*, *STEELBLUE3*, *STEELBLUE4*, *TAN*, *TAN1*, *TAN2*, *TAN3*, *TAN4*, *THISTLE*, *THISTLE1*, *THISTLE2*, *THISTLE3*, *THISTLE4*, *TOMATO*, *TOMATO1*, *TOMATO2*, *TOMATO3*, *TOMATO4*,
 *TURQUOISE*, *TURQUOISE1*, *TURQUOISE2*, *TURQUOISE3*, *TURQUOISE4*, *VIOLET*, *VIOLETRED*, *VIOLETRED1*, *VIOLETRED2*, *VIOLETRED3*, *VIOLETRED4*, *WHEAT*, *WHEAT1*, *WHEAT2*, *WHEAT3*, *WHEAT4*, *WHITE*, *WHITESMOKE*,
 *YELLOW*, *YELLOW1*, *YELLOW2*, *YELLOW3*, *YELLOW4* and *YELLOWGREEN*.
+
 ~~~~{.php}
 vaspects    [name] [-setColor ColorName] [-setColor R G B] [-unsetColor]
 vsetcolor   [name] ColorName
@@ -1595,6 +1655,7 @@ vunsetcolor [name]
 
 **Transparency** may be between 0.0 (opaque) and 1.0 (fully transparent).
 **Warning**: at 1.0 the shape becomes invisible.
+
 ~~~~{.php}
 vaspects           [name] [-setTransparency Value] [-unsetTransparency]
 vsettransparency   [name] Value
@@ -1603,6 +1664,7 @@ vunsettransparency [name]
 
 **Material** name can be *BRASS*, *BRONZE*, *COPPER*, *GOLD*, *PEWTER*, *PLASTER*, *PLASTIC*, *SILVER*, *STEEL*, *STONE*, *SHINY_PLASTIC*, *SATIN*,
 *METALIZED*, *NEON_GNC*, *CHROME*, *ALUMINIUM*, *OBSIDIAN*, *NEON_PHC*, *JADE*, *WATER*, *GLASS*, *DIAMOND* or *CHARCOAL*.
+
 ~~~~{.php}
 vaspects       [name] [-setMaterial MaterialName] [-unsetMaterial]
 vsetmaterial   [name] MaterialName
@@ -1610,6 +1672,7 @@ vunsetmaterial [name]
 ~~~~
 
 **Line width** specifies width of the edges. The width value may be between 0.0 and 10.0.
+
 ~~~~{.php}
 vaspects    [name] [-setWidth LineWidth] [-unsetWidth]
 vsetwidth   [name] LineWidth
@@ -1617,6 +1680,7 @@ vunsetwidth [name]
 ~~~~
 
 **Example:**
+
 ~~~~{.php}
 vinit
 box b 10 10 10
@@ -1633,7 +1697,8 @@ vrotate 10 10 10
 Syntax:
 @snippet ViewerTest.cxx vsetshading
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 vinit 
 psphere s 20 
@@ -1663,7 +1728,8 @@ Syntax:
 Syntax:
 @snippet ViewerTest.cxx vsub
  
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 vinit 
 box b 10 10 10 
@@ -1700,6 +1766,7 @@ Syntax:
 @snippet ViewerTest_ViewerCommands.cxx vrenderparams
 
 **Example:**
+
 ~~~~{.php}
 vinit
 box b 10 10 10
@@ -1720,7 +1787,8 @@ Syntax:
 Syntax:
 @snippet ViewerTest_ObjectCommands.cxx vtrihedron
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 vinit 
 vtrihedron tr1
@@ -1741,7 +1809,8 @@ Syntax:
 Syntax:
 @snippet ViewerTest_ObjectCommands.cxx vsize
  
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 vinit 
 vtrihedron tr1 
@@ -1754,7 +1823,8 @@ vsize tr2 400
 Syntax:
 @snippet ViewerTest_ObjectCommands.cxx vaxis
  
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 vinit 
 vtrihedron tr 
@@ -1777,6 +1847,7 @@ Syntax:
 @snippet ViewerTest_ObjectCommands.cxx vpoint
 
 **Example:**
+
 ~~~~{.php}
 vinit
 vpoint p 0 0 0
@@ -1788,6 +1859,7 @@ Syntax:
 @snippet ViewerTest_ObjectCommands.cxx vplane
 
 **Example:**
+
 ~~~~{.php}
 vinit
 vpoint p1 0 50 0
@@ -1812,6 +1884,7 @@ Syntax:
 @snippet ViewerTest_ObjectCommands.cxx vline
 
 **Example:**
+
 ~~~~{.php}
 vinit
 vtrihedron tr
@@ -1827,6 +1900,7 @@ Syntax:
 @snippet ViewerTest_ObjectCommands.cxx vcircle
  
 **Example:**
+
 ~~~~{.php}
 vinit
 vtrihedron tr
@@ -1847,6 +1921,7 @@ Syntax:
 @snippet ViewerTest_ObjectCommands.cxx vselmode
 
 **Example:**
+
 ~~~~{.php}
 vinit
 vpoint p1 0 0 0
@@ -1861,6 +1936,7 @@ Syntax:
 @snippet ViewerTest_ObjectCommands.cxx vconnect
 
 **Example:**
+
 ~~~~{.php}
 vinit
 vpoint p1 0 0 0
@@ -1877,6 +1953,7 @@ Syntax:
 @snippet ViewerTest_ObjectCommands.cxx vtriangle
 
 **Example:**
+
 ~~~~{.php}
 vinit
 vpoint p1 0 0 0
@@ -1891,6 +1968,7 @@ Syntax:
 @snippet ViewerTest_ObjectCommands.cxx vsegment
 
 **Example:**
+
 ~~~~{.php}
 vinit
 vpoint p1 0 0 0
@@ -1904,6 +1982,7 @@ Syntax:
 @snippet ViewerTest_ObjectCommands.cxx vpointcloud
 
 **Example:**
+
 ~~~~{.php}
 vinit
 vpointcloud pc 0 0 0 100 100000 surface -randColor
@@ -1916,6 +1995,7 @@ Syntax:
 @snippet ViewerTest_ViewerCommands.cxx vclipplane
 
 **Example:**
+
 ~~~~{.php}
 vinit
 vclipplane pln1 -equation 1 0 0 -0.1 -set Driver1/Viewer1/View1
@@ -1935,6 +2015,7 @@ Syntax:
 **Attention:** length dimension can't be built without working plane.
 
 **Example:**
+
 ~~~~{.php}
 vinit
 vpoint p1 0 0 0
@@ -1955,6 +2036,7 @@ Syntax:
 @snippet ViewerTest_RelationCommands.cxx vdimparam
 
 **Example:**
+
 ~~~~{.php}
 vinit
 vpoint p1 0 0 0
@@ -1972,6 +2054,7 @@ Syntax:
 @snippet ViewerTest_RelationCommands.cxx vangleparam
 
 **Example:**
+
 ~~~~{.php}
 vinit
 vpoint p1 0 0 0
@@ -1988,6 +2071,7 @@ Syntax:
 @snippet ViewerTest_RelationCommands.cxx vlengthparam
 
 **Example:**
+
 ~~~~{.php}
 vinit
 vpoint p1 20 20 0
@@ -2005,6 +2089,7 @@ Syntax:
 @snippet ViewerTest_RelationCommands.cxx vmovedim
 
 **Example:**
+
 ~~~~{.php}
 vinit
 vpoint p1 0 0 0
@@ -2029,6 +2114,7 @@ You can control the number of occurrences of the texture on a face, the position
 <h4><a id="occt_draw_4_5_1">meshfromstl</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 meshfromstl meshname file
 ~~~~
@@ -2036,6 +2122,7 @@ meshfromstl meshname file
 Creates a *MeshVS_Mesh* object based on STL file data. The object will be displayed immediately.
  
 **Example:**
+
 ~~~~{.php}
 meshfromstl mesh myfile.stl
 ~~~~
@@ -2043,6 +2130,7 @@ meshfromstl mesh myfile.stl
 <h4><a id="occt_draw_4_5_2">vsetdispmode</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 vsetdispmode meshname displaymode
 ~~~~
@@ -2053,6 +2141,7 @@ Changes the display mode of object **meshname**. The **displaymode** is integer 
 * *3* for *shrink* mode.
 
 **Example:**
+
 ~~~~{.php}
 vinit
 meshfromstl mesh myfile.stl
@@ -2062,6 +2151,7 @@ vsetdispmode mesh 2
 <h4><a id="occt_draw_4_5_3">vselmode</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 vselmode meshname selectionmode {on|off}
 ~~~~
@@ -2077,6 +2167,7 @@ The *selectionmode* is integer OR-combination of mode flags (`MeshVS_SelectionMo
 * *256* -- groups (not supported in STL).
 
 **Example:**
+
 ~~~~{.php}
 vinit
 meshfromstl mesh myfile.stl
@@ -2086,6 +2177,7 @@ vselmode mesh 1
 <h4><a id="occt_draw_4_5_4">meshshadcolor</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 meshshadcolor meshname red green blue
 ~~~~
@@ -2093,6 +2185,7 @@ meshshadcolor meshname red green blue
 Changes the face interior color of object **meshname**. The *red*, *green* and *blue* are real values between *0* and *1*.
 
 **Example:**
+
 ~~~~{.php}
 vinit
 meshfromstl mesh myfile.stl
@@ -2102,6 +2195,7 @@ meshshadcolormode mesh 0.5 0.5 0.5
 <h4><a id="occt_draw_4_5_5">meshlinkcolor</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 meshlinkcolor meshname red green blue
 ~~~~
@@ -2109,6 +2203,7 @@ meshlinkcolor meshname red green blue
 Changes the color of face borders for object **meshname**. The *red*, *green* and *blue* are real values between *0* and *1*.
 
 **Example:**
+
 ~~~~{.php}
 vinit
 meshfromstl mesh myfile.stl
@@ -2118,6 +2213,7 @@ meshlinkcolormode mesh 0.5 0.5 0.5
 <h4><a id="occt_draw_4_5_6">meshmat</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 meshmat meshname material [transparency]
 ~~~~
@@ -2146,6 +2242,7 @@ Changes the material of object **meshname**.
 * *18 -- JADE*.
  
 **Example:**
+
 ~~~~{.php}
 vinit
 meshfromstl mesh myfile.stl
@@ -2155,6 +2252,7 @@ meshmat mesh 18
 <h4><a id="occt_draw_4_5_7">meshshrcoef</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 meshshrcoef meshname shrinkcoefficient
 ~~~~
@@ -2164,6 +2262,7 @@ In the shrink mode the face is shown as a congruent part of a usual face, so tha
 The *shrinkcoefficient* is a positive real number.
 
 **Example:**
+
 ~~~~{.php}
 vinit
 meshfromstl mesh myfile.stl
@@ -2173,6 +2272,7 @@ meshshrcoef mesh 0.05
 <h4><a id="occt_draw_4_5_8">meshshow</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 meshshow meshname
 ~~~~
@@ -2180,7 +2280,8 @@ meshshow meshname
 Displays **meshname** in the viewer (if it is erased).
 The same as calling `vdisplay`.
  
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 vinit
 meshfromstl mesh myfile.stl
@@ -2190,6 +2291,7 @@ meshshow mesh
 <h4><a id="occt_draw_4_5_9">meshhide</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 meshhide meshname
 ~~~~
@@ -2198,6 +2300,7 @@ Hides **meshname** in the viewer.
 The same as calling `verase`.
 
 **Example:**
+
 ~~~~{.php}
 vinit
 meshfromstl mesh myfile.stl
@@ -2207,6 +2310,7 @@ meshhide mesh
 <h4><a id="occt_draw_4_5_10">meshhidesel</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 meshhidesel meshname
 ~~~~
@@ -2216,6 +2320,7 @@ Hides only selected entities. The other part of **meshname** remains visible.
 <h4><a id="occt_draw_4_5_11">meshshowsel</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 meshshowsel meshname
 ~~~~
@@ -2225,6 +2330,7 @@ Shows only selected entities. The other part of **meshname** becomes invisible.
 <h4><a id="occt_draw_4_5_12">meshshowall</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 meshshowall meshname
 ~~~~
@@ -2234,6 +2340,7 @@ Changes the state of all entities to visible for **meshname**.
 <h4><a id="occt_draw_4_5_13">vremove</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 vremove meshname
 ~~~~
@@ -2241,6 +2348,7 @@ vremove meshname
 Deletes MeshVS_Mesh object **meshname**.
 
 **Example:**
+
 ~~~~{.php}
 vinit
 meshfromstl mesh myfile.stl
@@ -2258,6 +2366,7 @@ A specific plugin with alias *VIS* should be loaded to have access to VIS functi
 <h4><a id="occt_draw_4_6_1">ivtkinit</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 ivtkinit
 ~~~~
@@ -2269,13 +2378,15 @@ Creates a window for VTK viewer.
 <h4><a id="occt_draw_4_6_2">ivtkdisplay</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 ivtkdisplay name1 [name2] …[name n]
 ~~~~
 
 Displays named objects.
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 ivtkinit
 # create cone
@@ -2289,6 +2400,7 @@ ivtkdisplay c
 <h4><a id="occt_draw_4_6_3">ivtkerase</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 ivtkerase [name1] [name2] … [name n]
 ~~~~
@@ -2296,6 +2408,7 @@ ivtkerase [name1] [name2] … [name n]
 Erases named objects. If no arguments are passed, erases all displayed objects.
 
 **Example:**
+
 ~~~~{.php}
 ivtkinit
 # create a sphere
@@ -2315,6 +2428,7 @@ ivtkerase s c
 <h4><a id="occt_draw_4_6_4">ivtkfit</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 ivtkfit
 ~~~~
@@ -2324,6 +2438,7 @@ Automatic zoom/panning.
 <h4><a id="occt_draw_4_6_5">ivtkdispmode</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 ivtksetdispmode [name] {0|1}
 ~~~~
@@ -2332,6 +2447,7 @@ Sets display mode for a named object. If no arguments are passed, sets the given
 The possible modes are: 0 (WireFrame) and 1 (Shading).
 
 **Example:**
+
 ~~~~{.php}
 ivtkinit
 # create a cone
@@ -2347,6 +2463,7 @@ ivtksetdispmode c 1
 <h4><a id="occt_draw_4_6_6">ivtksetselmode</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 ivtksetselmode [name] mode {0|1}
 ~~~~
@@ -2354,6 +2471,7 @@ ivtksetselmode [name] mode {0|1}
 Sets selection mode for a named object. If no arguments are passed, sets the given selection mode for all the displayed objects.
 
 **Example:**
+
 ~~~~{.php}
 ivtkinit
 # load a shape from file
@@ -2369,6 +2487,7 @@ ivtksetselmode a 4 1
 <h4><a id="occt_draw_4_6_7">ivtkmoveto</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 ivtkmoveto x y
 ~~~~
@@ -2376,6 +2495,7 @@ ivtkmoveto x y
 Imitates mouse cursor moving to point with the given display coordinates **x**,**y**.
 
 **Example:**
+
 ~~~~{.php}
 ivtkinit
 pcone c 5 0 10
@@ -2386,6 +2506,7 @@ ivtkmoveto 40 50
 <h4><a id="occt_draw_4_6_8">ivtkselect</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 ivtkselect x y
 ~~~~
@@ -2393,6 +2514,7 @@ ivtkselect x y
 Imitates mouse cursor moving to point with the given display coordinates and performs selection at this point.
 
 **Example:**
+
 ~~~~{.php}
 ivtkinit
 pcone c 5 0 10
@@ -2403,6 +2525,7 @@ ivtkselect 40 50
 <h4><a id="occt_draw_4_6_9">ivtkdump</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 ivtkdump *filename* [buffer={rgb|rgba|depth}] [width height] [stereoproj={L|R}]
 ~~~~
@@ -2414,6 +2537,7 @@ Dumps the contents of VTK viewer to image. It supports:
 * dumping of stereo projections (left or right).
 
 **Example:**
+
 ~~~~{.php}
 ivtkinit
 pcone c 5 0 10
@@ -2424,6 +2548,7 @@ ivtkdump D:/ConeSnapshot.png rgb 768 768
 <h4><a id="occt_draw_4_6_10">ivtkbgcolor</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 ivtkbgcolor r g b [r2 g2 b2]
 ~~~~
@@ -2431,6 +2556,7 @@ ivtkbgcolor r g b [r2 g2 b2]
 Sets uniform background color or gradient background if second triple of parameters is set. Color parameters r,g,b have to be chosen in the interval  [0..255].
 
 **Example:**
+
 ~~~~{.php}
 ivtkinit
 ivtkbgcolor 200 220 250
@@ -2454,13 +2580,15 @@ This chapter contains a set of commands for Open CASCADE Technology Application 
 <h4><a id="occt_draw_5_1_1">NewDocument</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 NewDocument docname [format]
 ~~~~
 
 Creates a new **docname** document with MDTV-Standard or described format. 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 # Create new document with default (MDTV-Standard) format 
 NewDocument D 
@@ -2472,13 +2600,15 @@ NewDocument D2 BinOcaf
 <h4><a id="occt_draw_5_1_2">IsInSession</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 IsInSession path
 ~~~~
 
 Returns *0*, if **path** document is managed by the application session, *1* -- otherwise. 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 IsInSession /myPath/myFile.std 
 ~~~~
@@ -2486,6 +2616,7 @@ IsInSession /myPath/myFile.std
 <h4><a id="occt_draw_5_1_3">ListDocuments</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 ListDocuments
 ~~~~
@@ -2496,6 +2627,7 @@ Makes a list of documents handled during the session of the application.
 <h4><a id="occt_draw_5_1_4">Open</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 Open path docname [-stream]
 ~~~~
@@ -2504,7 +2636,8 @@ Retrieves the document of file **docname** in the path **path**. Overwrites the 
 
 option <i>-stream</i> activates usage of alternative interface of OCAF persistence working with C++ streams instead of file names.
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 Open /myPath/myFile.std D
 ~~~~
@@ -2512,13 +2645,15 @@ Open /myPath/myFile.std D
 <h4><a id="occt_draw_5_1_5">Close</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 Close docname
 ~~~~
 
 Closes **docname** document. The document is no longer handled by the applicative session. 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 Close D 
 ~~~~
@@ -2526,13 +2661,15 @@ Close D
 <h4><a id="occt_draw_5_1_6">Save</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 Save docname
 ~~~~
 
 Saves **docname** active document. 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 Save D 
 ~~~~
@@ -2540,6 +2677,7 @@ Save D
 <h4><a id="occt_draw_5_1_7">SaveAs</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 SaveAs docname path [-stream]
 ~~~~
@@ -2548,7 +2686,8 @@ Saves the active document in the file **docname** in the path **path**. Overwrit
 
 option <i>-stream</i> activates usage of alternative interface of OCAF persistence working with C++ streams instead of file names.
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 SaveAs D /myPath/myFile.std
 ~~~~
@@ -2566,6 +2705,7 @@ Label docname entry
 Creates the label expressed by <i>\<entry\></i> if it does not exist.
 
 Example
+
 ~~~~{.php}
 Label D 0:2
 ~~~~
@@ -2580,6 +2720,7 @@ NewChild docname [taggerlabel = Root label]
 Finds (or creates) a *TagSource* attribute located at father label of <i>\<taggerlabel\></i> and makes a new child label.
 
 Example
+
 ~~~~{.php}
 # Create new child of root label
 NewChild D
@@ -2592,12 +2733,14 @@ NewChild D 0:2
 <h4><a id="occt_draw_5_2_3">Children</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 Children docname label
 ~~~~
 Returns the list of attributes of label.
 
 Example
+
 ~~~~{.php}
 Children D 0:2
 ~~~~
@@ -2605,12 +2748,14 @@ Children D 0:2
 <h4><a id="occt_draw_5_2_4">ForgetAll</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 ForgetAll docname label
 ~~~~
 Forgets all attributes of the label.
 
 Example
+
 ~~~~{.php}
 ForgetAll D 0:2
 ~~~~
@@ -2621,13 +2766,15 @@ ForgetAll D 0:2
 <h4><a id="occt_draw_5_3_1">Main</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 Main docname
 ~~~~
 
 Returns the main label of the framework. 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 Main D 
 ~~~~
@@ -2635,6 +2782,7 @@ Main D
 <h4><a id="occt_draw_5_3_2">UndoLimit</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 UndoLimit docname [value=0]
 ~~~~
@@ -2642,7 +2790,8 @@ UndoLimit docname [value=0]
 
 Sets the limit on the number of Undo Delta stored. **0** will disable Undo on the document. A negative *value* means that there is no limit. Note that by default Undo is disabled. Enabling it will take effect with the next call to *NewCommand*. Of course, this limit is the same for Redo 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 UndoLimit D 100 
 ~~~~
@@ -2650,13 +2799,15 @@ UndoLimit D 100
 <h4><a id="occt_draw_5_3_3">Undo</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 Undo docname [value=1]
 ~~~~
 
 Undoes **value** steps. 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 Undo D 
 ~~~~
@@ -2664,13 +2815,15 @@ Undo D
 <h4><a id="occt_draw_5_3_4">Redo</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 Redo docname [value=1]
 ~~~~
 
 Redoes **value** steps.
  
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 Redo D 
 ~~~~
@@ -2678,6 +2831,7 @@ Redo D
 <h4><a id="occt_draw_5_3_5">OpenCommand</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 OpenCommand docname
 ~~~~
@@ -2685,6 +2839,7 @@ OpenCommand docname
 Opens a new command transaction. 
 
 **Example:**
+
 ~~~~{.php}
 OpenCommand D
 ~~~~
@@ -2692,13 +2847,15 @@ OpenCommand D
 <h4><a id="occt_draw_5_3_6">CommitCommand</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 CommitCommand docname
 ~~~~
 
 Commits the Command transaction. 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 CommitCommand D
 ~~~~
@@ -2706,13 +2863,15 @@ CommitCommand D
 <h4><a id="occt_draw_5_3_7">NewCommand</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 NewCommand docname
 ~~~~
 
 This is a shortcut for Commit and Open transaction. 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 NewCommand D 
 ~~~~
@@ -2720,13 +2879,15 @@ NewCommand D
 <h4><a id="occt_draw_5_3_8">AbortCommand</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 AbortCommand docname
 ~~~~
 
 Aborts the Command transaction. 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 AbortCommand D 
 ~~~~
@@ -2734,13 +2895,15 @@ AbortCommand D
 <h4><a id="occt_draw_5_3_9">Copy</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 Copy docname entry Xdocname Xentry
 ~~~~
 
 Copies the contents of *entry* to *Xentry*. No links are registered. 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 Copy D1 0:2 D2 0:4 
 ~~~~
@@ -2748,13 +2911,15 @@ Copy D1 0:2 D2 0:4
 <h4><a id="occt_draw_5_3_10">UpdateLink</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 UpdateLink docname [entry] 
 ~~~~
 
 Updates external reference set at *entry*. 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 UpdateLink D 
 ~~~~
@@ -2762,6 +2927,7 @@ UpdateLink D
 <h4><a id="occt_draw_5_3_11">CopyWithLink</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 CopyWithLink docname entry Xdocname Xentry
 ~~~~
@@ -2769,7 +2935,8 @@ CopyWithLink docname entry Xdocname Xentry
 Aborts the Command transaction. 
 Copies the content of *entry* to *Xentry*. The link is registered with an *Xlink* attribute at *Xentry*  label. 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 CopyWithLink D1 0:2 D2 0:4
 ~~~~
@@ -2777,13 +2944,15 @@ CopyWithLink D1 0:2 D2 0:4
 <h4><a id="occt_draw_5_3_12">UpdateXLinks</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 UpdateXLinks docname entry
 ~~~~
 
 Sets modifications on labels impacted by external references to the *entry*. The *document* becomes invalid and must be recomputed 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 UpdateXLinks D 0:2 
 ~~~~
@@ -2791,13 +2960,15 @@ UpdateXLinks D 0:2
 <h4><a id="occt_draw_5_3_13">DumpDocument</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 DumpDocument docname
 ~~~~
 
 Displays parameters of *docname* document. 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 DumpDocument D 
 ~~~~
@@ -2808,13 +2979,15 @@ DumpDocument D
 <h4><a id="occt_draw_5_4_1">MakeDF</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 MakeDF dfname
 ~~~~
 
 Creates a new data framework. 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 MakeDF D 
 ~~~~
@@ -2822,13 +2995,15 @@ MakeDF D
 <h4><a id="occt_draw_5_4_2">ClearDF</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 ClearDF dfname
 ~~~~
 
 Clears a data framework. 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 ClearDF D 
 ~~~~
@@ -2836,13 +3011,15 @@ ClearDF D
 <h4><a id="occt_draw_5_4_3">CopyDF</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 CopyDF dfname1 entry1 [dfname2] entry2
 ~~~~
 
 Copies a data framework. 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 CopyDF D 0:2 0:4 
 ~~~~
@@ -2850,13 +3027,15 @@ CopyDF D 0:2 0:4
 <h4><a id="occt_draw_5_4_4">CopyLabel</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 CopyLabel dfname fromlabel tolablel
 ~~~~
 
 Copies a label. 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 CopyLabel D1 0:2 0:4 
 ~~~~
@@ -2864,13 +3043,15 @@ CopyLabel D1 0:2 0:4
 <h4><a id="occt_draw_5_4_5">MiniDumpDF</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 MiniDumpDF dfname
 ~~~~
 
 Makes a mini-dump of a data framework. 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 MiniDumpDF D 
 ~~~~
@@ -2878,13 +3059,15 @@ MiniDumpDF D
 <h4><a id="occt_draw_5_4_6">XDumpDF</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 XDumpDF dfname
 ~~~~
 
 Makes an extended dump of a data framework. 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 XDumpDF D
 ~~~~
@@ -2894,13 +3077,15 @@ XDumpDF D
 <h4><a id="occt_draw_5_5_1">SetInteger</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 SetInteger dfname entry value
 ~~~~
 
 Finds or creates an Integer attribute at *entry* label and sets *value*. 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 SetInteger D 0:2 100 
 ~~~~
@@ -2908,13 +3093,15 @@ SetInteger D 0:2 100
 <h4><a id="occt_draw_5_5_2">GetInteger</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 GetInteger dfname entry [drawname]
 ~~~~
 
 Gets a value of an Integer attribute at *entry* label and sets it to *drawname* variable, if it is defined. 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 GetInteger D 0:2 Int1 
 ~~~~
@@ -2922,13 +3109,15 @@ GetInteger D 0:2 Int1
 <h4><a id="occt_draw_5_5_3">SetReal</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 SetReal dfname entry value
 ~~~~
 
 Finds or creates a Real attribute at *entry* label and sets *value*. 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 SetReal D 0:2 100. 
 ~~~~
@@ -2936,13 +3125,15 @@ SetReal D 0:2 100.
 <h4><a id="occt_draw_5_5_4">GetReal</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 GetReal dfname entry [drawname]
 ~~~~
 
 Gets a value of a Real attribute at *entry* label and sets it to *drawname* variable, if it is defined. 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 GetReal D 0:2 Real1 
 ~~~~
@@ -2950,13 +3141,15 @@ GetReal D 0:2 Real1
 <h4><a id="occt_draw_5_5_5">SetIntArray</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 SetIntArray dfname entry lower upper value1 value2 … 
 ~~~~
 
 Finds or creates an IntegerArray attribute at *entry* label with lower and upper bounds and sets **value1*, *value2*... 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 SetIntArray D 0:2 1 4 100 200 300 400
 ~~~~
@@ -2964,13 +3157,15 @@ SetIntArray D 0:2 1 4 100 200 300 400
 <h4><a id="occt_draw_5_5_6">GetIntArray</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 GetIntArray dfname entry
 ~~~~
 
 Gets a value of an *IntegerArray* attribute at *entry* label. 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 GetIntArray D 0:2
 ~~~~
@@ -2978,13 +3173,15 @@ GetIntArray D 0:2
 <h4><a id="occt_draw_5_5_7">SetRealArray</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 SetRealArray dfname entry lower upper value1 value2 …
 ~~~~
 
 Finds or creates a RealArray attribute at *entry* label with lower and upper bounds and sets *value1*, *value2*… 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 GetRealArray D 0:2 1 4 100. 200. 300. 400. 
 ~~~~
@@ -2992,13 +3189,15 @@ GetRealArray D 0:2 1 4 100. 200. 300. 400.
 <h4><a id="occt_draw_5_5_8">GetRealArray</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 GetRealArray dfname entry
 ~~~~
 
 Gets a value of a RealArray attribute at *entry* label. 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 GetRealArray D 0:2 
 ~~~~
@@ -3006,13 +3205,15 @@ GetRealArray D 0:2
 <h4><a id="occt_draw_5_5_9">SetComment</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 SetComment dfname entry value
 ~~~~
 
 Finds or creates a Comment attribute at *entry* label and sets *value*. 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 SetComment D 0:2 "My comment"
 ~~~~
@@ -3020,13 +3221,15 @@ SetComment D 0:2 "My comment"
 <h4><a id="occt_draw_5_5_10">GetComment</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 GetComment dfname entry
 ~~~~
 
 Gets a value of a Comment attribute at *entry* label. 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 GetComment D 0:2
 ~~~~
@@ -3034,13 +3237,15 @@ GetComment D 0:2
 <h4><a id="occt_draw_5_5_11">SetExtStringArray</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 SetExtStringArray dfname entry lower upper value1 value2 …
 ~~~~
 
 Finds or creates an *ExtStringArray* attribute at *entry* label with lower and upper bounds and sets *value1*, *value2*… 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 SetExtStringArray D 0:2 1 3 *string1* *string2* *string3*
 ~~~~
@@ -3048,13 +3253,15 @@ SetExtStringArray D 0:2 1 3 *string1* *string2* *string3*
 <h4><a id="occt_draw_5_5_12">GetExtStringArray</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 GetExtStringArray dfname entry
 ~~~~
 
 Gets a value of an ExtStringArray attribute at *entry* label. 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 GetExtStringArray D 0:2 
 ~~~~
@@ -3062,13 +3269,15 @@ GetExtStringArray D 0:2
 <h4><a id="occt_draw_5_5_13">SetName</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 SetName dfname entry value 
 ~~~~
 
 Finds or creates a Name attribute at *entry* label and sets *value*. 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 SetName D 0:2 *My name* 
 ~~~~
@@ -3076,13 +3285,15 @@ SetName D 0:2 *My name*
 <h4><a id="occt_draw_5_5_14">GetName</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 GetName dfname entry 
 ~~~~
 
 Gets a value of a Name attribute at *entry* label. 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 GetName D 0:2 
 ~~~~
@@ -3090,13 +3301,15 @@ GetName D 0:2
 <h4><a id="occt_draw_5_5_15">SetReference</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 SetReference dfname entry reference 
 ~~~~
 
 Creates a Reference attribute at *entry* label and sets *reference*. 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 SetReference D 0:2 0:4 
 ~~~~
@@ -3104,13 +3317,15 @@ SetReference D 0:2 0:4
 <h4><a id="occt_draw_5_5_16">GetReference</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 GetReference dfname entry 
 ~~~~
 
 Gets a value of a Reference attribute at *entry* label. 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 GetReference D 0:2 
 ~~~~
@@ -3118,13 +3333,15 @@ GetReference D 0:2
 <h4><a id="occt_draw_5_5_17">SetUAttribute</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 SetUAttribute dfname entry localGUID 
 ~~~~
 
 Creates a UAttribute attribute at *entry* label with *localGUID*. 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 set localGUID "c73bd076-22ee-11d2-acde-080009dc4422" 
 SetUAttribute D 0:2 ${localGUID} 
@@ -3133,13 +3350,15 @@ SetUAttribute D 0:2 ${localGUID}
 <h4><a id="occt_draw_5_5_18">GetUAttribute</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 GetUAttribute dfname entry loacalGUID 
 ~~~~
 
 Finds a *UAttribute* at *entry* label with *localGUID*. 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 set localGUID "c73bd076-22ee-11d2-acde-080009dc4422" 
 GetUAttribute D 0:2 ${localGUID} 
@@ -3148,13 +3367,15 @@ GetUAttribute D 0:2 ${localGUID}
 <h4><a id="occt_draw_5_5_19">SetFunction</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 SetFunction dfname entry ID failure 
 ~~~~
 
 Finds or creates a *Function* attribute at *entry* label with driver ID and *failure* index. 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 set ID "c73bd076-22ee-11d2-acde-080009dc4422" 
 SetFunction D 0:2 ${ID} 1 
@@ -3163,13 +3384,15 @@ SetFunction D 0:2 ${ID} 1
 <h4><a id="occt_draw_5_5_20">GetFunction</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 GetFunction dfname entry ID failure 
 ~~~~
 
 Finds a Function attribute at *entry* label and sets driver ID to *ID* variable and failure index to *failure* variable. 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 GetFunction D 0:2 ID failure 
 ~~~~
@@ -3177,13 +3400,15 @@ GetFunction D 0:2 ID failure
 <h4><a id="occt_draw_5_5_21">NewShape</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 NewShape dfname entry [shape] 
 ~~~~
 
 Finds or creates a Shape attribute at *entry* label. Creates or updates the associated *NamedShape* attribute by *shape* if *shape* is defined. 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 box b 10 10 10 
 NewShape D 0:2 b 
@@ -3192,13 +3417,15 @@ NewShape D 0:2 b
 <h4><a id="occt_draw_5_5_22">SetShape</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 SetShape dfname entry shape 
 ~~~~
 
 Creates or updates a *NamedShape* attribute at *entry* label by *shape*. 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 box b 10 10 10 
 SetShape D 0:2 b 
@@ -3207,13 +3434,15 @@ SetShape D 0:2 b
 <h4><a id="occt_draw_5_5_23">GetShape</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 GetShape2 dfname entry shape 
 ~~~~
 
 Sets a shape from NamedShape attribute associated with *entry* label to *shape* draw variable. 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 GetShape2 D 0:2 b 
 ~~~~
@@ -3223,13 +3452,15 @@ GetShape2 D 0:2 b
 <h4><a id="occt_draw_5_6_1">SetPoint</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 SetPoint dfname entry point
 ~~~~
 
 Finds or creates a Point attribute at *entry* label and sets *point* as generated in the associated *NamedShape* attribute. 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 point p 10 10 10 
 SetPoint D 0:2 p 
@@ -3238,13 +3469,15 @@ SetPoint D 0:2 p
 <h4><a id="occt_draw_5_6_2">GetPoint</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 GetPoint dfname entry [drawname] 
 ~~~~
 
 Gets a vertex from *NamedShape* attribute at *entry* label and sets it to *drawname* variable, if it is defined. 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 GetPoint D 0:2 p 
 ~~~~
@@ -3252,13 +3485,15 @@ GetPoint D 0:2 p
 <h4><a id="occt_draw_5_6_3">SetAxis</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 SetAxis dfname entry axis 
 ~~~~
 
 Finds or creates an Axis attribute at *entry* label and sets *axis* as generated in the associated *NamedShape* attribute. 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 line l 10 20 30 100 200 300 
 SetAxis D 0:2 l 
@@ -3267,13 +3502,15 @@ SetAxis D 0:2 l
 <h4><a id="occt_draw_5_6_4">GetAxis</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 GetAxis dfname entry [drawname] 
 ~~~~
 
 Gets a line from *NamedShape* attribute at *entry* label and sets it to *drawname* variable, if it is defined. 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 GetAxis D 0:2 l 
 ~~~~
@@ -3281,13 +3518,15 @@ GetAxis D 0:2 l
 <h4><a id="occt_draw_5_6_5">SetPlane</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 SetPlane dfname entry plane 
 ~~~~
 
 Finds or creates a Plane attribute at *entry* label and sets *plane* as generated in the associated *NamedShape* attribute. 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 plane pl 10 20 30 -1 0 0 
 SetPlane D 0:2 pl 
@@ -3296,13 +3535,15 @@ SetPlane D 0:2 pl
 <h4><a id="occt_draw_5_6_6">GetPlane</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 GetPlane dfname entry [drawname] 
 ~~~~
 
 Gets a plane from *NamedShape* attribute at *entry* label and sets it to *drawname* variable, if it is defined. 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 GetPlane D 0:2 pl 
 ~~~~
@@ -3310,13 +3551,15 @@ GetPlane D 0:2 pl
 <h4><a id="occt_draw_5_6_7">SetGeometry</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 SetGeometry dfname entry [type] [shape] 
 ~~~~
 
 Creates a Geometry attribute at *entry* label and sets *type* and *shape* as generated in the associated *NamedShape* attribute if they are defined. *type* must be one of the following: *any, pnt, lin, cir, ell, spl, pln, cyl*. 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 point p 10 10 10 
 SetGeometry D 0:2 pnt p 
@@ -3325,13 +3568,15 @@ SetGeometry D 0:2 pnt p
 <h4><a id="occt_draw_5_6_8">GetGeometryType</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 GetGeometryType dfname entry
 ~~~~
 
 Gets a geometry type from Geometry attribute at *entry* label. 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 GetGeometryType D 0:2 
 ~~~~
@@ -3339,6 +3584,7 @@ GetGeometryType D 0:2
 <h4><a id="occt_draw_5_6_9">SetConstraint</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 SetConstraint dfname entry keyword geometrie [geometrie …] 
 SetConstraint dfname entry "plane" geometrie 
@@ -3351,7 +3597,8 @@ SetConstraint dfname entry "value" value
 2. Sets plane for the existing constraint. 
 3. Sets value for the existing constraint. 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 SetConstraint D 0:2 "value" 5 
 ~~~~
@@ -3359,13 +3606,15 @@ SetConstraint D 0:2 "value" 5
 <h4><a id="occt_draw_5_6_10">GetConstraint</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 GetConstraint dfname entry
 ~~~~
 
 Dumps a Constraint attribute at *entry* label 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 GetConstraint D 0:2 
 ~~~~
@@ -3373,13 +3622,15 @@ GetConstraint D 0:2
 <h4><a id="occt_draw_5_6_11">SetVariable</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 SetVariable dfname entry isconstant(0/1) units 
 ~~~~
 
 Creates a Variable attribute at *entry* label and sets *isconstant* flag and *units* as a string. 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 SetVariable D 0:2 1 "mm" 
 ~~~~
@@ -3387,13 +3638,15 @@ SetVariable D 0:2 1 "mm"
 <h4><a id="occt_draw_5_6_12">GetVariable</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 GetVariable dfname entry isconstant units 
 ~~~~
 
 Gets an *isconstant* flag and units of a Variable attribute at *entry* label. 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 GetVariable D 0:2 isconstant units 
 puts "IsConstant=${isconstant}" 
@@ -3405,6 +3658,7 @@ puts "Units=${units}"
 <h4><a id="occt_draw_5_7_1">RootNode</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 RootNode dfname treenodeentry [ID]
 ~~~~
@@ -3415,6 +3669,7 @@ Returns the ultimate father of *TreeNode* attribute identified by its *treenodee
 <h4><a id="occt_draw_5_7_2">SetNode</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 SetNode dfname treenodeentry [ID]
 ~~~~
@@ -3425,6 +3680,7 @@ Creates a *TreeNode* attribute on the *treenodeentry* label with its tree *ID* (
 <h4><a id="occt_draw_5_7_3">AppendNode</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 AppendNode dfname fatherentry childentry [fatherID]
 ~~~~
@@ -3438,6 +3694,7 @@ Inserts a *TreeNode* attribute with its tree *fatherID* (or default ID, if *fath
 <h4><a id="occt_draw_5_7_4">PrependNode</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 PrependNode dfname fatherentry childentry [fatherID]
 ~~~~
@@ -3449,6 +3706,7 @@ Inserts a *TreeNode* attribute with its tree *fatherID* (or default ID, if *fath
 <h4><a id="occt_draw_5_7_5">InsertNodeBefore</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 InsertNodeBefore dfname treenodeentry beforetreenode [ID]
 ~~~~
@@ -3459,6 +3717,7 @@ Inserts a *TreeNode* attribute with tree *ID* (or default ID, if *ID* is not def
 <h4><a id="occt_draw_5_7_6">InsertNodeAfter</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 InsertNodeAfter dfname treenodeentry aftertreenode [ID]
 ~~~~
@@ -3469,6 +3728,7 @@ Inserts a *TreeNode* attribute with tree *ID* (or default ID, if *ID* is not def
 <h4><a id="occt_draw_5_7_7">DetachNode</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 DetachNode dfname treenodeentry [ID]
 ~~~~
@@ -3479,6 +3739,7 @@ Removes a *TreeNode* attribute with tree *ID* (or default ID, if *ID* is not def
 <h4><a id="occt_draw_5_7_8">ChildNodeIterate</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 ChildNodeIterate dfname treenodeentry alllevels(0/1) [ID]
 ~~~~
@@ -3486,7 +3747,8 @@ ChildNodeIterate dfname treenodeentry alllevels(0/1) [ID]
 
 Iterates on the tree of *TreeNode* attributes with tree *ID* (or default ID, if *ID* is not defined). If *alllevels* is set to *1* it explores not only the first, but all the sub Step levels.
  
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 Label D 0:2 
 Label D 0:3 
@@ -3535,6 +3797,7 @@ ChildNodeIterate D 0:2 1
 <h4><a id="occt_draw_5_7_9">InitChildNodeIterator</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 InitChildNodeIterator dfname treenodeentry alllevels(0/1) [ID]
 ~~~~
@@ -3542,7 +3805,8 @@ InitChildNodeIterator dfname treenodeentry alllevels(0/1) [ID]
 
 Initializes the iteration on the tree of *TreeNode* attributes with tree *ID* (or default ID, if *ID* is not defined). If *alllevels* is set to *1* it explores not only the first, but also all sub Step levels. 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 InitChildNodeIterate D 0:5 1 
 set aChildNumber 0 
@@ -3559,6 +3823,7 @@ puts "aChildNumber=$aChildNumber"
 <h4><a id="occt_draw_5_7_10">ChildNodeMore</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 ChildNodeMore
 ~~~~
@@ -3569,6 +3834,7 @@ Returns TRUE if there is a current item in the iteration.
 <h4><a id="occt_draw_5_7_11">ChildNodeNext</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 ChildNodeNext
 ~~~~
@@ -3579,6 +3845,7 @@ Moves to the next Item.
 <h4><a id="occt_draw_5_7_12">ChildNodeValue</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 ChildNodeValue
 ~~~~
@@ -3589,6 +3856,7 @@ Returns the current treenode of *ChildNodeIterator*.
 <h4><a id="occt_draw_5_7_13">ChildNodeNextBrother</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 ChildNodeNextBrother
 ~~~~
@@ -3601,13 +3869,15 @@ Moves to the next *Brother*. If there is none, goes up. This method is interesti
 <h4><a id="occt_draw_5_8_1">AISInitViewer</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 AISInitViewer docname
 ~~~~
 
 Creates and sets *AISViewer* attribute at root label, creates AIS viewer window. 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 AISInitViewer D 
 ~~~~
@@ -3615,13 +3885,15 @@ AISInitViewer D
 <h4><a id="occt_draw_5_8_2">AISRepaint</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 AISRepaint docname 
 ~~~~
 
 Updates the AIS viewer window. 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 AISRepaint D 
 ~~~~
@@ -3629,13 +3901,15 @@ AISRepaint D
 <h4><a id="occt_draw_5_8_3">AISDisplay</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 AISDisplay docname entry [not_update] 
 ~~~~
 
 Displays a presantation of *AISobject* from *entry* label in AIS viewer. If *not_update* is not defined then *AISobject* is recomputed and all visualization settings are applied. 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 AISDisplay D 0:5 
 ~~~~
@@ -3643,13 +3917,15 @@ AISDisplay D 0:5
 <h4><a id="occt_draw_5_8_4">AISUpdate</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 AISUpdate docname entry 
 ~~~~
 
 Recomputes a presentation of *AISobject* from *entry* label and applies the visualization setting in AIS viewer. 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 AISUpdate D 0:5 
 ~~~~
@@ -3657,13 +3933,15 @@ AISUpdate D 0:5
 <h4><a id="occt_draw_5_8_5">AISErase</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 AISErase docname entry 
 ~~~~
 
 Erases *AISobject* of *entry* label in AIS viewer. 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 AISErase D 0:5 
 ~~~~
@@ -3671,13 +3949,15 @@ AISErase D 0:5
 <h4><a id="occt_draw_5_8_6">AISRemove</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 AISRemove docname entry 
 ~~~~
 
 Erases *AISobject* of *entry* label in AIS viewer, then *AISobject* is removed from *AIS_InteractiveContext*. 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 AISRemove D 0:5 
 ~~~~
@@ -3685,13 +3965,15 @@ AISRemove D 0:5
 <h4><a id="occt_draw_5_8_7">AISSet</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 AISSet docname entry ID 
 ~~~~
 
 Creates *AISPresentation* attribute at *entry* label and sets as driver ID. ID must be one of the following: *A* (*axis*), *C* (*constraint*), *NS* (*namedshape*), *G* (*geometry*), *PL* (*plane*), *PT* (*point*). 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 AISSet D 0:5 NS 
 ~~~~
@@ -3699,13 +3981,15 @@ AISSet D 0:5 NS
 <h4><a id="occt_draw_5_8_8">AISDriver</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 AISDriver docname entry [ID] 
 ~~~~
 
 Returns DriverGUID stored in *AISPresentation* attribute of an *entry* label or sets a new one. ID must be one of the following: *A* (*axis*), *C* (*constraint*), *NS* (*namedshape*), *G* (*geometry*), *PL* (*plane*), *PT* (*point*). 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 # Get Driver GUID 
 AISDriver D 0:5 
@@ -3714,13 +3998,15 @@ AISDriver D 0:5
 <h4><a id="occt_draw_5_8_9">AISUnset</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 AISUnset docname entry 
 ~~~~
 
 Deletes *AISPresentation* attribute (if it exists) of an *entry* label. 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 AISUnset D 0:5 
 ~~~~
@@ -3728,13 +4014,15 @@ AISUnset D 0:5
 <h4><a id="occt_draw_5_8_10">AISTransparency</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 AISTransparency docname entry [transparency] 
 ~~~~
 
 Sets (if *transparency* is defined) or gets the value of transparency for *AISPresentation* attribute of an *entry* label. 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 AISTransparency D 0:5 0.5 
 ~~~~
@@ -3742,13 +4030,15 @@ AISTransparency D 0:5 0.5
 <h4><a id="occt_draw_5_8_11">AISHasOwnTransparency</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 AISHasOwnTransparency docname entry 
 ~~~~
 
 Tests *AISPresentation* attribute of an *entry* label by own transparency. 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 AISHasOwnTransparency D 0:5 
 ~~~~
@@ -3756,13 +4046,15 @@ AISHasOwnTransparency D 0:5
 <h4><a id="occt_draw_5_8_12">AISMaterial</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 AISMaterial docname entry [material] 
 ~~~~
 
 Sets (if *material* is defined) or gets the value of transparency for *AISPresentation* attribute of an *entry* label. *material* is integer from 0 to 20 (see [meshmat](#occt_draw_4_5_6) command). 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 AISMaterial D 0:5 5 
 ~~~~
@@ -3770,13 +4062,15 @@ AISMaterial D 0:5 5
 <h4><a id="occt_draw_5_8_13">AISHasOwnMaterial</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 AISHasOwnMaterial docname entry 
 ~~~~
 
 Tests *AISPresentation* attribute of an *entry* label by own material. 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 AISHasOwnMaterial D 0:5 
 ~~~~
@@ -3784,13 +4078,15 @@ AISHasOwnMaterial D 0:5
 <h4><a id="occt_draw_5_8_14">AISColor</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 AISColor docname entry [color] 
 ~~~~
 
 Sets (if *color* is defined) or gets value of color for *AISPresentation* attribute of an *entry* label. *color* is integer from 0 to 516 (see color names in *vsetcolor*). 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 AISColor D 0:5 25 
 ~~~~
@@ -3798,13 +4094,15 @@ AISColor D 0:5 25
 <h4><a id="occt_draw_5_8_15">AISHasOwnColor</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 AISHasOwnColor docname entry 
 ~~~~
 
 Tests *AISPresentation* attribute of an *entry* label by own color. 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 AISHasOwnColor D 0:5 
 ~~~~
@@ -3856,6 +4154,7 @@ Curves are displayed with an arrow showing the last parameter.
 <h4><a id="occt_draw_6_2_1">point</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 point name x y [z] 
 ~~~~
@@ -3863,6 +4162,7 @@ point name x y [z]
 Creates a 2d or 3d point, depending on the number of arguments. 
 
 **Example:**
+
 ~~~~{.php}
 # 2d point 
 point p1 1 2 
@@ -3874,6 +4174,7 @@ point p2 10 20 -5
 <h4><a id="occt_draw_6_2_2">line</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 line name x y [z] dx dy [dz]
 ~~~~
@@ -3883,7 +4184,8 @@ Creates a 2d or 3d line. *x y z* are the coordinates of the line’s point of or
 
 A 2d line will be represented as *x y dx dy*, and a 3d line as *x y z dx dy dz* . A line is parameterized along its length starting from the point of origin along the direction vector. The direction vector is normalized and must not be null. Lines are infinite, even though their representation is not. 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 # a 2d line at 45 degrees of the X axis 
 line l 2 0 1 1 
@@ -3895,6 +4197,7 @@ line l 10 0 0 0 0 1
 <h4><a id="occt_draw_6_2_3">circle</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 circle name x y [z [dx dy dz]] [ux uy [uz]] radius
 ~~~~
@@ -3907,7 +4210,8 @@ In 3d, *x, y, z* are the coordinates of the center; *dx, dy, dz* give the vector
 
 The circle is parameterized by the angle in [0,2*pi] starting from the origin and. Note that the specification of origin direction and plane is the same for all analytical curves and surfaces. 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 # A 2d circle of radius 5 centered at 10,-2 
 circle c1 10 -2 5 
@@ -3930,11 +4234,12 @@ circle c5 10 20 -5 1 0 0 0 0 1 17
 <h4><a id="occt_draw_6_2_4">ellipse</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 ellipse name x y [z [dx dy dz]] [ux uy [uz]] firstradius secondradius 
 ~~~~
 
-Creates a 2d or 3d ellipse. In a 2d ellipse, the first two arguments define the center; in a 3d ellipse, the first three. The axis system is given by *firstradius*, the major radius, and *secondradius*, the minor radius. The parameter range of the ellipse is [0,2.*pi] starting from the X axis and going towards the Y axis. The Draw ellipse is parameterized by an angle: 
+Creates a 2d or 3d ellipse. In a 2d ellipse, the first two arguments define the center; in a 3d ellipse, the first three. The axis system is given by *firstradius*, the major radius, and *secondradius*, the minor radius. The parameter range of the ellipse is [0,2.*pi] starting from the X axis and going towards the Y axis. The Draw ellipse is parameterized by an angle:
 
 ~~~~{.php}
 P(u) = O + firstradius*cos(u)*Xdir + secondradius*sin(u)*Ydir 
@@ -3945,6 +4250,7 @@ Where:
   * *O, Xdir* and *Ydir* are respectively the origin, *X Direction* and *Y Direction* of its local coordinate system.
  
 **Example:**
+
 ~~~~{.php}
 # default 2d ellipse 
 ellipse e1 10 5 20 10 
@@ -3962,13 +4268,15 @@ ellipse e4 0 0 0 0 1 0 1 0 1 25 5
 <h4><a id="occt_draw_6_2_5">hyperbola</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 hyperbola name x y [z [dx dy dz]] [ux uy [uz]] firstradius secondradius
 ~~~~
 
 Creates a 2d or 3d conic. The first arguments define the center. The axis system is given by *firstradius*, the major radius, and *secondradius*, the minor radius. Note that the hyperbola has only one branch, that in the X direction. 
 
-The Draw hyperbola is parameterized as follows: 
+The Draw hyperbola is parameterized as follows:
+
 ~~~~{.php}
 P(U) = O + firstradius*Cosh(U)*XDir + secondradius*Sinh(U)*YDir 
 ~~~~
@@ -3977,7 +4285,8 @@ Where:
   * *P* is the point of parameter *U*,
   * *O, XDir* and *YDir* are respectively the origin, *X Direction* and *YDirection* of its local coordinate system. 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 # default 2d hyperbola, with asymptotes 1,1 -1,1 
 hyperbola h1 0 0 30 30 
@@ -3992,13 +4301,14 @@ hyperbola h3 0 0 0 50 50
 <h4><a id="occt_draw_6_2_6">parabola</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 parabola name x y [z [dx dy dz]] [ux uy [uz]] FocalLength 
 ~~~~
 
 Creates a 2d or 3d parabola. in the axis system defined by the first arguments. The origin is the apex of the parabola. 
 
-The *Geom_Parabola* is parameterized as follows: 
+The *Geom_Parabola* is parameterized as follows:
 
 ~~~~{.php}
 P(u) = O + u*u/(4.*F)*XDir + u*YDir 
@@ -4009,7 +4319,8 @@ Where:
   * *O, XDir* and *YDir* are respectively the origin, *X Direction* and *Y Direction* of its local coordinate system,
   * *F* is the focal length of the parabola.
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 # 2d parabola 
 parabola p1 0 0 50 
@@ -4024,6 +4335,7 @@ parabola p3 0 0 0 1 0 0 0 0 1 50
 <h4><a id="occt_draw_6_2_7">beziercurve, 2dbeziercurve</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 beziercurve name nbpole pole, [weight] 
 2dbeziercurve name nbpole pole, [weight]
@@ -4031,7 +4343,8 @@ beziercurve name nbpole pole, [weight]
 
 Creates a 3d rational or non-rational Bezier curve. Give the number of poles (control points,) and the coordinates of the poles *(x1 y1 z1 [w1] x2 y2 z2 [w2])*. The degree will be *nbpoles-1*. To create a rational curve, give weights with the poles. You must give weights for all poles or for none. If the weights of all the poles are equal, the curve is polynomial, and therefore non-rational. 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 # a rational 2d bezier curve (arc of circle) 
 2dbeziercurve ci 3 0 0 1 10 0 sqrt(2.)/2. 10 10 1 
@@ -4043,6 +4356,7 @@ beziercurve cc 4 0 0 0 10 0 0 10 0 10 10 10 10
 <h4><a id="occt_draw_6_2_8">bsplinecurve, 2dbsplinecurve, pbsplinecurve, 2dpbsplinecurve</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 bsplinecurve   name degree nbknots knot, umult pole, weight
 2dbsplinecurve name degree nbknots knot, umult pole, weight
@@ -4063,7 +4377,8 @@ The poles must be given with their weights, use weights of 1 for a non rational 
   * For a non periodic curve: Sum of multiplicities - degree + 1
   * For a periodic curve: Sum of multiplicities - last multiplicity
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 # a bspline curve with 4 poles and 3 knots 
 bsplinecurve bc 2 3 0 3 1 1 2 3 \ 
@@ -4087,6 +4402,7 @@ dset h sqrt(3)/2
 <h4><a id="occt_draw_6_2_9">uiso, viso</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 uiso name surface u 
 viso name surface u 
@@ -4094,7 +4410,8 @@ viso name surface u
 
 Creates a U or V isoparametric curve from a surface. 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 # create a cylinder and extract iso curves 
 
@@ -4109,6 +4426,7 @@ viso c2 c
 <h4><a id="occt_draw_6_2_10">to3d, to2d</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 to3d name curve2d [plane] 
 to2d name curve3d [plane] 
@@ -4116,7 +4434,8 @@ to2d name curve3d [plane]
 
 Create respectively a 3d curve from a 2d curve and a 2d curve from a 3d curve. The transformation uses a planar surface to define the XY plane in 3d (by default this plane is the default OXYplane). **to3d** always gives a correct result, but as **to2d** is not a projection, it may surprise you. It is always correct if the curve is planar and parallel to the plane of projection. The points defining the curve are projected on the plane. A circle, however, will remain a circle and will not be changed to an ellipse. 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 # the following commands 
 circle c 0 0 5 
@@ -4133,13 +4452,14 @@ See also: **project**
 <h4><a id="occt_draw_6_2_11">project</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 project name curve3d surface 
 ~~~~
 
 Computes a 2d curve in the parametric space of a surface corresponding to a 3d curve. This can only be used on analytical surfaces. 
 
-If we, for example, intersect a cylinder and a plane and project the resulting ellipse on the cylinder, this will create a 2d sinusoid-like bspline. 
+If we, for example, intersect a cylinder and a plane and project the resulting ellipse on the cylinder, this will create a 2d sinusoid-like bspline.
 
 ~~~~{.php}
 cylinder c 5 
@@ -4162,6 +4482,7 @@ Surfaces are displayed with isoparametric lines. To show the parameterization, a
 <h4><a id="occt_draw_6_3_1">plane</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 plane name [x y z [dx dy dz [ux uy uz]]]
 ~~~~
@@ -4176,7 +4497,8 @@ There are default values for the coordinate system. If no arguments are given, t
 
 Note that this definition will be used for all analytical surfaces. 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 # a plane through the point 10,0,0 perpendicular to X 
 # with U direction on Y 
@@ -4189,13 +4511,15 @@ plane p2 10 -20 -5
 <h4><a id="occt_draw_6_3_2">cylinder</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 cylinder name [x y z [dx dy dz [ux uy uz]]] radius 
 ~~~~
 
 A cylinder is defined by a coordinate system, and a radius. The surface generated is an infinite cylinder with the Z axis as the axis. The U parameter is the angle starting from X going in the Y direction. 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 # a cylinder on the default Z axis, radius 10 
 cylinder c1 10 
@@ -4214,12 +4538,14 @@ sin(la) 10
 <h4><a id="occt_draw_6_3_3">cone</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 cone name [x y z [dx dy dz [ux uy uz]]] semi-angle radius 
 ~~~~
 Creates a cone in the infinite coordinate system along the Z-axis. The radius is that of the circle at the intersection of the cone and the XY plane. The semi-angle is the angle formed by the cone relative to the axis; it should be between -90 and 90. If the radius is 0, the vertex is the origin. 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 # a cone at 45 degrees at the origin on Z 
 cone c1 45 0 
@@ -4231,6 +4557,7 @@ cone c2 0 0 z1 180.*atan2(r2-r1,z2-z1)/pi r1
 <h4><a id="occt_draw_6_3_4">sphere</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 sphere name [x y z [dx dy dz [ux uy uz]]] radius 
 ~~~~
@@ -4240,6 +4567,7 @@ Creates a sphere in the local coordinate system defined in the **plane** command
 To parameterize the sphere, *u* is the angle from X to Y, between 0 and 2*pi. *v* is the angle in the half-circle at angle *u* in the plane containing the Z axis. *v* is between -pi/2 and pi/2. The poles are the points Z = +/- radius; their parameters are u,+/-pi/2 for any u in 0,2*pi. 
 
 **Example:**
+
 ~~~~{.php}
 # a sphere at the origin 
 sphere s1 10 
@@ -4250,6 +4578,7 @@ sphere s2 10 10 10 1 1 1 10
 <h4><a id="occt_draw_6_3_5">torus</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 torus name [x y z [dx dy dz [ux uy uz]]] major minor
 ~~~~
@@ -4258,7 +4587,8 @@ Creates a torus in the local coordinate system with the given major and minor ra
 
 To parameterize a torus, *u* is the angle from X to Y; *v* is the angle in the plane at angle *u* from the XY plane to Z. *u* and *v* are in 0,2*pi. 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 # a torus at the origin 
 torus t1 20 5 
@@ -4271,6 +4601,7 @@ torus t2 10 5 -2 2 1 0 20 5
 <h4><a id="occt_draw_6_3_6">beziersurf</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 beziersurf name nbupoles nbvolpes pole, [weight] 
 ~~~~
@@ -4281,7 +4612,8 @@ Then give the poles in the following order: *pole(1, 1), pole(nbupoles, 1), pole
 
 Weights may be omitted, but if you give one weight you must give all of them. 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 # a non-rational degree 2,3 surface 
 beziersurf s 3 4 \ 
@@ -4294,6 +4626,7 @@ beziersurf s 3 4 \
 <h4><a id="occt_draw_6_3_7">bsplinesurf, upbsplinesurf, vpbsplinesurf, uvpbsplinesurf</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 bsplinesurf name udegree nbuknots uknot umult ... nbvknot vknot 
 vmult ... x y z w ... 
@@ -4311,7 +4644,8 @@ The syntax is similar to the *bsplinecurve* command. First give the degree in u 
 
 See *bsplinecurve* to compute the number of poles, the poles are first given in U as in the *beziersurf* command. You must give weights if the surface is rational. 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 # create a bspline surface of degree 1 2 
 # with two knots in U and three in V 
@@ -4328,6 +4662,7 @@ bsplinesurf s \
 <h4><a id="occt_draw_6_3_8">trim, trimu, trimv</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 trim newname name [u1 u2 [v1 v2] [usense vsense]]
 trimu newname name u1 u2 [usense]
@@ -4343,7 +4678,8 @@ After an initial trim, a second execution with no parameters given recreates the
 
 **Note** that a trimmed curve or surface contains a copy of the basis geometry: modifying that will not modify the trimmed geometry. Trimming trimmed geometry will not create multiple levels of trimming. The basis geometry will be used. 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 # create a 3d circle 
 circle c 0 0 0 10 
@@ -4374,6 +4710,7 @@ trimv cy cy 0 50
 <h4><a id="occt_draw_6_3_9">offset</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 offset name basename distance [dx dy dz]
 ~~~~
@@ -4384,7 +4721,8 @@ The curve can be a 2d or a 3d curve. To compute the offsets for a 3d curve, you 
 
 The offset curve or surface copies the basic geometry, which can be modified later. 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 # graphic demonstration that the outline of a torus 
 # is the offset of an ellipse 
@@ -4400,6 +4738,7 @@ offset l1 e 20 0 0 1
 <h4><a id="occt_draw_6_3_10">revsurf</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 revsurf name curvename x y z dx dy dz
 ~~~~
@@ -4410,7 +4749,8 @@ A surface of revolution or revolved surface is obtained by rotating a curve (cal
 
 To parameterize a surface of revolution: u is the angle of rotation around the axis. Its origin is given by the position of the meridian on the surface. v is the parameter of the meridian. 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 # another way of creating a torus like surface 
 circle c 50 0 0 20 
@@ -4420,6 +4760,7 @@ revsurf s c 0 0 0 0 1 0
 <h4><a id="occt_draw_6_3_11">extsurf</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 extsurf newname curvename dx dy dz 
 ~~~~
@@ -4430,7 +4771,8 @@ In the syntax, *dx,dy,dz* gives the direction of extrusion.
 
 To parameterize a surface of extrusion: *u* is the parameter along the extruded curve; the *v* parameter is along the direction of extrusion. 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 # an elliptic cylinder 
 ellipse e 0 0 0 10 5 
@@ -4442,13 +4784,15 @@ trimv s s 0 10
 <h4><a id="occt_draw_6_3_12">convert</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 convert newname name 
 ~~~~
 
 Creates a 2d or 3d NURBS curve or a NURBS surface from any 2d curve, 3d curve or surface. In other words, conics, beziers and bsplines are turned into NURBS. Offsets are not processed.
  
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 # turn a 2d arc of a circle into a 2d NURBS 
 circle c 0 0 5 
@@ -4492,6 +4836,7 @@ Modifications for bspline:
 <h4><a id="occt_draw_6_4_1">reverse, ureverse, vreverse</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 reverse curvename 
 ureverse surfacename 
@@ -4504,7 +4849,8 @@ The **reverse** command reverses the parameterization and inverses the orientati
 
 Reversing a parameter on an analytical surface may create an indirect coordinate system. 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 # reverse a trimmed 2d circle 
 circle c 0 0 5 
@@ -4518,13 +4864,15 @@ reverse c
 <h4><a id="occt_draw_6_4_2">exchuv</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 exchuv surfacename 
 ~~~~
 
 For a bezier or bspline surface this command exchanges the u and v parameters. 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 # exchanging u and v on a spline (made from a cylinder) 
 cylinder c 5 
@@ -4536,6 +4884,7 @@ exchuv c1
 <h4><a id="occt_draw_6_4_3">segment, segsur</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 segment curve Ufirst Ulast 
 segsur surface Ufirst Ulast Vfirst Vlast 
@@ -4547,7 +4896,8 @@ These commands modify the curve to restrict it between the new parameters: *Ufir
 
 This command must not be confused with **trim** which creates a new geometry. 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 # segment a bezier curve in half 
 beziercurve c 3 0 0 0 10 0 0 10 10 0 
@@ -4557,6 +4907,7 @@ segment c ufirst ulast
 <h4><a id="occt_draw_6_4_4">iincudeg, incvdeg</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 incudeg surfacename newdegree 
 incvdeg surfacename newdegree 
@@ -4564,7 +4915,8 @@ incvdeg surfacename newdegree
 
 **incudeg** and **incvdeg** increase the degree in the U or V parameter of a bezier or bspline surface.
  
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 # make a planar bspline and increase the degree to 2 3 
 plane p 
@@ -4580,6 +4932,7 @@ incvdeg p1 3
 <h4><a id="occt_draw_6_4_5">cmovep, movep, movecolp, moverowp</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 cmovep curve index dx dy [dz] 
 movep surface uindex vindex dx dy dz 
@@ -4591,7 +4944,8 @@ moverowp surface vindex dx dy dz
 * **cmovep** and **movep** translate one pole with a given index. 
 * **movecolp** and **moverowp** translate a whole column (expressed by the *uindex*) or row (expressed by the *vindex*) of poles. 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 # start with a plane 
 # transform to bspline, raise degree and add relief 
@@ -4608,6 +4962,7 @@ movep p1 2 2 0 0 5
 <h4><a id="occt_draw_6_4_6">insertpole, rempole, remcolpole, remrowpole</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 insertpole curvename index x y [z] [weight] 
 rempole curvename index 
@@ -4621,7 +4976,8 @@ remrowpole surfacename index
 
 **remcolpole** and **remrowpole** remove a column or a row of poles from a bezier surface. A column is in the v direction and a row in the u direction The resulting degree must be at least 1; i.e there will be two rows and two columns left. 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 # start with a segment, insert a pole at end 
 # then remove the central pole 
@@ -4633,6 +4989,7 @@ rempole c 2
 <h4><a id="occt_draw_6_4_7">insertknot, insertuknot, insertvknot</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 insertknot name knot [mult = 1] [knot mult ...] 
 insertuknot surfacename knot mult 
@@ -4643,7 +5000,8 @@ insertvknot surfacename knot mult
 
 **insertuknot** and **insertvknot** insert knots in a surface. 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 # create a cylindrical surface and insert a knot 
 cylinder c 10 
@@ -4655,6 +5013,7 @@ insertuknot c1 pi/4 1
 <h4><a id="occt_draw_6_4_8">remknot, remuknot, remvknot</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 remknot index [mult] [tol] 
 remuknot index [mult] [tol] 
@@ -4665,7 +5024,8 @@ remvknot index [mult] [tol]
 
 By default, if no tolerance is given, the knot will always be removed. 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 # bspline circle, remove a knot 
 circle c 0 0 5 
@@ -4680,6 +5040,7 @@ remknot c1 2
 <h4><a id="occt_draw_6_4_9">setperiodic, setnotperiodic, setuperiodic, setunotperiodic, setvperiodic, setvnotperiodic</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 setperiodic curve 
 setnotperiodic curve 
@@ -4693,7 +5054,8 @@ setvnotperiodic surface
 
 **setuperiodic** and **setvperiodic** make the u or the v parameter of bspline surfaces periodic; **setunotperiodic**, and **setvnotperiodic** remove periodicity from the u or the v parameter of bspline surfaces. 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 # a circle deperiodicized 
 circle c 0 0 5 
@@ -4704,6 +5066,7 @@ setnotperiodic c1
 <h4><a id="occt_draw_6_4_10">setorigin, setuorigin, setvorigin</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 setorigin curvename index 
 setuorigin surfacename index 
@@ -4712,7 +5075,8 @@ setuorigin surfacename index
 
 These commands change the origin of the parameters on periodic curves or surfaces. The new origin must be an existing knot. To set an origin other than an existing knot, you must first insert one with the *insertknot* command. 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 # a torus with new U and V origins 
 torus t 20 5 
@@ -4729,6 +5093,7 @@ Draw provides commands to apply linear transformations to geometric objects: the
 <h4><a id="occt_draw_6_5_1">translate, dtranslate</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 translate name [names ...] dx dy dz 
 2dtranslate name [names ...] dx dy 
@@ -4738,7 +5103,8 @@ The **Translate** command translates 3d points, curves and surfaces along a vect
 
 For 2d points or curves, use the **2dtranslate** command. 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 # 3d translation 
 point p 10 20 30 
@@ -4753,6 +5119,7 @@ translate p c t 0 0 15
 <h4><a id="occt_draw_6_5_2">rotate, 2drotate</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 rotate name [name ...] x y z dx dy dz angle 
 2drotate name [name ...] x y angle
@@ -4762,7 +5129,8 @@ The **rotate** command rotates a 3d point curve or surface. You must give an axi
 
 For a 2d rotation, you need only give the center point and the angle. In 2d or 3d, the angle can be negative. 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 # make a helix of circles. create a script file with 
 this code and execute it using **source**. 
@@ -4777,6 +5145,7 @@ rotate c$i 0 0 0 0 0 1 36
 <h4><a id="occt_draw_6_5_3">pmirror, lmirror, smirror, dpmirror, dlmirror</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 pmirror name [names ...] x y z 
 lmirror name [names ...] x y z dx dy dz 
@@ -4793,7 +5162,8 @@ The mirror commands perform a mirror transformation of 2d or 3d geometry.
 * **2dpmirror** is the point mirror in 2D.
 * **2dlmirror** is the axis symmetry mirror in 2D.
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 # build 3 images of a torus 
 torus t 10 10 10 1 2 3 5 1 
@@ -4808,6 +5178,7 @@ smirror t3 0 0 0 1 0 0
 <h4><a id="occt_draw_6_5_4">pscale, dpscale</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 pscale name [name ...] x y z s 
 2dpscale name [name ...] x y s 
@@ -4816,7 +5187,8 @@ pscale name [name ...] x y z s
 The **pscale** and **2dpscale** commands transform an object by point scaling. You must give the center and the scaling factor. Because other scalings modify the type of the object, they are not provided. For example, a sphere may be transformed into an ellipsoid. Using a scaling factor of -1 is similar to using **pmirror**.
 
  
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 # double the size of a sphere 
 sphere s 0 0 0 10 
@@ -4838,13 +5210,15 @@ pscale s 0 0 0 2
 <h4><a id="occt_draw_6_6_1">coord</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 coord P x y [z] 
 ~~~~
 
 Sets the x, y (and optionally z) coordinates of the point P. 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 # translate a point 
 point p 10 5 5 
@@ -4857,6 +5231,7 @@ coord p x y z
 <h4><a id="occt_draw_6_6_2">cvalue, 2dcvalue</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 cvalue curve U x y z [d1x d1y d1z [d2x d2y d2z]] 
 2dcvalue curve U x y [d1x d1y [d2x d2y]] 
@@ -4866,7 +5241,7 @@ For a curve at a given parameter, and depending on the number of arguments, **cv
 
 **Example:**
 
-Let on a bezier curve at parameter 0 the point is the first pole; the first derivative is the vector to the second pole multiplied by the degree; the second derivative is the difference first to the second pole, second to the third pole multiplied by *degree-1* : 
+Let on a bezier curve at parameter 0 the point is the first pole; the first derivative is the vector to the second pole multiplied by the degree; the second derivative is the difference first to the second pole, second to the third pole multiplied by *degree-1* :
 
 ~~~~{.php}
 2dbeziercurve c 4 0 0 1 1 2 1 3 0 
@@ -4879,13 +5254,15 @@ Let on a bezier curve at parameter 0 the point is the first pole; the first deri
 <h4><a id="occt_draw_6_6_3">svalue</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 svalue surfname U v x y z [dux duy duz dvx dvy dvz [d2ux d2uy d2uz d2vx d2vy d2vz d2uvx d2uvy d2uvz]] 
 ~~~~
 
 Computes points and derivatives on a surface for a pair of parameter values. The result depends on the number of arguments. You can compute the first and the second derivatives. 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 # display points on a sphere 
 sphere s 10 
@@ -4898,6 +5275,7 @@ point . x y z
 <h4><a id="occt_draw_6_6_4">localprop, minmaxcurandinf</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 localprop curvename U 
 minmaxcurandinf curve
@@ -4906,7 +5284,8 @@ minmaxcurandinf curve
 **localprop** computes the curvature of a curve. 
 **minmaxcurandinf** computes and prints the parameters of the points where the curvature is minimum and maximum on a 2d curve. 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 # show curvature at the center of a bezier curve 
 beziercurve c 3 0 0 0 10 2 0 20 0 0 
@@ -4917,13 +5296,15 @@ localprop c 0.5
 <h4><a id="occt_draw_6_6_5">parameters</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 parameters surf/curve x y z U [V] 
 ~~~~
 
 Returns the parameters on the surface of the 3d point *x,y,z* in variables *u* and *v*. This command may only be used on analytical surfaces: plane, cylinder, cone, sphere and torus. 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 # Compute parameters on a plane 
 plane p 0 0 10 1 1 0 
@@ -4934,6 +5315,7 @@ parameters p 5 5 5 u v
 <h4><a id="occt_draw_6_6_6">proj, 2dproj</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 proj name x y z 
 2dproj name xy 
@@ -4945,7 +5327,7 @@ The command will compute and display all points in the projection. The lines joi
 
 **Example:** 
 
-Let us project a point on a torus 
+Let us project a point on a torus
 
 ~~~~{.php}
 torus t 20 5 
@@ -4956,6 +5338,7 @@ proj t 30 10 7
 <h4><a id="occt_draw_6_6_7">surface_radius</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 surface_radius surface u v [c1 c2] 
 ~~~~
@@ -4983,13 +5366,15 @@ surface_radius c pi 3 c1 c2
 <h4><a id="occt_draw_6_7_1">intersect</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 intersect name surface1 surface2
 ~~~~
 
 Intersects two surfaces; if there is one intersection curve it will be named *name*, if there are more than one they will be named *name_1*, *name_2*, ... 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 # create an ellipse 
 cone c 45 0 
@@ -5000,6 +5385,7 @@ intersect e c p
 <h4><a id="occt_draw_6_7_2">2dintersect</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 2dintersect curve1 [curve2] [-tol tol] [-state]
 ~~~~
@@ -5009,7 +5395,8 @@ Options:
  -tol - allows changing the intersection tolerance (default value is 1.e-3);
  -state - allows printing the intersection state for each point.
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 # intersect two 2d ellipses 
 ellipse e1 0 0 5 2 
@@ -5020,6 +5407,7 @@ ellipse e2 0 0 0 1 5 2
 <h4><a id="occt_draw_6_7_3">intconcon</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 intconcon curve1 curve2 
 ~~~~
@@ -5028,7 +5416,8 @@ Displays the intersection points between two 2d curves.
 Curves must be only conic sections: 2d lines, circles, ellipses,
 hyperbolas, parabolas. The algorithm from *IntAna2d_AnaIntersection* is used.
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 # intersect two 2d ellipses 
 ellipse e1 0 0 5 2 
@@ -5049,6 +5438,7 @@ Draw provides command to create curves and surfaces by approximation.
 <h4><a id="occt_draw_6_8_1">appro, dapprox</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 appro result nbpoint [curve] 
 2dapprox result nbpoint [curve / x1 y1 x2 y2]
@@ -5058,7 +5448,7 @@ These commands fit a curve through a set of points. First give the number of poi
 
 **Example:** 
 
-Let us pick points and they will be fitted 
+Let us pick points and they will be fitted
 
 ~~~~{.php}
 2dapprox c 10 
@@ -5067,6 +5457,7 @@ Let us pick points and they will be fitted
 <h4><a id="occt_draw_6_8_2">surfapp, grilapp, surfint</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 surfapp name nbupoints nbvpoints x y z .... 
 or
@@ -5086,7 +5477,8 @@ Optional parameter **periodic_flag** allows to get correct periodical surfaces i
 U direction of result surface corresponds columns of initial array of points.
 If **periodic_flag** = 1, algorithm uses first row of array as last row and builds periodical surface.
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 # a surface using the same data as in the beziersurf 
 example sect 4.4 
@@ -5108,6 +5500,7 @@ Draw provides commands to project points/curves on curves/surfaces.
 <h4><a id="occt_draw_6_9_1">projponf</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 projponf face pnt [extrema flag: -min/-max/-minmax] [extrema algo: -g(grad)/-t(tree)]
 ~~~~
@@ -5123,6 +5516,7 @@ You can change the Extrema options:
  -minmax - to look for MinMax solutions.
 
 **Example**
+
 ~~~~{.php}
 plane p 0 0 0 0 0 1
 mkface f p
@@ -5143,6 +5537,7 @@ projponf f pnt
 <h4><a id="occt_draw_6_10_1">cirtang</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 cirtang result [-t <Tolerance>] -c <curve> -p <point> -r <Radius>...
 ~~~~
@@ -5154,7 +5549,8 @@ Builds all circles satisfying the condition:
 
 Only following set of input data is supported: Curve-Curve-Curve, Curve-Curve-Point, Curve-Curve-Radius, Curve-Point-Point, Curve-Point-Radius, Point-Point-Point, Point-Point-Radius. The solutions will be stored in variables *result_1*, *result_2*, etc.
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 # a point, a line and a radius. 2 solutions of type Curve-Point-Radius (C-P-R)
 point p 0 0 
@@ -5165,7 +5561,8 @@ cirtang c -p p -c l -r 4
 
 Additionally it is possible to create a circle(s) with given center and tangent to the given curve (Curve-Point type).
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 point pp 1 1
 2dbsplinecurve cc 1 2 0 2 1 2 -10 -5 1 10 -5 1
@@ -5176,13 +5573,15 @@ cirtang r -p pp -c cc
 <h4><a id="occt_draw_6_10_2">lintan</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 lintan name curve curve [angle] 
 ~~~~
 
 Builds all 2d lines tangent to two curves. If the third angle argument is given the second curve must be a line and **lintan** will build all lines tangent to the first curve and forming the given angle with the line. The angle is given in degrees. The solutions are named *name_1*, *name_2*, etc. 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 # lines tangent to 2 circles, 4 solutions 
 circle c1 -10 0 10 
@@ -5212,6 +5611,7 @@ On bspline curves and surfaces you can toggle the display of the knots with the 
 <h4><a id="occt_draw_6_11_1">dmod, discr, defle</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 dmode name [name ...] u/d 
 discr name [name ...] nbintervals 
@@ -5226,7 +5626,8 @@ In *d*, or discretization mode, a fixed number of points is computed. This numbe
 
 If the curve or the isolines seem to present too many angles, you can either increase the discretization or lower the deflection, depending on the mode. This will increase the number of points. 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 # increment the number of points on a big circle 
 circle c 0 0 50 50 
@@ -5239,6 +5640,7 @@ dmode c u
 <h4><a id="occt_draw_6_11_2">nbiso</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 nbiso name [names...] nuiso nviso 
 ~~~~
@@ -5248,6 +5650,7 @@ Changes the number of isoparametric curves displayed on a surface in the U and V
 **Example:** 
 
 Let us  display 35 meridians and 15 parallels on a sphere:
+
 ~~~~{.php}
 sphere s 20 
 nbiso s 35 15 
@@ -5256,6 +5659,7 @@ nbiso s 35 15
 <h4><a id="occt_draw_6_11_3">clpoles, shpoles</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 clpoles name 
 shpoles name 
@@ -5265,7 +5669,7 @@ On bezier and bspline curves and surfaces, the control polygon is displayed by d
 
 **Example:** 
 
-Let us make a bezier curve and erase the poles 
+Let us make a bezier curve and erase the poles
 
 ~~~~{.php}
 beziercurve c 3 0 0 0 10 0 0 10 10 0 
@@ -5275,6 +5679,7 @@ clpoles c
 <h4><a id="occt_draw_6_11_4">clknots, shknots</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 clknots name 
 shknots name 
@@ -5282,7 +5687,8 @@ shknots name
 
 By default, knots on a bspline curve or surface are displayed with markers at the points with parametric value equal to the knots. *clknots* removes them and *shknots* restores them. 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 # hide the knots on a bspline curve 
 bsplinecurve bc 2 3 0 3 1 1 2 3 \ 
@@ -5344,6 +5750,7 @@ In Draw, shapes are displayed using isoparametric curves. There is color coding 
 <h4><a id="occt_draw_7_1_1">isos, discretisation</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 isos [name ...][nbisos] 
 discretisation nbpoints
@@ -5355,7 +5762,8 @@ The same number is used for the u and v directions. With no arguments, *isos* pr
 
 *discretisation* changes the default number of points used to display the curves. The default value is 30. 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 # Display only the edges (the wireframe) 
 isos 0 
@@ -5367,6 +5775,7 @@ isos 0
 <h4><a id="occt_draw_7_1_2">orientation, complement, invert, normals, range</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 orientation name [name ...] F/R/E/I 
 complement name [name ...] 
@@ -5381,7 +5790,8 @@ range name value value
 * *normals** -- returns the assignment of colors to orientation values. 
 * **range** -- defines the length of a selected edge by defining the values of a starting point and an end point.
  
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 # to invert normals of a box 
 box b 10 20 30 
@@ -5404,6 +5814,7 @@ range e 0 1
 <h4><a id="occt_draw_7_1_3">explode, exwire, nbshapes</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 explode name [C/So/Sh/F/W/E/V] 
 exwire name 
@@ -5418,7 +5829,8 @@ With name only, **explode** will extract the first sublevel of shapes: the shell
 
 **nbshapes** counts the number of shapes of each type in an entity. 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 # on a box 
 box b 10 20 30 
@@ -5455,6 +5867,7 @@ SHAPE : 34
 <h4><a id="occt_draw_7_1_4">emptycopy, add, compound</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 emptycopy [newname] name 
 add name toname 
@@ -5477,7 +5890,8 @@ compound [name ...] compoundname
 
 On the other hand, **compound** is a safe way to achieve a similar result. It creates a compound from shapes. If no shapes are given, the compound is empty. 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 # a compound with three boxes 
 box b1 0 0 0 1 1 1 
@@ -5490,6 +5904,7 @@ compound b1 b2 b3 c
 <h4><a id="occt_draw_7_1_5">compare</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 compare shape1 shape2
 ~~~~
@@ -5497,6 +5912,7 @@ compare shape1 shape2
 **compare** compares the two shapes *shape1* and *shape2* using the methods *TopoDS_Shape::IsSame()* and *TopoDS_Shape::IsEqual()*.
 
 **Example**
+
 ~~~~{.php}
 box b1 1 1 1
 copy b1 b2
@@ -5516,6 +5932,7 @@ compare b1 b2
 <h4><a id="occt_draw_7_1_6">issubshape</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 issubshape subshape shape
 ~~~~
@@ -5523,6 +5940,7 @@ issubshape subshape shape
 **issubshape** checks if the shape *subshape* is sub-shape of the shape *shape* and gets its index in the shape.
 
 **Example**
+
 ~~~~{.php}
 box b 1 1 1
 explode b f
@@ -5546,13 +5964,15 @@ This group of commands is used to create topology from shapes and to extract sha
 <h4><a id="occt_draw_7_2_1">vertex</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 vertex name [x y z / p edge] 
 ~~~~
 
 Creates a vertex at either a 3d location x,y,z or the point at parameter p on an edge. 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 vertex v1 10 20 30 
 ~~~~
@@ -5560,13 +5980,15 @@ vertex v1 10 20 30
 <h4><a id="occt_draw_7_2_1a">mkpoint</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 mkpoint name vertex
 ~~~~
 
 Creates a point from the coordinates of a given vertex.
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 mkpoint p v1
 ~~~~
@@ -5574,6 +5996,7 @@ mkpoint p v1
 <h4><a id="occt_draw_7_2_2">edge, mkedge, uisoedge, visoedge</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 edge name vertex1 vertex2 
 mkedge edge curve [surface] [pfirst plast] [vfirst [pfirst] vlast [plast]] 
@@ -5584,7 +6007,8 @@ visoedge edge face v u1 u2
 * **edge** creates a straight line edge between two vertices. 
 * **mkedge** generates edges from curves<.Two parameters can be given for the vertices: the first and last parameters of the curve are given by default. Vertices can also be given with their parameters, this option allows blocking the creation of new vertices. If the parameters of the vertices are not given, they are computed by projection on the curve. Instead of a 3d curve, a 2d curve and a surface can be given. 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 # straight line edge 
 vertex v1 10 0 0 
@@ -5603,7 +6027,8 @@ mkedge e2 c
 
 * **visoedge** and **uisoedge** are commands that generate a *uiso* parameter edge or a *viso* parameter edge. 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 # to create an edge between v1 and v2 at point u 
 # to create the example plane 
@@ -5623,6 +6048,7 @@ uisoedge e p 0.5 0.20 0.8
 <h4><a id="occt_draw_7_2_3">wire, polyline, polyvertex</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 wire wirename e1/w1 [e2/w2 ...] 
 polyline name x1 y1 z1 x2 y2 z2 ... 
@@ -5635,7 +6061,8 @@ polyvertex name v1 v2 ...
 
 **polyvertex** creates a polygonal wire from vertices. 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 # create two polygonal wires 
 # glue them and define as a single wire 
@@ -5646,7 +6073,8 @@ wire w w1 w2
 
 <h4><a id="occt_draw_7_2_4">profile</a></h4>
 
-Syntax       
+Syntax
+
 ~~~~{.php}
 profile name [code values] [code values] ... 
 ~~~~
@@ -5689,14 +6117,16 @@ The profile shape definition is the suffix; no suffix produces a face, *w* is a 
 
 Code letters are not case-sensitive. 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 # to create a triangular plane using a vertex at the
 origin, in the xy plane 
 profile p O 0 0 0 X 1 Y 0 x 1 y 1 
 ~~~~
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 # to create a contour using the different code 
 possibilities 
@@ -5741,6 +6171,7 @@ profile p F 1 0 x 2 y 1 c 1 45 l 1 tt 1.5 1.5 xx 0.2 yy 2 c 1 290 ix 0 r 90 ix -
 <h4><a id="occt_draw_7_2_5">bsplineprof</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 bsplineprof name [S face] [W WW] 
 ~~~~
@@ -5754,7 +6185,8 @@ Builds a profile in the XY plane from digitizes. By default the profile is close
 
 The profile shape definition is the suffix; no suffix produces a face, **w** is a closed wire, **ww** is an open wire. 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 #to view the xy plane 
 top 
@@ -5776,6 +6208,7 @@ bsplineprof res
 The offset distance defines the spacing and the positioning of the occurrences. 
 
 Syntax:
+
 ~~~~{.php}
 mkoffset result shape nboffset stepoffset [jointype(a/i) [alt]]
 ~~~~
@@ -5788,7 +6221,8 @@ Where:
 * *alt* - altitude from the plane of the input face in relation to the normal to the face.
 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 # Create a box and select a face 
 box b 1 2 3 
@@ -5807,7 +6241,8 @@ mkoffset r b_1 1 -0.4
 
 **Note** that on a concave input contour for an interior step *mkoffset* command may produce several wires which will be contained in a single compound.
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 # to create the example contour 
 profile p F 0 0 x 2 y 4 tt 1 1 tt 0 4 w 
@@ -5822,6 +6257,7 @@ mkoffset r p 1 -0.55
 <h4><a id="occt_draw_7_2_7">mkplane, mkface</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 mkplane name wire 
 mkface name surface [ufirst ulast vfirst vlast] 
@@ -5831,7 +6267,8 @@ mkface name surface [ufirst ulast vfirst vlast]
 
 **mkface** generates a face from a surface. Parameter values can be given to trim a rectangular area. The default boundaries are those of the surface. 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 # make a polygonal face 
 polyline f 0 0 0 20 0 0 20 10 0 10 10 0 10 20 0 0 20 0 0 0 0 
@@ -5846,6 +6283,7 @@ mkface g g
 <h4><a id="occt_draw_7_2_8">mkcurve, mksurface</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 mkcurve curve edge 
 mksurface name face 
@@ -5855,7 +6293,8 @@ mksurface name face
 
 **mksurface** creates a surface from a face. The surface will not be trimmed. 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 # make a line 
 vertex v1 0 0 0 
@@ -5873,7 +6312,8 @@ pcurve [name edgename] facename
 
 Extracts the 2d curve of an edge on a face. If only the face is specified, the command extracts all the curves and colors them according to their orientation. This is useful in checking to see if the edges in a face are correctly oriented, i.e. they turn counter-clockwise. To make curves visible, use a fitted 2d view. 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 # view the pcurves of a face 
 plane p 
@@ -5887,6 +6327,7 @@ pcurve p
 <h4><a id="occt_draw_7_2_10">chfi2d</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 chfi2d result face [edge1 edge2 (F radius/CDD d1 d2/CDA d ang) .... 
 ~~~~
@@ -5903,7 +6344,7 @@ The distance is the length value from the edge between the two selected faces in
 
 **Example:** 
 
-Let us create a 2d fillet: 
+Let us create a 2d fillet:
 
 ~~~~{.php}
 top 
@@ -5916,7 +6357,7 @@ chfi2d cfr p . . F 0.3
 ~~~~
 
 Let us create a 2d chamfer using two distances:
- 
+
 ~~~~{.php}
 profile p x 2 y 2 x -2 
 chfi2d cfr p . . CDD 0.3 0.6 
@@ -5926,7 +6367,7 @@ chfi2d cfr p . . CDD 0.3 0.6
 #select an edge 
 ~~~~
 
-Let us create a 2d chamfer using a defined distance and angle 
+Let us create a 2d chamfer using a defined distance and angle
 
 ~~~~{.php}
 top 
@@ -5941,6 +6382,7 @@ chfi2d cfr p . . CDA 0.3 75
 <h4><a id="occt_draw_7_2_11">nproject</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 nproject pj e1 e2 e3 ... surf -g -d [dmax] [Tol 
 [continuity [maxdeg [maxseg]]] 
@@ -5949,6 +6391,7 @@ nproject pj e1 e2 e3 ... surf -g -d [dmax] [Tol
 Creates a shape projection which is normal to the target surface. 
 
 **Example:**
+
 ~~~~{.php}
 # create a curved surface 
 line l 0 0 0 1 0 0 
@@ -5989,6 +6432,7 @@ Primitive commands make it possible to create simple shapes. They include:
 <h4><a id="occt_draw_7_3_1">box, wedge</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 box name [x y z] dx dy dz 
 wedge name dx dy dz ltx / xmin zmin xmax xmax 
@@ -6000,7 +6444,8 @@ wedge name dx dy dz ltx / xmin zmin xmax xmax
 
 The other faces are defined between these faces. The face in the *y=yd* plane may be degenerated into a line if *ltx = 0*, or a point if *xmin = xmax* and *ymin = ymax*. In these cases, the line and the point both have 5 faces each. To position the wedge use the *ttranslate* and *trotate* commands. 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 # a box at the origin 
 box b1 10 20 30 
@@ -6021,6 +6466,7 @@ wedge w3 20 20 20 10 10 10 10
 <h4><a id="occt_draw_7_3_2">pcylinder, pcone, psphere, ptorus</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 pcylinder name [plane] radius height [angle] 
 pcone name [plane] radius1 radius2 height [angle] 
@@ -6039,7 +6485,8 @@ All these commands create solid blocks in the default coordinate system, using t
 
 **ptorus** creates a solid torus with the given radii, centered on the origin, which is a point along the z axis. If two angles increasing in degree in the range 0 -- 360 are given, the solid will be bounded by two planar surfaces at those positions on the circle. 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 # a can shape 
 pcylinder cy 5 10 
@@ -6057,13 +6504,15 @@ ptorus to 20 5 0 90
 <h4><a id="occt_draw_7_3_3">halfspace</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 halfspace result face/shell x y z 
 ~~~~
 
 **halfspace** creates an infinite solid volume based on a face in a defined direction. This volume can be used to perform the boolean operation of cutting a solid by a face or plane. 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 box b 0 0 0 1 2 3 
 explode b f 
@@ -6086,6 +6535,7 @@ Sweeping creates shapes by sweeping out a shape along a defined path:
 <h4><a id="occt_draw_7_4_1">prism</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 prism result base dx dy dz [Copy | Inf | SemiInf] 
 ~~~~
@@ -6094,7 +6544,8 @@ Creates a new shape by sweeping a shape in a direction. Any shape can be swept: 
 
 The shape is swept along the vector *dx dy dz*. The original shape will be shared in the result unless *Copy* is specified. If *Inf* is specified the prism is infinite in both directions. If *SemiInf* is specified the prism is infinite in the *dx,dy,dz* direction, and the length of the vector has no importance. 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 # sweep a planar face to make a solid 
 polyline f 0 0 0 10 0 0 10 5 0 5 5 0 5 15 0 0 15 0 0 0 0 
@@ -6104,13 +6555,15 @@ mkplane f f
 <h4><a id="occt_draw_7_4_2">revol</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 revol result base x y z dx dy dz angle [Copy] 
 ~~~~
 
 Creates a new shape by sweeping a base shape through an angle along the axis *x,y,z dx,dy,dz*. As with the prism command, the shape can be of any type and is not shared if *Copy* is specified. 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 # shell by wire rotation 
 polyline w 0 0 0 10 0 0 10 5 0 5 5 0 5 15 0 0 15 0 
@@ -6121,13 +6574,15 @@ revol s w 20 0 0 0 1 0 90
 <h4><a id="occt_draw_7_4_3">pipe</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 pipe name wire_spine Profile 
 ~~~~
 
 Creates a new shape by sweeping a shape known as the profile along a wire known as the spine. 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 # sweep a circle along a bezier curve to make a solid 
 pipe 
@@ -6145,6 +6600,7 @@ pipe p spine profile
 <h4><a id="occt_draw_7_4_4">mksweep, addsweep, setsweep, deletesweep, buildsweep, simulsweep</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 mksweep wire 
 addsweep wire[vertex][-M][-C] [auxiilaryshape]
@@ -6172,7 +6628,8 @@ At least one other wire is used to define the sweep profile.
 * **simulsweep** -- can be used to create a preview of the shape. [n] is the number of sections that are used to simulate the sweep. 
 * **buildsweep** -- creates the sweep using the arguments defined by all the commands. 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 #create a sweep based on a semi-circular wire using the 
 Frenet algorithm 
@@ -6197,6 +6654,7 @@ simulsweep w 3
 <h4><a id="occt_draw_7_4_5">thrusections</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 thrusections [-N] result issolid isruled wire1 wire2 [..wire..] 
 ~~~~
@@ -6204,7 +6662,8 @@ thrusections [-N] result issolid isruled wire1 wire2 [..wire..]
 **thrusections** creates a shape using wires that are positioned in different planes. Each wire selected must have the same number of edges and vertices. 
 A bezier curve is generated between the vertices of each wire. The option *[-N]* means that no check is made on wires for direction. 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 #create three wires in three planes 
 polyline w1 0 0 0 5 0 0 5 5 0 2 3 0 
@@ -6230,13 +6689,15 @@ Transformations are applications of matrices. When the transformation is nondefo
 <h4><a id="occt_draw_7_5_1">tcopy</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 tcopy name toname [name toname ...] 
 ~~~~
 
 Copies the structure of one shape, including the geometry, into another, newer shape. 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 # create an edge from a curve and copy it 
 beziercurve c 3 0 0 0 10 0 0 20 10 0 
@@ -6250,6 +6711,7 @@ ttranslate e2 0 5 0
 <h4><a id="occt_draw_7_5_2">tmove, treset</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 tmove name [name ...] shape 
 reset name [name ...] 
@@ -6259,7 +6721,8 @@ reset name [name ...]
 
 **tmove** applies the location of a given shape to other shapes. **reset** restores one or several shapes it to its or their original coordinate system(s). 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 # create two boxes 
 box b1 10 10 10 
@@ -6275,6 +6738,7 @@ reset b1 b2
 <h4><a id="occt_draw_7_5_3">ttranslate, trotate</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 ttranslate [name ...] dx dy dz 
 trotate [name ...] x y z dx dy dz angle 
@@ -6285,7 +6749,8 @@ When creating multiple shapes, the same location is used for all the shapes. (Se
 
 Locations are very economic in the data structure because multiple occurrences of an object share the topological description.
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 # make rotated copies of a sphere in between two cylinders 
 # create a file source toto.tcl 
@@ -6311,6 +6776,7 @@ source toto.tcl
 <h4><a id="occt_draw_7_5_4">tmirror, tscale</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 tmirror name x y z dx dy dz 
 tscale name x y z scale 
@@ -6320,7 +6786,8 @@ tscale name x y z scale
 
 * **Tscale** applies a central homotopic mapping to a shape. 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 # mirror a portion of cylinder about the YZ plane 
 pcylinder c1 10 10 270 
@@ -6335,13 +6802,15 @@ tscale c1 0 0 0 0.5
 
 **sewing** joins two or more shapes.
 Syntax:
+
 ~~~~{.php}
 sewing result [tolerance] shape1 shape2 ... 
 ~~~~
 
 **Sewing** joins shapes by connecting their adjacent or near adjacent edges. Adjacency can be redefined by modifying the tolerance value. 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 # create two adjacent boxes 
 box b 0 0 0 1 2 3 
@@ -6378,6 +6847,7 @@ Blending is the creation of a new shape by rounding edges to create a fillet.
 <h4><a id="occt_draw_7_8_1">depouille</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 dep result shape dirx diry dirz face angle x y x dx dy dz [face angle...] 
 ~~~~
@@ -6386,7 +6856,8 @@ Creates a new shape by drafting one or more faces of a shape.
 
 Identify the shape(s) to be drafted, the drafting direction, and the face(s) with an angle and an axis of rotation for each face. You can use dot syntax to identify the faces. 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 # draft a face of a box 
 box b 10 10 10 
@@ -6399,6 +6870,7 @@ dep a b 0 0 1 b_2 10 0 10 0 1 0 5
 <h4><a id="occt_draw_7_8_2">chamf</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 chamf newname shape edge face S dist 
 chamf newname shape edge face dist1 dist2 
@@ -6416,6 +6888,7 @@ Use the dot syntax to select the faces and edges.
 **Examples:**
 
 Let us create a chamfer based on equal distances from the edge (45 degree angle):
+
 ~~~~{.php}
 # create a box 
 box b 1 2 3 
@@ -6427,6 +6900,7 @@ chamf ch b . . S 0.5
 ~~~~
 
 Let us create a chamfer based on different distances from the selected edge:
+
 ~~~~{.php}
 box b 1 2 3 
 chamf ch b . . 0.3 0.4 
@@ -6437,7 +6911,7 @@ chamf ch b . . 0.3 0.4
 ~~~~
  
 Let us create a chamfer based on a distance from the edge and an angle:
- 
+
 ~~~~{.php}
 box b 1 2 3 
 chamf ch b . . A 0.4 30 
@@ -6450,13 +6924,15 @@ chamf ch b . . A 0.4 30
 <h4><a id="occt_draw_7_8_3">blend</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 blend result object rad1 ed1 rad2 ed2 ... [R/Q/P] 
 ~~~~
 
 Creates a new shape by filleting the edges of an existing shape. The edge must be inside the shape. You may use the dot syntax. Note that the blend is propagated to the edges of tangential planar, cylindrical or conical faces. 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 # blend a box, click on an edge 
 box b 20 20 20 
@@ -6481,6 +6957,7 @@ blend b b 2 .
 <h4><a id="occt_draw_7_8_4">bfuseblend</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 bfuseblend name shape1 shape2 radius [-d]
 ~~~~
@@ -6489,6 +6966,7 @@ Creates a boolean fusion of two shapes and then blends (fillets) the intersectio
 Option [-d] enables the Debugging mode in which the error messages, if any, will be printed.
 
 **Example:**
+
 ~~~~{.php}
 # fuse-blend two boxes
 box b1 20 20 5
@@ -6500,6 +6978,7 @@ bfuseblend a b1 b2 1
 <h4><a id="occt_draw_7_8_4a">bcutblend</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 bcutblend name shape1 shape2 radius [-d]
 ~~~~
@@ -6508,6 +6987,7 @@ Creates a boolean cut of two shapes and then blends (fillets) the intersection e
 Option [-d] enables the Debugging mode in which the error messages, if any, will be printed.
 
 **Example:**
+
 ~~~~{.php}
 # cut-blend two boxes
 box b1 20 20 5
@@ -6519,6 +6999,7 @@ bcutblend a b1 b2 1
 <h4><a id="occt_draw_7_8_5">mkevol, updatevol, buildevol</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 mkevol result object (then use updatevol) [R/Q/P] 
 updatevol edge u1 radius1 [u2 radius2 ...] 
@@ -6531,7 +7012,8 @@ These three commands work together to create fillets with evolving radii.
 * **updatevol** allows describing the filleted edges you want to create. For each edge, you give a set of coordinates: parameter and radius and the command prompts you to pick the edge of the shape which you want to modify. The parameters will be calculated along the edges and the radius function applied to the whole edge. 
 * **buildevol** produces the result described previously in **mkevol** and **updatevol**. 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 # makes an evolved radius on a box 
 box b 10 10 10 
@@ -6568,6 +7050,7 @@ buildevol
 Draw command **removefeatures** is intended for performing [3D Model Defeaturing](modeling_algos.md#occt_modalg_defeaturing), i.e. it performs the removal of the requested features from the shape.
 
 Syntax:
+
 ~~~~{.php}
 removefeatures result shape f1 f2 ... [-nohist] [-parallel]
 ~~~~
@@ -6596,6 +7079,7 @@ The command makes the shape periodic in the required directions with the require
 If trimming is given it trims the shape to fit the requested period.
 
 Syntax:
+
 ~~~~{.php}
 makeperiodic result shape [-x/y/z period [-trim first]]
 ~~~~
@@ -6613,6 +7097,7 @@ The result contains the all the repeated shapes glued together.
 The command should be called after **makeperiodic** command.
 
 Syntax:
+
 ~~~~{.php}
 repeatshape result -x/y/z times
 ~~~~
@@ -6628,6 +7113,7 @@ All periodic twins should have the same geometry.
 The command should be called after **makeperiodic** command.
 
 Syntax:
+
 ~~~~{.php}
 periodictwins twins shape
 ~~~~
@@ -6657,6 +7143,7 @@ Draw module for [making the touching same-dimensional shapes connected](modeling
 The command makes the input touching shapes connected.
 
 Syntax:
+
 ~~~~{.php}
 makeconnected result shape1 shape2 ...
 ~~~~
@@ -6671,6 +7158,7 @@ The command returns the materials located on the requested side of the shape.
 The command should be called after the shapes have been made connected, i.e. after the command **makeconnected**.
 
 Syntax:
+
 ~~~~{.php}
 cmaterialson result +/- shape
 ~~~~
@@ -6686,6 +7174,7 @@ The command makes the connected shape periodic in the required directions with t
 The command should be called after the shapes have been made connected, i.e. after the command **makeconnected**.
 
 Syntax:
+
 ~~~~{.php}
 cmakeperiodic result [-x/y/z period [-trim first]]
 ~~~~ 
@@ -6702,6 +7191,7 @@ The command repeats the connected periodic shape in the required periodic direct
 The command should be called after the shapes have been made connected and periodic, i.e. after the commands **makeconnected** and **cmakeperiodic**.
 
 Syntax:
+
 ~~~~{.php}
 crepeatshape result -x/y/z times
 ~~~~
@@ -6716,6 +7206,7 @@ The command returns all periodic twins for the shape.
 The command should be called after the shapes have been made connected and periodic, i.e. after the commands **makeconnected** and **cmakeperiodic**.
 
 Syntax:
+
 ~~~~{.php}
 cperiodictwins twins shape
 ~~~~
@@ -6731,6 +7222,7 @@ The command should be called after the shapes have been made connected, periodic
 Otherwise the command will have no effect.
 
 Syntax:
+
 ~~~~{.php}
 cclearrepetitions [result]
 ~~~~
@@ -6753,6 +7245,7 @@ Analysis of shapes includes commands to compute length, area, volumes and inerti
 <h4><a id="occt_draw_7_9_1">lprops, sprops, vprops</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 lprops shape  [x y z] [-skip] [-full] [-tri]
 sprops shape [epsilon] [c[losed]] [x y z] [-skip] [-full] [-tri]
@@ -6776,7 +7269,8 @@ If epsilon is given, exact geometry (curves, surfaces) are used for calculations
 
 All three commands print the mass, the coordinates of the center of gravity, the matrix of inertia and the moments. Mass is either the length, the area or the volume. The center and the main axis of inertia are displayed. 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 # volume of a cylinder 
 pcylinder c 10 20 
@@ -6806,6 +7300,7 @@ I.Z = 314159.265357595
 <h4><a id="occt_draw_7_9_2">bounding</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 bounding {-s shape | -c xmin ymin zmin xmax ymax zmax} [-obb] [-shape name] [-dump] [-notriangulation] [-perfmeter name NbIters] [-save xmin ymin zmin xmax ymax zmax] [-nodraw] [-optimal] [-exttoler]
 ~~~~
@@ -6817,7 +7312,8 @@ Generally, bounding boxes can be divided into two main types:
 
 Detailed information about this command is available in DRAW help-system (enter "help bounding" in DRAW application).
   
-**Example 1: Creation of AABB with given corners** 
+**Example 1: Creation of AABB with given corners**
+
 ~~~~{.php}
 bounding -c 50 100 30 180 200 100 -shape result
 # look at the box
@@ -6826,7 +7322,8 @@ vfit
 vsetdispmode 1
 ~~~~
 
-**Example 2: Compare AABB and OBB** 
+**Example 2: Compare AABB and OBB**
+
 ~~~~{.php}
 # Create a torus and rotate it
 ptorus t 20 5 
@@ -6892,13 +7389,15 @@ As we can see, the volume of OBB is significantly less than the volume of AABB.
 <h4><a id="occt_draw_7_9_2a">isbbinterf</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 isbbinterf shape1 shape2 [-o]
 ~~~~
 
 Checks whether the bounding boxes created from the given shapes are interfered. If "-o"-option is switched on then the oriented boxes will be checked. Otherwise, axis-aligned boxes will be checked.
 
-**Example 1: Not interfered AABB** 
+**Example 1: Not interfered AABB**
+
 ~~~~{.php}
 box b1 100 60 140 20 10 80
 box b2 210 200 80 120 60 90
@@ -6906,7 +7405,8 @@ isbbinterf b1 b2
 ==The shapes are NOT interfered by AABB.
 ~~~~
 
-**Example 2: Interfered AABB** 
+**Example 2: Interfered AABB**
+
 ~~~~{.php}
 box b1 300 300 300
 box b2 100 100 100 50 50 50
@@ -6914,7 +7414,8 @@ isbbinterf b1 b2
 ==The shapes are interfered by AABB.
 ~~~~
 
-**Example 3: Not interfered OBB** 
+**Example 3: Not interfered OBB**
+
 ~~~~{.php}
 box b1 100 150 200
 copy b1 b2
@@ -6926,7 +7427,8 @@ isbbinterf b1 b2 -o
 ==The shapes are NOT interfered by OBB.
 ~~~~
 
-**Example 4: Interfered OBB** 
+**Example 4: Interfered OBB**
+
 ~~~~{.php}
 box b1 100 150 200
 copy b1 b2
@@ -6941,13 +7443,15 @@ isbbinterf b1 b2 -o
 <h4><a id="occt_draw_7_9_3">distmini</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 distmini name Shape1 Shape2 
 ~~~~
 
 Calculates the minimum distance between two shapes. The calculation returns the number of solutions, if more than one solution exists. The options are displayed in the viewer in red and the results are listed in the shell window. The *distmini* lines are considered as shapes which have a value v. 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 box b 0 0 0 10 20 30 
 box b2 30 30 0 10 20 30 
@@ -6979,6 +7483,7 @@ are:
 <h4><a id="occt_draw_7_9_4">xdistef, xdistcs, xdistcc, xdistc2dc2dss, xdistcc2ds </a></h4>
 
 Syntax:
+
 ~~~~{.php}
 xdistef edge face
 xdistcs curve surface firstParam lastParam [NumberOfSamplePoints]
@@ -6997,6 +7502,7 @@ Commands with prefix *xdist* allow checking the distance between two objects on 
   * **xdistc2dc2dss** -- distance between two 2d curves on surface.
   
 **Examples**
+
 ~~~~{.php}
 bopcurves b1 b2 -2d 
 mksurf s1 b1
@@ -7009,6 +7515,7 @@ xdistc2dc2dss c2d1_1 c2d2_1 s1 s2 0 1 1000
 <h4><a id="occt_draw_7_9_5">checkshape</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 checkshape [-top] shape [result] [-short] [-parallel] [-exact]
 ~~~~
@@ -7023,7 +7530,8 @@ Where:
 
 **checkshape** examines the selected object for topological and geometric coherence. The object should be a three dimensional shape. 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 # checkshape returns a comment valid or invalid 
 box b1 0 0 0 1 1 1 
@@ -7035,6 +7543,7 @@ this shape seems to be valid
 <h4><a id="occt_draw_7_9_6">tolsphere</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 tolsphere shape
 ~~~~
@@ -7044,7 +7553,8 @@ Where:
 
 **tolsphere** shows vertex tolerances by drawing spheres around each vertex in the shape. Each sphere is assigned a name of the shape with suffix "_vXXX", where XXX is the number of the vertex in the shape.
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 # tolsphere returns all names of created spheres.
 box b1 0 0 0 1 1 1 
@@ -7057,6 +7567,7 @@ b1_v1 b1_v2 b1_v3 b1_v4 b1_v5 b1_v6 b1_v7 b1_v8
 <h4><a id="occt_draw_7_9_7">validrange</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 validrange edge [(out) u1 u2]
 ~~~~
@@ -7067,7 +7578,8 @@ Where:
 
 **validrange** computes valid range of the edge. If *u1* and *u2* are not given, it returns the first and the last parameters. Otherwise, it sets variables *u1* and *u2*.
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 circle c 0 0 0 10
 mkedge e c
@@ -7092,6 +7604,7 @@ Surface creation commands include surfaces created from boundaries and from spac
 <h4><a id="occt_draw_7_10_1">gplate,</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 gplate result nbrcurfront nbrpntconst [SurfInit] [edge 0] [edge tang (1:G1;2:G2) surf]...[point] [u v tang (1:G1;2:G2) surf] ... 
 ~~~~
@@ -7099,6 +7612,7 @@ gplate result nbrcurfront nbrpntconst [SurfInit] [edge 0] [edge tang (1:G1;2:G2)
 Creates a surface from a defined boundary. The boundary can be defined using edges, points, or other surfaces. 
 
 **Example:**
+
 ~~~~{.php}
 plane p 
 trim p p -1 3 -1 3 
@@ -7158,6 +7672,7 @@ Criterium error : 3.43709808053967e-05
 <h4><a id="occt_draw_7_10_2">filling, fillingparam</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 filling result nbB nbC nbP [SurfInit] [edge][face]order... 
 edge[face]order... point/u v face order... 
@@ -7182,7 +7697,8 @@ The options are:
  * <i>-c t2d t3d tang tcur </i> : to set tolerances 
  * <i>-a maxdeg maxseg </i> : Approximation option 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 # to create four curved survaces and a point 
 plane p 
@@ -7237,6 +7753,7 @@ Complex topology is the group of commands that modify the topology of shapes. Th
 <h4><a id="occt_draw_7_11_1">offsetshape, offsetcompshape</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 offsetshape r shape offset [tol] [face ...] 
 offsetcompshape r shape offset [face ...] 
@@ -7250,7 +7767,8 @@ In case of complex shapes, where intersections can occur from non-adjacent edges
 
 The opening between the object interior and exterior is defined by the argument face or faces. 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 box b1 10 20 30 
 explode b1 f 
@@ -7261,6 +7779,7 @@ offsetcompshape r b1 -1 b1_3
 <h4><a id="occt_draw_7_11_2">featprism, featdprism, featrevol, featlf, featrf</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 featprism shape element skface Dirx Diry Dirz Fuse(0/1/2) Modify(0/1) 
 featdprism shape face skface angle Fuse(0/1/2) Modify(0/1) 
@@ -7370,6 +7889,7 @@ featperform rf result
 <h4><a id="occt_draw_7_11_3">draft</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 draft result shape dirx diry dirz angle shape/surf/length [-IN/-OUT] [Ri/Ro] [-Internal] 
 ~~~~
@@ -7386,7 +7906,8 @@ Computes a draft angle surface from a wire. The surface is determined by the dra
 
 **Note** that the original aim of adding a draft angle to a shape is to produce a shape which can be removed easily from a mould. The Examples below use larger angles than are used normally and the calculation results returned are not indicated.
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 # to create a simple profile 
 profile p F 0 0 x 2 y 4 tt 0 4 w 
@@ -7401,13 +7922,15 @@ draft res p 0 0 1 3 1 -Ro
 <h4><a id="occt_draw_7_11_4">deform</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 deform newname name CoeffX CoeffY CoeffZ
 ~~~~
 
 Modifies the shape using the x, y, and z coefficients. You can reduce or magnify the shape in the x,y, and z directions. 
  
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 pcylinder c 20 20 
 deform a c 1 3 5 
@@ -7419,7 +7942,7 @@ deformation
 <h4><a id="occt_draw_7_11_5">nurbsconvert</a></h4>
 
 Syntax:
- 
+
 ~~~~{.php}
 nurbsconvert result name [result name] 
 ~~~~
@@ -7434,6 +7957,7 @@ The conversion can be necessary when transferring shape data to other applicatio
 **edgestofaces** - The command allows building planar faces from the planar edges randomly located in 3D space.
 
 It has the following syntax:
+
 ~~~~{.php}
 edgestofaces r_faces edges [-a AngTol -s Shared(0/1)]
 ~~~~
@@ -7457,6 +7981,7 @@ Draw module for [History Information support](modeling_algos.md#occt_modalg_hist
 By default it is TRUE, i.e. the history is filled and saved.
 
 Syntax:
+
 ~~~~{.php}
 setfillhistory  : Controls the history collection by the algorithms and its saving into the session after algorithm is done.
                 Usage: setfillhistory [flag]
@@ -7466,6 +7991,7 @@ setfillhistory  : Controls the history collection by the algorithms and its savi
 ~~~~
 
 Example:
+
 ~~~~{.php}
 box b1 10 10 10
 box b2 10 10 10
@@ -7489,6 +8015,7 @@ dump h
 *savehistory* command saves the history from the session into a drawable object with the given name.
 
 Syntax:
+
 ~~~~{.php}
 savehistory     : savehistory name
 ~~~~
@@ -7497,6 +8024,7 @@ If the history of shape modifications performed during an operation is needed, t
 If another operation supporting history will be performed before the history of the first operation is saved it will be overwritten with the new history.
 
 Example:
+
 ~~~~{.php}
 box b1 10 10 10
 box b2 5 0 0 10 10 15
@@ -7525,11 +8053,13 @@ dump usd_hist
 *isdeleted* command checks if the given shape has been deleted in the given history.
 
 Syntax:
+
 ~~~~{.php}
 isdeleted       : isdeleted history shape
 ~~~~
 
 Example:
+
 ~~~~{.php}
 box b1 4 4 4 2 2 2
 box b2 10 10 10
@@ -7548,11 +8078,13 @@ foreach s [join [list [explode b2 v] [explode b2 e] [explode b2 f] ] ] {
 *modified* command returns the shapes Modified from the given shape in the given history. All modified shapes are put into a compound. If the shape has not been modified, the resulting compound will be empty. Note that if the shape has been modified into a single shape only, it will be returned without enclosure into the compound.
 
 Syntax:
+
 ~~~~{.php}
 modified        : modified modified_shapes history shape
 ~~~~
 
 Example:
+
 ~~~~{.php}
 box b 10 10 10
 explode b e
@@ -7571,11 +8103,13 @@ modified m5 fillet_hist b_5
 *generated* command returns the shapes Generated from the given shape in the given history. All generated shapes are put into a compound. If no shapes have been generated from the shape, the resulting compound will be empty. Note that; if the shape has generated a single shape only, it will be returned without enclosure into the compound.
 
 Syntax:
+
 ~~~~{.php}
 generated       : generated generated_shapes history shape
 ~~~~
 
 Example:
+
 ~~~~{.php}
 polyline w1 0 0 0 10 0 0 10 10 0
 polyline w2 5 1 10 9 1 10 9 5 10
@@ -7604,11 +8138,13 @@ compare g12 g22
 Draw History mechanism allows fast and easy enabling of the Draw history support for the OCCT algorithms supporting standard history methods.
 To enable History commands for the algorithm it is necessary to save the history of the algorithm into the session.
 For that, it is necessary to put the following code into the command implementation just after the command is done:
+
 ~~~~{.php}
 BRepTest_Objects::SetHistory(ListOfArguments, Algorithm);
 ~~~~
 
 Here is the example of how it is done in the command performing Split operation (see implementation of the *bapisplit* command):
+
 ~~~~{.php}
 BRepAlgoAPI_Splitter aSplitter;
 // setting arguments
@@ -7662,6 +8198,7 @@ These commands allow intersecting the shapes only once for building all types of
 It may be very useful as the intersection part is usually most time-consuming part of the operation.
 
 Syntax:
+
 ~~~~{.php}
 bop shape1 shape2 
 bopcommon result 
@@ -7673,6 +8210,7 @@ boptuc result
 **Example:** 
 
 Let's produce all four boolean operations on a box and a cylinder performing intersection only once:
+
 ~~~~{.php}
 box b 0 -10 5 20 20 10 
 pcylinder c 5 20 
@@ -7703,6 +8241,7 @@ These commands also perform Boolean operations on two shapes. These are the shor
 Each of these commands performs both intersection and building the result and may be useful if you need only the result of a single boolean operation.
 
 Syntax:
+
 ~~~~{.php}
 bcommon result shape1 shape2 
 bfuse result shape1 shape2 
@@ -7711,6 +8250,7 @@ btuc result shape1 shape2
 ~~~~
 
 **bection** command has some additional options for faces intersection:
+
 ~~~~{.php}
 bsection result shape1 shape2 [-n2d/-n2d1/-n2d2] [-na]
 ~~~~
@@ -7759,6 +8299,7 @@ The command **bfillds** performs intersection of the arguments (**Objects** and 
 The command **bbop** is used for building the result of Boolean Operation. It has to be used after **bfillds** command.
 
 Syntax:
+
 ~~~~{.php}
 bbop result iOp
 ~~~~
@@ -7774,6 +8315,7 @@ iOp - type of Boolean Operation. It could have the following values:
 
 
 **Example**
+
 ~~~~{.php}
 box b1 10 10 10
 box b2 5 5 5 10 10 10
@@ -7802,10 +8344,12 @@ The command **bbuild** is used for building the result of General Fuse Operation
 General Fuse operation does not make the difference between Objects and Tools considering both as objects.
 
 Syntax:
+
 ~~~~{.php}
 bbuild result
 ~~~~
 **Example**
+
 ~~~~{.php}
 box b1 10 10 10
 box b2 5 5 5 10 10 10
@@ -7830,6 +8374,7 @@ Split operation splits the **Objects** by the **Tools**.
 The command **bsplit** is used for building the result of Split operation. It has to be used after **bfillds** command.
 
 **Example**
+
 ~~~~{.php}
 box b1 10 10 10
 box b2 5 5 5 10 10 10
@@ -7857,6 +8402,7 @@ The command has the following features:
 * History information for solids will be lost.
 
 Syntax:
+
 ~~~~{.php}
 buildbop result -o s1 [s2 ...] -t s3 [s4 ...] -op operation (common/fuse/cut/tuc)
 ~~~~
@@ -7867,6 +8413,7 @@ operation   - type of boolean operation
 
 
 **Example**
+
 ~~~~{.php}
 box b1 10 10 10
 box b2 5 5 5 10 10 10
@@ -7925,6 +8472,7 @@ These commands have the same syntax as the analogical commands described above.
 The algorithms in Boolean component have a wide range of options.
 To see the current state of all option the command **boptions** should be used.
 It has the following syntax:
+
 ~~~~{.php}
 boptions [-default]
 
@@ -7938,6 +8486,7 @@ To have an effect the options should be set before the operation (before *bfilld
 **brunparallel** command enables/disables the parallel processing mode of the operation.
 
 Syntax:
+
 ~~~~{.php}
 brunparallel flag
 ~~~~
@@ -7954,6 +8503,7 @@ The command is applicable for all commands in the component.
 **bnondestructive** command enables/disables the safe processing mode in which the input arguments are protected from modification.
 
 Syntax:
+
 ~~~~{.php}
 bnondestructive flag
 ~~~~
@@ -7970,6 +8520,7 @@ The command is applicable for all commands in the component.
 **bfuzzyvalue** command sets the additional tolerance for operations.
 
 Syntax:
+
 ~~~~{.php}
 bfuzzyvalue value
 ~~~~
@@ -7981,6 +8532,7 @@ The command is applicable for all commands in the component.
 **bglue** command sets the gluing mode for the BOP algorithms.
 
 Syntax:
+
 ~~~~{.php}
 bglue 0/1/2
 ~~~~
@@ -7997,6 +8549,7 @@ The command is applicable for all commands in the component.
 **bcheckinverted** command enables/disables the check of the input solids on inverted status in BOP algorithms.
 
 Syntax:
+
 ~~~~{.php}
 bcheckinverted 0 (off) / 1 (on)
 ~~~~
@@ -8008,6 +8561,7 @@ The command is applicable for all commands in the component.
 **buseobb** command enables/disables the usage of OBB in BOP algorithms.
 
 Syntax:
+
 ~~~~{.php}
 buseobb 0 (off) / 1 (on)
 ~~~~
@@ -8019,6 +8573,7 @@ The command is applicable for all commands in the component.
 **bsimplify** command enables/disables the result simplification after BOP. The command is applicable only to the API variants of GF, BOP and Split operations.
 
 Syntax:
+
 ~~~~{.php}
 bsimplify [-e 0/1] [-f 0/1] [-a tol]
 ~~~~
@@ -8033,6 +8588,7 @@ Where:
 **bdrawwarnshapes** command enables/disables drawing of warning shapes of BOP algorithms.
 
 Syntax:
+
 ~~~~{.php}
 bdrawwarnshapes 0 (do not draw) / 1 (draw warning shapes)
 ~~~~
@@ -8047,6 +8603,7 @@ The following commands are analyzing the given shape on the validity of Boolean 
 <h4><a id="occt_draw_bop_check_1">bopcheck</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 bopcheck shape [level of check: 0 - 9]
 ~~~~
@@ -8064,6 +8621,7 @@ It checks the given shape for self-interference. The optional level of check all
 * 9 - V/V, V/E, E/E, V/F, E/F, F/F, V/S, E/S, F/S and S/S - all interferences (Default value)
 
 **Example:**
+
 ~~~~{.php}
 box b1 10 10 10
 box b2 3 3 3 4 4 4
@@ -8078,6 +8636,7 @@ In this example one box is completely included into other box. So the output sho
 <h4><a id="occt_draw_bop_check_2">bopargcheck</a></h4>
 
 **bopargcheck** syntax:
+
 ~~~~{.php}
 bopargcheck Shape1 [[Shape2] [-F/O/C/T/S/U] [/R|F|T|V|E|I|P|C|S]] [#BF]
 
@@ -8115,6 +8674,7 @@ As you can see *bopargcheck* performs more extended check of the given shapes th
 
 **Example:**
 Let's make an edge with big vertices:
+
 ~~~~{.php}
 vertex v1 0 0 0
 settolerance v1 0.5
@@ -8127,6 +8687,7 @@ tolsphere e
 bopargcheck e
 ~~~~
 Here is the output of this command:
+
 ~~~~{.php}
 Made faulty shape: s1si_1
 Made faulty shape: s1se_1
@@ -8160,6 +8721,7 @@ All commands listed below  are available when the Intersection Part of the algor
 **bopds**
 	
 Syntax:
+
 ~~~~{.php}
 bopds -v [e, f]	
 ~~~~
@@ -8175,6 +8737,7 @@ Displays:
 Prints contents of the DS. 
 
 Example:
+
 ~~~~{.php}
  Draw[28]> bopdsdump
  *** DS ***
@@ -8202,6 +8765,7 @@ Example:
 **bopindex**
 
 Syntax:
+
 ~~~~{.php}
 bopindex S
 ~~~~
@@ -8211,6 +8775,7 @@ Prints DS index of shape *S*.
 **bopiterator**
 
 Syntax:
+
 ~~~~{.php}
 bopiterator [t1 t2]
 ~~~~
@@ -8223,6 +8788,7 @@ Prints pairs of DS indices of source shapes that are intersected in terms of bou
 * *4* -- face.
 
 Example:
+
 ~~~~{.php}
  Draw[104]> bopiterator 6 4
  EF: ( z58 z12 )
@@ -8240,6 +8806,7 @@ Example:
 **bopinterf**
 
 Syntax:
+
 ~~~~{.php}
 bopinterf t
 ~~~~
@@ -8252,6 +8819,7 @@ Prints contents of *myInterfTB* for the type of interference *t*:
 * *t=4* : edge/face.
 
 Example:
+
 ~~~~{.php}
  Draw[108]> bopinterf 4
  EF: (58, 12, 68), (17, 56, 69), (19, 64, 70), (45, 26, 71), (29, 36, 72), (38, 32, 73), 6 EF found.
@@ -8268,6 +8836,7 @@ Here, record <i>(58, 12, 68)</i> means:
 Displays split edges. 
 
 Example:
+
 ~~~~{.php}
  Draw[33]> bopsp
  edge 58 : z58_74 z58_75
@@ -8284,6 +8853,7 @@ Example:
 **bopcb**
 
 Syntax:
+
 ~~~~{.php}
 bopcb [nE]
 ~~~~
@@ -8293,6 +8863,7 @@ Prints Common Blocks for:
 * the source edge with the specified index *nE*.
 
 Example:
+
 ~~~~{.php}
  Draw[43]> bopcb 17
  -- CB:
@@ -8313,12 +8884,14 @@ This command dumps common blocks for the source edge with index 17.
 **bopfin**
 
 Syntax:
+
 ~~~~{.php}
 bopfin nF	
 ~~~~
 Prints Face Info about IN-parts for the face with DS index *nF*.
 
 Example:
+
 ~~~~{.php}
  Draw[47]> bopfin 36
  pave blocks In:
@@ -8335,12 +8908,14 @@ Example:
 **bopfon**
 
 Syntax:
+
 ~~~~{.php}
 bopfon nF
 ~~~~
 Print Face Info about ON-parts for the face with DS index *nF*.
 
 Example:
+
 ~~~~{.php}
  Draw[58]> bopfon 36
  pave blocks On:
@@ -8358,6 +8933,7 @@ Example:
 **bopwho**
 
 Syntax:
+
 ~~~~{.php}
 bopwho nS
 ~~~~
@@ -8365,6 +8941,7 @@ bopwho nS
 Prints the information about the shape with DS index *nF*.
 
 Example:
+
 ~~~~{.php}
  Draw[116]> bopwho 5
  rank: 0
@@ -8373,6 +8950,7 @@ Example:
 * *rank: 0* -- means that shape 5 results from the Argument with index 0.
 
 Example:
+
 ~~~~{.php}
  Draw[118]> bopwho 68
  the shape is new
@@ -8389,6 +8967,7 @@ This means that shape 68 is a result of the following interferences:
 **bopnews**
 
 Syntax:
+
 ~~~~{.php}
 bopnews -v [-e]
 ~~~~
@@ -8403,6 +8982,7 @@ The commands listed below are available when the Building Part of the algorithm 
 **bopim**
 
 Syntax:
+
 ~~~~{.php}
 bopim S
 ~~~~
@@ -8433,6 +9013,7 @@ The model and the map are used for working with most of DE commands.
 <h4><a id="occt_draw_8_1_1">igesread</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 igesread <file_name> <result_shape_name> [<selection>]
 ~~~~
@@ -8458,6 +9039,7 @@ The second parameter of this command defines the name of the loaded shape. If se
 See also the detailed description of <a href="user_guides__iges.html#occt_iges_2_3_4">Selecting IGES entities</a>.
 
 **Example:**
+
 ~~~~{.php}
 # translation all roots from file 
 igesread /disk01/files/model.igs a  * 
@@ -8466,6 +9048,7 @@ igesread /disk01/files/model.igs a  *
 <h4><a id="occt_draw_8_1_2">tplosttrim</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 tplosttrim [<IGES_type>] 
 ~~~~
@@ -8475,6 +9058,7 @@ It outputs the rank and numbers of faces that lost their trims and their numbers
 Optional parameter <i>\<IGES_type\></i> can be *0TrimmedSurface, BoundedSurface* or *Face* to specify the only type of IGES faces. 
 
 **Example:**
+
 ~~~~{.php}
 tplosttrim TrimmedSurface 
 ~~~~
@@ -8482,13 +9066,15 @@ tplosttrim TrimmedSurface
 <h4><a id="occt_draw_8_1_3">brepiges</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 brepiges <shape_name> <filename.igs>
 ~~~~
 
 Writes an OCCT shape to an IGES file. 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 # write shape with name aa to IGES file 
 brepiges aa /disk1/tmp/aaa.igs 
@@ -8509,6 +9095,7 @@ These commands are used during the translation of STEP models.
 <h4><a id="occt_draw_8_2_1">stepread</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 stepread file_name result_shape_name [selection] 
 ~~~~
@@ -8531,6 +9118,7 @@ The second parameter of this command defines the name of the loaded shape. If se
 See also the detailed description of <a href="user_guides__step.html#occt_step_2_3_6">Selecting STEP entities</a>.
 
 **Example:**
+
 ~~~~{.php}
 # translation all roots from file 
 stepread /disk01/files/model.stp a  * 
@@ -8539,6 +9127,7 @@ stepread /disk01/files/model.stp a  *
 <h4><a id="occt_draw_8_2_2">stepwrite</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 stepwrite mode shape_name file_name 
 ~~~~
@@ -8556,7 +9145,7 @@ For further information see <a href="#user_guides__step.html#occt_step_6_5">Writ
 
 **Example:**
 
-Let us write shape *a* to a STEP file in mode *0*. 
+Let us write shape *a* to a STEP file in mode *0*.
 
 ~~~~{.php}
 stepwrite 0 a /disk1/tmp/aaa.igs 
@@ -8570,6 +9159,7 @@ These are auxiliary commands used for the analysis of result of translation of I
 <h4><a id="occt_draw_8_3_1">count</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 count <counter> [<selection>] 
 ~~~~
@@ -8584,6 +9174,7 @@ The optional selection argument, if specified, defines a subset of entities, whi
 | step214-types | Calculates how many entities of each STEP type exist |
 
 **Example:**
+
 ~~~~{.php}
 count xst-types 
 ~~~~
@@ -8591,6 +9182,7 @@ count xst-types
 <h4><a id="occt_draw_8_3_2">data</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 data <symbol>
 ~~~~
@@ -8599,6 +9191,7 @@ Obtains general statistics on the loaded data.
 The information printed by this command depends on the symbol specified. 
 
 **Example:**
+
 ~~~~{.php}
 # print full information about warnings and fails 
 data c 
@@ -8618,6 +9211,7 @@ data c
 <h4><a id="occt_draw_8_3_3">elabel</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 elabel <num>
 ~~~~
@@ -8625,6 +9219,7 @@ elabel <num>
 Entities in the IGES and STEP files are numbered in the succeeding order. An entity can be identified either by its number or by its label. Label is the letter ‘#'(for STEP, for IGES use ‘D’) followed by the rank. This command gives us a label for an entity with a known number. 
 
 **Example:**
+
 ~~~~{.php}
 elabel 84 
 ~~~~
@@ -8632,6 +9227,7 @@ elabel 84
 <h4><a id="occt_draw_8_3_4">entity</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 entity <#(D)>_or_<num> <level_of_information>
 ~~~~
@@ -8641,6 +9237,7 @@ Entity can be determined by its number or label.
 <i>\<level_of_information\></i> has range [0-6]. You can get more information about this level using this command without parameters. 
 
 **Example:**
+
 ~~~~{.php}
 # full information for STEP entity with label 84 
 entity #84 6 
@@ -8649,6 +9246,7 @@ entity #84 6
 <h4><a id="occt_draw_8_3_5">enum</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 enum <#(D)> 
 ~~~~
@@ -8656,6 +9254,7 @@ enum <#(D)>
 Prints a number for the entity with a given label. 
 
 **Example:**
+
 ~~~~{.php}
 # give a number for IGES entity with label 21 
 enum D21 
@@ -8664,6 +9263,7 @@ enum D21
 <h4><a id="occt_draw_8_3_6">estatus</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 estatus <#(D)>_or_<num>
 ~~~~
@@ -8671,6 +9271,7 @@ estatus <#(D)>_or_<num>
 The list of entities referenced by a given entity and the list of entities referencing to it can be obtained by this command. 
 
 **Example:**
+
 ~~~~{.php}
 estatus #315 
 ~~~~
@@ -8678,6 +9279,7 @@ estatus #315
 <h4><a id="occt_draw_8_3_7">fromshape</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 fromshape <shape_name>
 ~~~~
@@ -8685,6 +9287,7 @@ fromshape <shape_name>
 Gives the number of an IGES or STEP entity corresponding to an OCCT shape. If no corresponding entity can be found and if OCCT shape is a compound the command explodes it to subshapes and try to find corresponding entities for them. 
 
 **Example:**
+
 ~~~~{.php}
 fromshape a_1_23 
 ~~~~
@@ -8692,6 +9295,7 @@ fromshape a_1_23
 <h4><a id="occt_draw_8_3_8">givecount</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 givecount <selection_name> [<selection_name>]
 ~~~~
@@ -8701,6 +9305,7 @@ Prints a number of loaded entities defined by the selection argument.
 Possible values of \<selection_name\> you can find in the “IGES FORMAT Users’s Guide”.
 
 **Example:**
+
 ~~~~{.php}
 givecount xst-model-roots 
 ~~~~
@@ -8708,6 +9313,7 @@ givecount xst-model-roots
 <h4><a id="occt_draw_8_3_9">givelist</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 givelist <selection_name>
 ~~~~
@@ -8723,6 +9329,7 @@ Prints a list of a subset of loaded entities defined by the selection argument:
 
 
 **Example:**
+
 ~~~~{.php}
 # give a list of all entities of the model 
 givelist xst-model-all 
@@ -8742,6 +9349,7 @@ Optional <i>\<selection\></i> argument, if specified, defines a subset of entiti
 | iges-levels | Calculates how many entities lie in different IGES levels |
 
 **Example:**
+
 ~~~~{.php}
 listcount xst-types 
 ~~~~
@@ -8749,6 +9357,7 @@ listcount xst-types
 <h4><a id="occt_draw_8_3_11">listitems</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 listitems 
 ~~~~
@@ -8759,6 +9368,7 @@ This command prints a list of objects (counters, selections etc.) defined in the
 <h4><a id="occt_draw_8_3_12">listtypes</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 listtypes [<selection_name> ...]
 ~~~~
@@ -8769,6 +9379,7 @@ Gives a list of entity types which were encountered in the last loaded file (wit
 <h4><a id="occt_draw_8_3_13">newmodel</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 newmodel 
 ~~~~
@@ -8779,6 +9390,7 @@ Clears the current model.
 <h4><a id="occt_draw_8_3_14">param</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 param [<parameter>] [<value>]
 ~~~~
@@ -8798,6 +9410,7 @@ param write.step.schema
 <h4><a id="occt_draw_8_3_15">sumcount</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 sumcount <counter> [<selection> ...]
 ~~~~
@@ -8805,6 +9418,7 @@ sumcount <counter> [<selection> ...]
 Prints only a number of entities per each type matching the criteria defined by arguments. 
 
 **Example:**
+
 ~~~~{.php}
 sumcount xst-types 
 ~~~~
@@ -8812,6 +9426,7 @@ sumcount xst-types
 <h4><a id="occt_draw_8_3_16">tpclear</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 tpclear  
 ~~~~
@@ -8823,11 +9438,13 @@ Clears the map of correspondences between IGES or STEP entities and OCCT shapes.
 <h4><a id="occt_draw_8_3_17">tpdraw</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 tpdraw <#(D)>_or_<num>
 ~~~~
 
 **Example:**
+
 ~~~~{.php}
 tpdraw 57 
 ~~~~
@@ -8835,6 +9452,7 @@ tpdraw 57
 <h4><a id="occt_draw_8_3_18">tpent</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 tpent <#(D)>_or_<num>
 ~~~~
@@ -8842,6 +9460,7 @@ tpent <#(D)>_or_<num>
 Get information about the result of translation of the given IGES or STEP entity.
 
 **Example:**
+
 ~~~~{.php}
 tpent \#23 
 ~~~~
@@ -8849,6 +9468,7 @@ tpent \#23
 <h4><a id="occt_draw_8_3_19">tpstat</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 tpstat [*|?]<symbol> [<selection>]
 ~~~~
@@ -8877,6 +9497,7 @@ Optional argument \<selection\> can limit the action of the command to the selec
 To get help, run this command without arguments. 
 
 **Example:**
+
 ~~~~{.php}
 # translation ratio on IGES faces 
 tpstat *l iges-faces 
@@ -8885,6 +9506,7 @@ tpstat *l iges-faces
 <h4><a id="occt_draw_8_3_20">xload</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 xload <file_name>
 ~~~~
@@ -8892,6 +9514,7 @@ xload <file_name>
 This command loads an IGES or STEP file into memory (i.e. to fill the model with data from the file) without creation of an OCCT shape. 
 
 **Example:**
+
 ~~~~{.php}
 xload /disk1/tmp/aaa.stp 
 ~~~~
@@ -8912,6 +9535,7 @@ Reminding: All operations of translation are performed with parameters managed b
 <h4><a id="occt_draw_8_4_1">ReadIges</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 ReadIges document file_name 
 ~~~~
@@ -8919,6 +9543,7 @@ ReadIges document file_name
 Reads information from an IGES file to an XCAF document. 
 
 **Example:**
+
 ~~~~{.php}
 ReadIges D /disk1/tmp/aaa.igs 
 ==> Document saved with name D 
@@ -8927,6 +9552,7 @@ ReadIges D /disk1/tmp/aaa.igs
 <h4><a id="occt_draw_8_4_2">ReadStep</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 ReadStep <document> <file_name>
 ~~~~
@@ -8934,6 +9560,7 @@ ReadStep <document> <file_name>
 Reads information from a STEP file to an XCAF document. 
 
 **Example:**
+
 ~~~~{.php}
 ReadStep D /disk1/tmp/aaa.stp 
 == Document saved with name D 
@@ -8942,11 +9569,13 @@ ReadStep D /disk1/tmp/aaa.stp
 <h4><a id="occt_draw_8_4_3">WriteIges</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 WriteIges <document> <file_name>
 ~~~~
 
 **Example:**
+
 ~~~~{.php}
 WriteIges D /disk1/tmp/aaa.igs 
 ~~~~
@@ -8954,6 +9583,7 @@ WriteIges D /disk1/tmp/aaa.igs
 <h4><a id="occt_draw_8_4_4">WriteStep</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 WriteStep <document> <file_name>
 ~~~~
@@ -8961,6 +9591,7 @@ WriteStep <document> <file_name>
 Writes information from an XCAF document to a STEP file. 
 
 **Example:**
+
 ~~~~{.php}
 WriteStep D /disk1/tmp/aaa.stp 
 ~~~~
@@ -8968,6 +9599,7 @@ WriteStep D /disk1/tmp/aaa.stp
 <h4><a id="occt_draw_8_4_5">XFileCur</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 XFileCur  
 ~~~~
@@ -8975,6 +9607,7 @@ XFileCur
 Returns the name of file which is set as the current one in the Draw session. 
 
 **Example:**
+
 ~~~~{.php}
 XFileCur 
 == *as1-ct-203.stp* 
@@ -8983,6 +9616,7 @@ XFileCur
 <h4><a id="occt_draw_8_4_6">XFileList</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 XFileList  
 ~~~~
@@ -8990,6 +9624,7 @@ XFileList
 Returns a list all files that were transferred by the last transfer. This command is  meant (assigned) for the assemble step file. 
 
 **Example:**
+
 ~~~~{.php}
 XFileList 
 ==> *as1-ct-Bolt.stp* 
@@ -9002,6 +9637,7 @@ XFileList
 <h4><a id="occt_draw_8_4_7">XFileSet</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 XFileSet <filename> 
 ~~~~
@@ -9009,6 +9645,7 @@ XFileSet <filename>
 Sets the current file taking it from the components list of the assemble file. 
 
 **Example:**
+
 ~~~~{.php}
 XFileSet as1-ct-NBA.stp 
 ~~~~
@@ -9016,6 +9653,7 @@ XFileSet as1-ct-NBA.stp
 <h4><a id="occt_draw_8_4_8">XFromShape</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 XFromShape <shape>
 ~~~~
@@ -9023,6 +9661,7 @@ XFromShape <shape>
 This command is similar to the command [fromshape](#occt_draw_8_3_7), but gives additional information about the file name. It is useful if a shape was translated from several files. 
 
 **Example:**
+
 ~~~~{.php}
 XFromShape a 
 ==> Shape a: imported from entity 217:#26 in file as1-ct-Nut.stp 
@@ -9033,6 +9672,7 @@ XFromShape a
 <h4><a id="occt_draw_8_5_1">XNewDoc</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 XNewDoc <document>
 ~~~~
@@ -9040,6 +9680,7 @@ XNewDoc <document>
 Creates a new XCAF document. 
 
 **Example:**
+
 ~~~~{.php}
 XNewDoc D 
 ~~~~
@@ -9047,6 +9688,7 @@ XNewDoc D
 <h4><a id="occt_draw_8_5_2">XShow</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 XShow <document> [ <label1> … ]
 ~~~~
@@ -9054,6 +9696,7 @@ XShow <document> [ <label1> … ]
 Shows a shape from a given label in the 3D viewer. If the label is not given -- shows all shapes from the document. 
 
 **Example:**
+
 ~~~~{.php}
 # show shape from label 0:1:1:4 from document D 
 XShow D 0:1:1:4 
@@ -9062,6 +9705,7 @@ XShow D 0:1:1:4
 <h4><a id="occt_draw_8_5_3">XStat</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 XStat <document>
 ~~~~
@@ -9069,6 +9713,7 @@ XStat <document>
 Prints common information from an XCAF document. 
 
 **Example:**
+
 ~~~~{.php}
 XStat D 
 ==>Statistis of shapes in the document: 
@@ -9091,6 +9736,7 @@ XStat D
 <h4><a id="occt_draw_8_5_4">XWdump</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 XWdump <document> <filename>
 ~~~~
@@ -9099,6 +9745,7 @@ Saves the contents of the viewer window as an image (XWD, png or BMP file).
 <i>\<filename\></i> must have a corresponding extension. 
 
 **Example:**
+
 ~~~~{.php}
 XWdump D /disk1/tmp/image.png 
 ~~~~
@@ -9106,6 +9753,7 @@ XWdump D /disk1/tmp/image.png
 <h4><a id="occt_draw_8_5_5">Xdump</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 Xdump <document> [int deep {0|1}]
 ~~~~
@@ -9113,6 +9761,7 @@ Xdump <document> [int deep {0|1}]
 Prints information about the tree structure of the document. If parameter 1 is given, then the tree is printed with a link to shapes. 
 
 **Example:**
+
 ~~~~{.php}
 Xdump D 1 
 ==> ASSEMBLY 0:1:1:1 L-BRACKET(0xe8180448) 
@@ -9134,6 +9783,7 @@ etc.
 <h4><a id="occt_draw_8_6_1">XAddComponent</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 XAddComponent <document> <label> <shape> 
 ~~~~
@@ -9142,7 +9792,7 @@ Adds a component shape to assembly.
 
 **Example:**
 
-Let us add shape b as component shape to assembly shape from label *0:1:1:1* 
+Let us add shape b as component shape to assembly shape from label *0:1:1:1*
 
 ~~~~{.php}
 XAddComponent D 0:1:1:1 b 
@@ -9151,6 +9801,7 @@ XAddComponent D 0:1:1:1 b
 <h4><a id="occt_draw_8_6_2">XAddShape</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 XAddShape <document> <shape> [makeassembly=1]
 ~~~~
@@ -9158,6 +9809,7 @@ XAddShape <document> <shape> [makeassembly=1]
 Adds a shape (or an assembly) to a document. If this shape already exists in the document, then prints the label which points to it. By default, a new shape is added as an assembly (i.e. last parameter 1), otherwise it is necessary to pass 0 as the last parameter. 
 
 **Example:**
+
 ~~~~{.php}
 # add shape b to document D 
 XAddShape D b 0 
@@ -9170,6 +9822,7 @@ XAddShape D b 0
 <h4><a id="occt_draw_8_6_3">XFindComponent</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 XFindComponent <document> <shape>
 ~~~~
@@ -9177,6 +9830,7 @@ XFindComponent <document> <shape>
 Prints a sequence of labels of the assembly path. 
 
 **Example:**
+
 ~~~~{.php}
 XFindComponent D b 
 ~~~~
@@ -9184,6 +9838,7 @@ XFindComponent D b
 <h4><a id="occt_draw_8_6_4">XFindShape</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 XFindShape <document> <shape>
 ~~~~
@@ -9191,6 +9846,7 @@ XFindShape <document> <shape>
 Finds and prints a label with an indicated top-level shape. 
 
 **Example:**
+
 ~~~~{.php}
 XFindShape D a 
 ~~~~
@@ -9198,6 +9854,7 @@ XFindShape D a
 <h4><a id="occt_draw_8_6_5">XGetFreeShapes</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 XGetFreeShapes <document> [shape_prefix]
 ~~~~
@@ -9209,6 +9866,7 @@ If *shape_prefix* is absent -- prints labels, else -- creates DRAW shapes with n
 **Note**: a free shape is a shape to which no other shape refers to. 
 
 **Example:**
+
 ~~~~{.php}
 XGetFreeShapes D 
 == 0:1:1:6 0:1:1:10 0:1:1:12 0:1:1:13 
@@ -9220,6 +9878,7 @@ XGetFreeShapes D sh
 <h4><a id="occt_draw_8_6_6">XGetOneShape</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 XGetOneShape <shape> <document>
 ~~~~
@@ -9227,6 +9886,7 @@ XGetOneShape <shape> <document>
 Creates one DRAW shape for all free shapes from a document. 
 
 **Example:**
+
 ~~~~{.php}
 XGetOneShape a D 
 ~~~~
@@ -9234,6 +9894,7 @@ XGetOneShape a D
 <h4><a id="occt_draw_8_6_7">XGetReferredShape</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 XGetReferredShape <document> <label>
 ~~~~
@@ -9241,6 +9902,7 @@ XGetReferredShape <document> <label>
 Prints a label that contains a top-level shape that corresponds to a shape at a given label. 
 
 **Example:**
+
 ~~~~{.php}
 XGetReferredShape D 0:1:1:1:1 
 ~~~~
@@ -9248,6 +9910,7 @@ XGetReferredShape D 0:1:1:1:1
 <h4><a id="occt_draw_8_6_8">XGetShape</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 XGetShape <result> <document> <label>
 ~~~~
@@ -9255,6 +9918,7 @@ XGetShape <result> <document> <label>
 Puts a shape from the indicated label in document to result. 
 
 **Example:**
+
 ~~~~{.php}
 XGetShape b D 0:1:1:3 
 ~~~~
@@ -9262,6 +9926,7 @@ XGetShape b D 0:1:1:3
 <h4><a id="occt_draw_8_6_9">XGetTopLevelShapes</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 XGetTopLevelShapes <document>
 ~~~~
@@ -9269,6 +9934,7 @@ XGetTopLevelShapes <document>
 Prints labels that contain top-level shapes. 
 
 **Example:**
+
 ~~~~{.php}
 XGetTopLevelShapes D 
 == 0:1:1:1 0:1:1:2 0:1:1:3 0:1:1:4 0:1:1:5 0:1:1:6 0:1:1:7 
@@ -9278,13 +9944,15 @@ XGetTopLevelShapes D
 <h4><a id="occt_draw_8_6_10">XLabelInfo</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 XLabelInfo <document> <label>
 ~~~~
 
 Prints information about a shape, stored at an indicated label. 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 XLabelInfo D 0:1:1:6 
 ==> There are TopLevel shapes. There is an Assembly. This Shape is not used. 
@@ -9293,6 +9961,7 @@ XLabelInfo D 0:1:1:6
 <h4><a id="occt_draw_8_6_11">XNewShape</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 XNewShape <document>
 ~~~~
@@ -9300,6 +9969,7 @@ XNewShape <document>
 Creates a new empty top-level shape. 
 
 **Example:**
+
 ~~~~{.php}
 XNewShape D 
 ~~~~
@@ -9307,6 +9977,7 @@ XNewShape D
 <h4><a id="occt_draw_8_6_12">XRemoveComponent</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 XRemoveComponent <document> <label>
 ~~~~
@@ -9314,6 +9985,7 @@ XRemoveComponent <document> <label>
 Removes a component from the components label. 
 
 **Example:**
+
 ~~~~{.php}
 XRemoveComponent D 0:1:1:1:1 
 ~~~~
@@ -9321,6 +9993,7 @@ XRemoveComponent D 0:1:1:1:1
 <h4><a id="occt_draw_8_6_13">XRemoveShape</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 XRemoveShape <document> <label>
 ~~~~
@@ -9328,6 +10001,7 @@ XRemoveShape <document> <label>
 Removes a shape from a document (by it’s label). 
 
 **Example:**
+
 ~~~~{.php}
 XRemoveShape D 0:1:1:2 
 ~~~~
@@ -9335,6 +10009,7 @@ XRemoveShape D 0:1:1:2
 <h4><a id="occt_draw_8_6_14">XSetShape</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 XSetShape <document> <label> <shape>
 ~~~~
@@ -9342,6 +10017,7 @@ XSetShape <document> <label> <shape>
 Sets a shape at the indicated label. 
 
 **Example:**
+
 ~~~~{.php}
 XSetShape D 0:1:1:3 b 
 ~~~~
@@ -9349,6 +10025,7 @@ XSetShape D 0:1:1:3 b
 <h4><a id="occt_draw_8_6_15">XUpdateAssemblies</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 XUpdateAssemblies <document>
 ~~~~
@@ -9356,6 +10033,7 @@ XUpdateAssemblies <document>
 Updates all assembly compounds in the XDE document.
 
 **Example:**
+
 ~~~~{.php}
 XUpdateAssemblies D
 ~~~~
@@ -9365,6 +10043,7 @@ XUpdateAssemblies D
 <h4><a id="occt_draw_8_7_1">XAddColor</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 XAddColor <document> <R> <G> <B>
 ~~~~
@@ -9372,6 +10051,7 @@ XAddColor <document> <R> <G> <B>
 Adds color in document to the color table. Parameters R,G,B are real. 
 
 **Example:**
+
 ~~~~{.php}
 XAddColor D 0.5 0.25 0.25 
 ~~~~
@@ -9379,6 +10059,7 @@ XAddColor D 0.5 0.25 0.25
 <h4><a id="occt_draw_8_7_2">XFindColor</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 XFindColor <document> <R> <G> <B>
 ~~~~
@@ -9386,6 +10067,7 @@ XFindColor <document> <R> <G> <B>
 Finds a label where the indicated color is situated. 
 
 **Example:**
+
 ~~~~{.php}
 XFindColor D 0.25 0.25 0.5 
 ==> 0:1:2:2 
@@ -9394,6 +10076,7 @@ XFindColor D 0.25 0.25 0.5
 <h4><a id="occt_draw_8_7_3">XGetAllColors</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 XGetAllColors <document> 
 ~~~~
@@ -9401,6 +10084,7 @@ XGetAllColors <document>
 Prints all colors that are defined in the document. 
 
 **Example:**
+
 ~~~~{.php}
 XGetAllColors D 
 ==> RED DARKORANGE BLUE1 GREEN YELLOW3 
@@ -9409,6 +10093,7 @@ XGetAllColors D
 <h4><a id="occt_draw_8_7_4">XGetColor</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 XGetColor <document> <label>
 ~~~~
@@ -9416,6 +10101,7 @@ XGetColor <document> <label>
 Returns a color defined at the indicated label from the color table. 
 
 **Example:**
+
 ~~~~{.php}
 XGetColor D 0:1:2:3 
 == BLUE1 
@@ -9424,6 +10110,7 @@ XGetColor D 0:1:2:3
 <h4><a id="occt_draw_8_7_5">XGetObjVisibility</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 XGetObjVisibility <document> {<label>|<shape>}
 ~~~~
@@ -9431,6 +10118,7 @@ XGetObjVisibility <document> {<label>|<shape>}
 Returns the visibility of a shape. 
 
 **Example:**
+
 ~~~~{.php}
 XGetObjVisibility D 0:1:1:4 
 ~~~~
@@ -9438,6 +10126,7 @@ XGetObjVisibility D 0:1:1:4
 <h4><a id="occt_draw_8_7_6">XGetShapeColor</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 XGetShapeColor <document> <label> <colortype(s|c)>
 ~~~~
@@ -9445,6 +10134,7 @@ XGetShapeColor <document> <label> <colortype(s|c)>
 Returns the color defined by label. If <i>colortype</i>=’s’ -- returns surface color, else -- returns curve color. 
 
 **Example:**
+
 ~~~~{.php}
 XGetShapeColor D 0:1:1:4 c 
 ~~~~
@@ -9452,6 +10142,7 @@ XGetShapeColor D 0:1:1:4 c
 <h4><a id="occt_draw_8_7_7">XRemoveColor</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 XRemoveColor <document> <label>
 ~~~~
@@ -9459,6 +10150,7 @@ XRemoveColor <document> <label>
 Removes a color from the color table in a document. 
 
 **Example:**
+
 ~~~~{.php}
 XRemoveColor D 0:1:2:1 
 ~~~~
@@ -9466,6 +10158,7 @@ XRemoveColor D 0:1:2:1
 <h4><a id="occt_draw_8_7_8">XSetColor</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 XSetColor <document> {<label>|<shape>} <R> <G> <B>
 ~~~~
@@ -9473,6 +10166,7 @@ XSetColor <document> {<label>|<shape>} <R> <G> <B>
 Sets an RGB color to a shape given by label. 
 
 **Example:**
+
 ~~~~{.php}
 XsetColor D 0:1:1:4 0.5 0.5 0. 
 ~~~~
@@ -9480,6 +10174,7 @@ XsetColor D 0:1:1:4 0.5 0.5 0.
 <h4><a id="occt_draw_8_7_9">XSetObjVisibility</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 XSetObjVisibility <document> {<label>|<shape>} {0|1}
 ~~~~
@@ -9487,6 +10182,7 @@ XSetObjVisibility <document> {<label>|<shape>} {0|1}
 Sets the visibility of a shape. 
 
 **Example:**
+
 ~~~~{.php}
 # set shape from label 0:1:1:4 as invisible 
 XSetObjVisibility D 0:1:1:4 0 
@@ -9495,6 +10191,7 @@ XSetObjVisibility D 0:1:1:4 0
 <h4><a id="occt_draw_8_7_10">XUnsetColor</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 XUnsetColor <document> {<label>|<shape>} <colortype>
 ~~~~
@@ -9502,6 +10199,7 @@ XUnsetColor <document> {<label>|<shape>} <colortype>
 Unset a color given type (‘s’ or ‘c’) for the indicated shape. 
 
 **Example:**
+
 ~~~~{.php}
 XUnsetColor D 0:1:1:4 s 
 ~~~~
@@ -9512,6 +10210,7 @@ XUnsetColor D 0:1:1:4 s
 <h4><a id="occt_draw_8_8_1">XAddLayer</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 XAddLayer <document> <layer>
 ~~~~
@@ -9519,6 +10218,7 @@ XAddLayer <document> <layer>
 Adds a new layer in an XCAF document. 
 
 **Example:**
+
 ~~~~{.php}
 XAddLayer D layer2 
 ~~~~
@@ -9526,6 +10226,7 @@ XAddLayer D layer2
 <h4><a id="occt_draw_8_8_2">XFindLayer</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 XFindLayer <document> <layer>
 ~~~~
@@ -9533,6 +10234,7 @@ XFindLayer <document> <layer>
 Prints a label where a layer is situated. 
 
 **Example:**
+
 ~~~~{.php}
 XFindLayer D Bolt 
 == 0:1:3:2 
@@ -9541,6 +10243,7 @@ XFindLayer D Bolt
 <h4><a id="occt_draw_8_8_3">XGetAllLayers</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 XGetAllLayers <document> 
 ~~~~
@@ -9548,6 +10251,7 @@ XGetAllLayers <document>
 Prints all layers in an XCAF document. 
 
 **Example:**
+
 ~~~~{.php}
 XGetAllLayers D 
 == *0:1:1:3* *Bolt* *0:1:1:9* 
@@ -9556,6 +10260,7 @@ XGetAllLayers D
 <h4><a id="occt_draw_8_8_4">XGetLayers</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 XGetLayers <document> {<shape>|<label>}
 ~~~~
@@ -9563,6 +10268,7 @@ XGetLayers <document> {<shape>|<label>}
 Returns names of layers, which are pointed to by links of an indicated shape. 
 
 **Example:**
+
 ~~~~{.php}
 XGetLayers D 0:1:1:3 
 == *bolt* *123* 
@@ -9571,6 +10277,7 @@ XGetLayers D 0:1:1:3
 <h4><a id="occt_draw_8_8_5">XGetOneLayer</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 XGetOneLayer <document> <label>
 ~~~~
@@ -9578,6 +10285,7 @@ XGetOneLayer <document> <label>
 Prints the name of a layer at a given label. 
 
 **Example:**
+
 ~~~~{.php}
 XGetOneLayer D 0:1:3:2 
 ~~~~
@@ -9585,6 +10293,7 @@ XGetOneLayer D 0:1:3:2
 <h4><a id="occt_draw_8_8_6">XIsVisible</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 XIsVisible <document> {<label>|<layer>}
 ~~~~
@@ -9592,6 +10301,7 @@ XIsVisible <document> {<label>|<layer>}
 Returns 1 if the indicated layer is visible, else returns 0. 
 
 **Example:**
+
 ~~~~{.php}
 XIsVisible D 0:1:3:1 
 ~~~~
@@ -9599,6 +10309,7 @@ XIsVisible D 0:1:3:1
 <h4><a id="occt_draw_8_8_7">XRemoveAllLayers</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 XRemoveAllLayers <document> 
 ~~~~
@@ -9606,6 +10317,7 @@ XRemoveAllLayers <document>
 Removes all layers from an XCAF document. 
 
 **Example:**
+
 ~~~~{.php}
 XRemoveAllLayers D 
 ~~~~
@@ -9613,6 +10325,7 @@ XRemoveAllLayers D
 <h4><a id="occt_draw_8_8_8">XRemoveLayer</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 XRemoveLayer <document> {<label>|<layer>}
 ~~~~
@@ -9620,6 +10333,7 @@ XRemoveLayer <document> {<label>|<layer>}
 Removes the indicated layer from an XCAF document. 
 
 **Example:**
+
 ~~~~{.php}
 XRemoveLayer D layer2 
 ~~~~
@@ -9627,6 +10341,7 @@ XRemoveLayer D layer2
 <h4><a id="occt_draw_8_8_9">XSetLayer</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 XSetLayer XSetLayer <document> {<shape>|<label>} <layer> [shape_in_one_layer {0|1}]
 
@@ -9636,6 +10351,7 @@ Sets a reference between a shape and a layer (adds a layer if it is necessary).
 Parameter <i>\<shape_in_one_layer\></i> shows whether a shape could be in a number of layers or only in one (0 by default). 
 
 **Example:**
+
 ~~~~{.php}
 XSetLayer D 0:1:1:2 layer2 
 ~~~~
@@ -9643,6 +10359,7 @@ XSetLayer D 0:1:1:2 layer2
 <h4><a id="occt_draw_8_8_10">XSetVisibility</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 XSetVisibility <document> {<label>|<layer>} <isvisible {0|1}>
 ~~~~
@@ -9650,6 +10367,7 @@ XSetVisibility <document> {<label>|<layer>} <isvisible {0|1}>
 Sets the visibility of a layer. 
 
 **Example:**
+
 ~~~~{.php}
 # set layer at label 0:1:3:2 as invisible 
 XSetVisibility D 0:1:3:2 0 
@@ -9658,6 +10376,7 @@ XSetVisibility D 0:1:3:2 0
 <h4><a id="occt_draw_8_8_11">XUnSetAllLayers</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 XUnSetAllLayers <document> {<label>|<shape>}
 ~~~~
@@ -9665,6 +10384,7 @@ XUnSetAllLayers <document> {<label>|<shape>}
 Unsets a shape from all layers. 
 
 **Example:**
+
 ~~~~{.php}
 XUnSetAllLayers D 0:1:1:2 
 ~~~~
@@ -9672,6 +10392,7 @@ XUnSetAllLayers D 0:1:1:2
 <h4><a id="occt_draw_8_8_12">XUnSetLayer</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 XUnSetLayer <document> {<label>|<shape>} <layer>
 ~~~~
@@ -9679,6 +10400,7 @@ XUnSetLayer <document> {<label>|<shape>} <layer>
 Unsets a shape from the indicated layer. 
 
 **Example:**
+
 ~~~~{.php}
 XUnSetLayer D 0:1:1:2 layer1 
 ~~~~
@@ -9688,6 +10410,7 @@ XUnSetLayer D 0:1:1:2 layer1
 <h4><a id="occt_draw_8_9_1">XCheckProps</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 XCheckProps <document> [ {0|deflection} [<shape>|<label>] ]
 ~~~~
@@ -9695,6 +10418,7 @@ XCheckProps <document> [ {0|deflection} [<shape>|<label>] ]
 Gets properties for a given shape (*volume*, *area* and <i>centroid</i>) and compares them with the results after internal calculations. If the second parameter is 0, the standard OCCT tool is used for the computation of properties. If the second parameter is not 0, it is processed as a deflection. If the deflection is positive the computation is done by triangulations, if it is negative -- meshing is forced. 
 
 **Example:**
+
 ~~~~{.php}
 # check properties for shapes at label 0:1:1:1 from 
 # document using standard Open CASCADE Technology tools 
@@ -9708,6 +10432,7 @@ XCheckProps D 0 0:1:1:1
 <h4><a id="occt_draw_8_9_2">XGetArea</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 XGetArea <document> {<shape>|<label>}
 ~~~~
@@ -9715,6 +10440,7 @@ XGetArea <document> {<shape>|<label>}
 Returns the area of a given shape. 
 
 **Example:**
+
 ~~~~{.php}
 XGetArea D 0:1:1:1 
 == 24628.31815094999 
@@ -9723,6 +10449,7 @@ XGetArea D 0:1:1:1
 <h4><a id="occt_draw_8_9_3">XGetCentroid</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 XGetCentroid <document> {<shape>|<label>}
 ~~~~
@@ -9730,6 +10457,7 @@ XGetCentroid <document> {<shape>|<label>}
 Returns the center of gravity coordinates of a given shape. 
 
 **Example:**
+
 ~~~~{.php}
 XGetCentroid D 0:1:1:1 
 ~~~~
@@ -9737,6 +10465,7 @@ XGetCentroid D 0:1:1:1
 <h4><a id="occt_draw_8_9_4">XGetVolume</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 XGetVolume <document> {<shape>|<label>}
 ~~~~
@@ -9744,6 +10473,7 @@ XGetVolume <document> {<shape>|<label>}
 Returns the volume of a given shape. 
 
 **Example:**
+
 ~~~~{.php}
 XGetVolume D 0:1:1:1 
 ~~~~
@@ -9751,6 +10481,7 @@ XGetVolume D 0:1:1:1
 <h4><a id="occt_draw_8_9_5">XSetArea</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 XSetArea <document> {<shape>|<label>} <area>
 ~~~~
@@ -9758,6 +10489,7 @@ XSetArea <document> {<shape>|<label>} <area>
 Sets new area to attribute list ??? given shape. 
 
 **Example:**
+
 ~~~~{.php}
 XSetArea D 0:1:1:1 2233.99 
 ~~~~
@@ -9765,6 +10497,7 @@ XSetArea D 0:1:1:1 2233.99
 <h4><a id="occt_draw_8_9_6">XSetCentroid</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 XSetCentroid <document> {<shape>|<label>} <x> <y> <z>
 ~~~~
@@ -9772,6 +10505,7 @@ XSetCentroid <document> {<shape>|<label>} <x> <y> <z>
 Sets new center of gravity  to the attribute list given shape. 
 
 **Example:**
+
 ~~~~{.php}
 XSetCentroid D 0:1:1:1 0. 0. 100. 
 ~~~~
@@ -9779,6 +10513,7 @@ XSetCentroid D 0:1:1:1 0. 0. 100.
 <h4><a id="occt_draw_8_9_7">XSetMaterial</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 XSetMaterial <document> {<shape>|<label>} <name> <density(g/cu sm)>
 ~~~~
@@ -9786,6 +10521,7 @@ XSetMaterial <document> {<shape>|<label>} <name> <density(g/cu sm)>
 Adds a new label with material into the material table in a document, and adds a link to this material to the attribute list of a given shape or a given label. The last parameter sets the density of a pointed material. 
 
 **Example:**
+
 ~~~~{.php}
 XSetMaterial D 0:1:1:1 Titanium 8899.77 
 ~~~~
@@ -9793,6 +10529,7 @@ XSetMaterial D 0:1:1:1 Titanium 8899.77
 <h4><a id="occt_draw_8_9_8">XSetVolume</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 XSetVolume <document> {<shape>|<label>} <volume>
 ~~~~
@@ -9800,6 +10537,7 @@ XSetVolume <document> {<shape>|<label>} <volume>
 Sets new volume to the attribute list ??? given shape. 
 
 **Example:**
+
 ~~~~{.php}
 XSetVolume D 0:1:1:1 444555.33 
 ~~~~
@@ -9807,6 +10545,7 @@ XSetVolume D 0:1:1:1 444555.33
 <h4><a id="occt_draw_8_9_9">XShapeMassProps</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 XShapeMassProps <document> [ <deflection> [{<shape>|<label>}] ]
 ~~~~
@@ -9814,6 +10553,7 @@ XShapeMassProps <document> [ <deflection> [{<shape>|<label>}] ]
 Computes and returns real mass and real center of gravity for a given shape or for all shapes in a document. The second parameter is used for calculation of the volume and CG(center of gravity). If it is 0, then the standard CASCADE tool (geometry) is used for computation, otherwise -- by triangulations with a given deflection. 
 
 **Example:**
+
 ~~~~{.php}
 XShapeMassProps D 
 == Shape from label : 0:1:1:1 
@@ -9827,6 +10567,7 @@ etc.
 <h4><a id="occt_draw_8_9_10">XShapeVolume</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 XShapeVolume <shape> <deflection>
 ~~~~
@@ -9834,6 +10575,7 @@ XShapeVolume <shape> <deflection>
 Calculates the real volume of a pointed shape with a given deflection. 
 
 **Example:**
+
 ~~~~{.php}
 XShapeVolume a 0 
 ~~~~
@@ -9845,6 +10587,7 @@ XShapeVolume a 0
 <h4><a id="occt_draw_9_1_1">bsplres</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 bsplres <result> <shape> <tol3d> <tol2d< <reqdegree> <reqnbsegments> <continuity3d> <continuity2d> <PriorDeg> <RationalConvert>
 ~~~~
@@ -9854,6 +10597,7 @@ Performs approximations of a given shape (BSpline curves and surfaces or other s
 <h4><a id="occt_draw_9_1_2">checkfclass2d</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 checkfclass2d <face> <ucoord> <vcoord>
 ~~~~
@@ -9861,6 +10605,7 @@ checkfclass2d <face> <ucoord> <vcoord>
 Shows where a point which is given by coordinates is located in relation to a given face -- outbound, inside or at the bounds. 
 
 **Example:**
+
 ~~~~{.php}
 checkfclass2d f 10.5 1.1 
 == Point is OUT 
@@ -9869,6 +10614,7 @@ checkfclass2d f 10.5 1.1
 <h4><a id="occt_draw_9_1_3">checkoverlapedges</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 checkoverlapedges <edge1> <edge2> [<toler> <domaindist>]
 ~~~~
@@ -9876,6 +10622,7 @@ checkoverlapedges <edge1> <edge2> [<toler> <domaindist>]
 Checks the overlapping of two given edges. If the distance between two edges is less than the given value of tolerance then edges are overlapped. Parameter \<domaindist\> sets length of part of edges on which edges are overlapped. 
 
 **Example:**
+
 ~~~~{.php}
 checkoverlapedges e1 e2 
 ~~~~
@@ -9883,13 +10630,15 @@ checkoverlapedges e1 e2
 <h4><a id="occt_draw_9_1_4">comtol</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 comptol <shape> [nbpoints] [prefix]
 ~~~~
 
 Compares the real value of tolerance on curves with the value calculated by standard (using 23 points). The maximal value of deviation of 3d curve from pcurve at given simple points is taken as a real value (371 is by default). Command returns the maximal, minimal and average value of tolerance for all edges and difference between real values and set values. Edges with the maximal value of tolerance and relation will be saved if the ‘prefix’ parameter is given. 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 comptol h 871 t 
 
@@ -9904,6 +10653,7 @@ comptol h 871 t
 <h4><a id="occt_draw_9_1_5">convtorevol</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 convtorevol <result> <shape>
 ~~~~
@@ -9912,6 +10662,7 @@ Converts all elementary surfaces of a given shape into surfaces of revolution.
 Results are put into the shape, which is given as the <i>\<result\></i> parameter. 
 
 **Example:**
+
 ~~~~{.php}
 convtorevol r a 
 ~~~~
@@ -9919,6 +10670,7 @@ convtorevol r a
 <h4><a id="occt_draw_9_1_6">directfaces</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 directfaces <result> <shape>
 ~~~~
@@ -9926,6 +10678,7 @@ directfaces <result> <shape>
 Converts indirect surfaces and returns the results into the shape, which is given as the result parameter. 
 
 **Example:**
+
 ~~~~{.php}
 directfaces r a 
 ~~~~
@@ -9933,6 +10686,7 @@ directfaces r a
 <h4><a id="occt_draw_9_1_7">expshape</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 expshape <shape> <maxdegree> <maxseg>
 ~~~~
@@ -9940,6 +10694,7 @@ expshape <shape> <maxdegree> <maxseg>
 Gives statistics for a given shape. This test command is working with Bezier and BSpline entities. 
 
 **Example:**
+
 ~~~~{.php}
 expshape a 10 10 
 ==> Number of Rational Bspline curves 128 
@@ -9949,6 +10704,7 @@ expshape a 10 10
 <h4><a id="occt_draw_9_1_8">fixsmall</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 fixsmall <result> <shape> [<toler>=1.]
 ~~~~
@@ -9956,6 +10712,7 @@ fixsmall <result> <shape> [<toler>=1.]
 Fixes small edges in given shape by merging adjacent edges with agiven tolerance. Results are put into the shape, which is given as the result parameter. 
 
 **Example:**
+
 ~~~~{.php}
 fixsmall r a 0.1 
 ~~~~
@@ -9963,6 +10720,7 @@ fixsmall r a 0.1
 <h4><a id="occt_draw_9_1_9">fixsmalledges</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 fixsmalledges <result> <shape> [<toler> <mode> <maxangle>]
 ~~~~
@@ -9970,6 +10728,7 @@ fixsmalledges <result> <shape> [<toler> <mode> <maxangle>]
 Searches at least one small edge at a given shape. If such edges have been found, then small edges are merged with a given tolerance. If parameter <i>\<mode\></i> is equal to *Standard_True* (can be given any values, except 2), then  small edges, which can not be merged, are removed, otherwise they are to be kept (*Standard_False* is used by default). Parameter <i>\<maxangle\></i> sets a maximum possible angle for merging two adjacent edges, by default no limit angle is applied (-1). Results are put into the shape, which is given as parameter result. 
 
 **Example:**
+
 ~~~~{.php}
 fixsmalledges r a 0.1 1 
 ~~~~
@@ -9977,6 +10736,7 @@ fixsmalledges r a 0.1 1
 <h4><a id="occt_draw_9_1_10">fixshape</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 fixshape <result> <shape> [<preci> [<maxpreci>]] [{switches}]
 ~~~~
@@ -10000,6 +10760,7 @@ The following syntax is used:
 For enhanced message output, use switch '+?' 
 
 **Example:**
+
 ~~~~{.php}
 fixshape r a 0.001 
 ~~~~
@@ -10007,6 +10768,7 @@ fixshape r a 0.001
 <h4><a id="occt_draw_9_1_11">fixwgaps</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 fixwgaps <result> <shape> [<toler>=0]
 ~~~~
@@ -10014,6 +10776,7 @@ fixwgaps <result> <shape> [<toler>=0]
 Fixes gaps between ends of curves of adjacent edges (both 3d and pcurves) in wires in a given shape with a given tolerance. Results are put into the shape, which is given as parameter result. 
 
 **Example:**
+
 ~~~~{.php}
 fixwgaps r a 
 ~~~~
@@ -10021,6 +10784,7 @@ fixwgaps r a
 <h4><a id="occt_draw_9_1_12">offsetcurve, offset2dcurve</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 offsetcurve <result> <curve> <offset> <direction(as point)>
 offset2dcurve <result> <curve> <offset>
@@ -10031,6 +10795,7 @@ offset2dcurve <result> <curve> <offset>
 Both commands are intended to create a new offset curve by copying the given curve to distance, given by parameter <i>\<offset\></i>. Parameter <i>\<direction\></i> defines direction of the offset curve. It is created as a point. For correct work of these commands the direction of normal of the offset curve must be perpendicular to the plane, the basis curve is located there. Results are put into the curve, which is given as parameter <i>\<result\></i>.  
 
 **Example:**
+
 ~~~~{.php}
 point pp 10 10 10 
 offsetcurve r c 20 pp 
@@ -10039,13 +10804,15 @@ offsetcurve r c 20 pp
 <h4><a id="occt_draw_9_1_13">projcurve</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 projcurve <edge>|<curve3d>|<curve3d first last>  <X> <Y> <Z>
 ~~~~
 
 **projcurve** returns the projection of a given point on a given curve. The curve may be defined by three ways: by giving the edge name, giving the 3D curve and by giving the unlimited curve and limiting it by pointing its start and finish values. 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 projcurve k_1 0 1 5 
 ==Edge k_1 Params from 0 to 1.3 
@@ -10057,6 +10824,7 @@ projcurve k_1 0 1 5
 <h4><a id="occt_draw_9_1_14">projpcurve</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 projpcurve <edge> <face>  <Tol> <X> <Y> <Z> [<start_param>]
 ~~~~
@@ -10067,7 +10835,7 @@ Edge must have curve 2D representation on the face.
 Optional parameter <i>\<start_param\></i> is any parameter of pcurve, which is used by algorithm as start point for searching projection of given point with help of local Extrema algorithm.
 If this parameter is not set, algorithm uses whole parametric interval of pcurve for searching projection.
 
-**Example:** 
+**Example:**
 
 ~~~~{.php}
 # Using global searching   
@@ -10088,6 +10856,7 @@ projpcurve f_1 f 1.e-7 0.877 0 0.479 .6
 <h4><a id="occt_draw_9_1_15">projface</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 projface <face> <X> <Y> [<Z>]
 ~~~~
@@ -10095,6 +10864,7 @@ projface <face> <X> <Y> [<Z>]
 Returns the projection of a given point to a given face in 2d or 3d space. If two coordinates (2d space) are given then returns coordinates projection of this point in 3d space and vice versa. 
 
 **Example:**
+
 ~~~~{.php}
 projface a_1 10.0 0.0 
 ==  Point UV  U = 10  V = 0 
@@ -10104,6 +10874,7 @@ projface a_1 10.0 0.0
 <h4><a id="occt_draw_9_1_16">scaleshape</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 scaleshape <result> <shape> <scale>
 ~~~~
@@ -10111,6 +10882,7 @@ scaleshape <result> <shape> <scale>
 Returns a new shape, which is the result of scaling of a given shape with a coefficient equal to the parameter <i>\<scale\></i>. Tolerance is calculated for the  new shape as well.
 
 **Example:**
+
 ~~~~{.php}
 scaleshape r a_1 0.8 
 ~~~~
@@ -10118,6 +10890,7 @@ scaleshape r a_1 0.8
 <h4><a id="occt_draw_9_1_17">settolerance</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 settolerance <shape> [<mode>=v-e-w-f-a] <val>(fix value) or
                    <tolmin> <tolmax>
@@ -10126,6 +10899,7 @@ settolerance <shape> [<mode>=v-e-w-f-a] <val>(fix value) or
 Sets new values of tolerance for a given shape. If the second parameter <i>mode</i> is given, then the tolerance value is set only for these sub shapes. 
 
 **Example:**
+
 ~~~~{.php}
 settolerance a 0.001 
 ~~~~
@@ -10133,6 +10907,7 @@ settolerance a 0.001
 <h4><a id="occt_draw_9_1_18">splitface</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 splitface <result> <face> [u usplit1 usplit2...] [v vsplit1 vsplit2 ...]
 ~~~~
@@ -10141,6 +10916,7 @@ Splits a given face in parametric space and puts the result into the given param
 Returns the status of split face. 
 
 **Example:**
+
 ~~~~{.php}
 # split face f by parameter u = 5 
 splitface r f u 5 
@@ -10151,6 +10927,7 @@ splitface r f u 5
 <h4><a id="occt_draw_9_1_19">statshape</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 statshape <shape> [particul]
 ~~~~
@@ -10159,6 +10936,7 @@ Returns the number of sub-shapes, which compose the given shape. For example, th
 surfaces. The last parameter becomes out of date. 
 
 **Example:**
+
 ~~~~{.php}
 statshape a 
 ==> Count     Item 
@@ -10177,6 +10955,7 @@ statshape a
 <h4><a id="occt_draw_9_1_20">tolerance</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 tolerance <shape> [<mode>:D v e f c] [<tolmin> <tolmax>:real]
 ~~~~
@@ -10184,6 +10963,7 @@ tolerance <shape> [<mode>:D v e f c] [<tolmin> <tolmax>:real]
 Returns tolerance (maximal, avg and minimal values)  of all given shapes and tolerance of their *Faces*, *Edges* and *Vertices*. If parameter <i>\<tolmin\></i> or <i>\<tolmax\></i> or both of them are given, then sub-shapes are returned as a result of analys of this shape, which satisfy the given tolerances. If a particular value of entity ((**D**)all shapes  (**v**) *vertices* (**e**) *edges* (**f**) *faces* (**c**) *combined* (*faces*)) is given as the second parameter then only this group will be analyzed for tolerance. 
 
 **Example:**
+
 ~~~~{.php}
 tolerance a 
 ==> Tolerance MAX=0.31512672416608001 AVG=0.14901359484722074 MIN=9.9999999999999995e-08 
@@ -10201,6 +10981,7 @@ tolerance a v 0.1 0.001
 <h4><a id="occt_draw_9_2_1">DT_ClosedSplit</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 DT_ClosedSplit <result> <shape>
 ~~~~
@@ -10209,6 +10990,7 @@ Divides all closed faces in the shape (for example cone) and returns result of g
 Note: A closed face is a face with one or more seam. 
 
 **Example:**
+
 ~~~~{.php}
 DT_ClosetSplit r a 
 ~~~~
@@ -10216,6 +10998,7 @@ DT_ClosetSplit r a
 <h4><a id="occt_draw_9_2_2">DT_ShapeConvert, DT_ShapeConvertRev</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 DT_ShapeConvert <result> <shape> <convert2d> <convert3d>
 DT_ShapeConvertRev <result> <shape> <convert2d> <convert3d>
@@ -10224,6 +11007,7 @@ DT_ShapeConvertRev <result> <shape> <convert2d> <convert3d>
 Both commands are intended for the conversion of 3D, 2D curves to Bezier curves and surfaces to Bezier based surfaces. Parameters convert2d and convert3d take on a value 0 or 1. If the given value is 1, then the conversion will be performed, otherwise it will not be performed. The results are put into the shape, which is given as parameter Result. Command *DT_ShapeConvertRev* differs from *DT_ShapeConvert* by converting all elementary surfaces into surfaces of revolution first. 
 
 **Example:**
+
 ~~~~{.php}
 DT_ShapeConvert r a 1 1 
 == Status: DONE1 
@@ -10232,6 +11016,7 @@ DT_ShapeConvert r a 1 1
 <h4><a id="occt_draw_9_2_3">DT_ShapeDivide</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 DT_ShapeDivide <result> <shape> <tol>
 ~~~~
@@ -10243,6 +11028,7 @@ Divides the shape with C1 criterion and returns the result of geometry conversio
  * Fail1    : Some errors occurred 
 
 **Example:**
+
 ~~~~{.php}
 DT_ShapeDivide r a 0.001 
 == Status: OK 
@@ -10251,6 +11037,7 @@ DT_ShapeDivide r a 0.001
 <h4><a id="occt_draw_9_2_4">DT_SplitAngle</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 DT_SplitAngle <result> <shape> [MaxAngle=95]
 ~~~~
@@ -10259,6 +11046,7 @@ Works with all revolved surfaces, like cylinders, surfaces of revolution, etc. T
 This command illustrates how class *ShapeUpgrade_ShapeDivideAngle* works. 
 
 **Example:**
+
 ~~~~{.php}
 DT_SplitAngle r a 
 == Status: DONE2 
@@ -10267,6 +11055,7 @@ DT_SplitAngle r a
 <h4><a id="occt_draw_9_2_5">DT_SplitCurve</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 DT_SplitCurve <curve> <tol> <split(0|1)>
 ~~~~
@@ -10274,6 +11063,7 @@ DT_SplitCurve <curve> <tol> <split(0|1)>
 Divides the 3d curve with C1 criterion and returns the result of splitting of the given curve into a new curve. If the curve had been divided by segments, then each segment is put to an individual result.  This command can correct a given curve at a knot with the given tolerance, if it is impossible, then the given surface is split at that knot. If the last parameter is 1, then 5 knots are added at the given curve, and its surface is split by segments, but this will be performed not for all parametric spaces. 
 
 **Example:**
+
 ~~~~{.php}
 DT_SplitCurve r c 
 ~~~~
@@ -10281,6 +11071,7 @@ DT_SplitCurve r c
 <h4><a id="occt_draw_9_2_6">DT_SplitCurve2d</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 DT_SplitCurve2d Curve Tol Split(0/1) 
 ~~~~
@@ -10288,6 +11079,7 @@ DT_SplitCurve2d Curve Tol Split(0/1)
 Works just as **DT_SplitCurve** (see above), only with 2d curve. 
 
 **Example:**
+
 ~~~~{.php}
 DT_SplitCurve2d r c 
 ~~~~
@@ -10295,13 +11087,15 @@ DT_SplitCurve2d r c
 <h4><a id="occt_draw_9_2_7">DT_SplitSurface</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 DT_SplitSurface <result> <Surface|GridSurf> <tol> <split(0|1)>
 ~~~~
 
 Divides surface with C1 criterion and returns the result of splitting of a given surface into surface, which is given as parameter result. If the surface has been divided into segments, then each segment is put to an individual result.  This command can correct a given C0 surface at a knot with a given tolerance, if it is impossible, then the given surface is split at that knot. If the last parameter is 1, then 5 knots are added to the given surface, and its surface is split by segments, but this will be performed not for all parametric spaces. 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 # split surface with name "su"
 DT_SplitSurface res su 0.1 1 
@@ -10318,13 +11112,15 @@ DT_SplitSurface res su 0.1 1
 <h4><a id="occt_draw_9_2_8">DT_ToBspl</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 DT_ToBspl <result> <shape>
 ~~~~
 
 Converts a surface of linear extrusion, revolution and offset surfaces into BSpline surfaces. Returns the result into the shape, which is given as parameter result. 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 DT_ToBspl res sh
 == error = 5.20375663162094e-08   spans = 10
@@ -10336,6 +11132,7 @@ DT_ToBspl res sh
 <h3><a id="occt_draw_10_1">VDrawSphere</a></h3>
 
 Syntax:
+
 ~~~~{.php}
 vdrawsphere shapeName Fineness [X=0.0 Y=0.0 Z=0.0] [Radius=100.0] [ToEnableVBO=1] [NumberOfViewerUpdate=1] [ToShowEdges=0] 
 ~~~~
@@ -10344,7 +11141,8 @@ Calculates and displays in a given number of steps a sphere with given coordinat
 
 This command can be used for visualization performance evaluation instead of the outdated Visualization Performance Meter. 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 vdrawsphere s 200 1 1 1 500 1 
 == Compute Triangulation... 
@@ -10368,6 +11166,7 @@ This section contains description of auxiliary commands that can be useful for s
 <h3><a id="occt_draw_12_1">Vector algebra commands</a></h3>
 
 This section describes commands providing simple calculations with 2D and 3D vectors. The vector is represented by a TCL list of double values (coordinates). The commands get input vector coordinates from the command line as distinct values. So, if you have a vector stored in a variable you need to use *eval* command as a prefix, for example, to compute the magnitude of cross products of two vectors given by 3 points the following commands can be used:
+
 ~~~~{.php}
 Draw[10]> set vec1 [vec 12 28 99 12 58 99]
 0 30 0
@@ -10382,6 +11181,7 @@ Draw[15]> eval module $cross
 <h4><a id="occt_draw_12_1_1">vec</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 vec <x1> <y1> <z1> <x2> <y2> <z2>
 ~~~~
@@ -10389,6 +11189,7 @@ vec <x1> <y1> <z1> <x2> <y2> <z2>
 Returns coordinates of vector between two 3D points.
 
 Example:
+
 ~~~~{.php}
 vec 1 2 3 6 5 4
 ~~~~
@@ -10396,13 +11197,15 @@ vec 1 2 3 6 5 4
 <h4><a id="occt_draw_12_1_2">2dvec</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 2dvec <x1> <y1> <x2> <y2>
 ~~~~
 
 Returns coordinates of vector between two 2D points.
 
-Example: 
+Example:
+
 ~~~~{.php}
 2dvec 1 2 4 3
 ~~~~
@@ -10410,13 +11213,15 @@ Example:
 <h4><a id="occt_draw_12_1_3">pln</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 pln <x1> <y1> <z1> <x2> <y2> <z2> <x3> <y3> <z3>
 ~~~~
 
 Returns plane built on three points. A plane is represented by 6 double values: coordinates of the origin point and the normal directoin.
 
-Example: 
+Example:
+
 ~~~~{.php}
 pln 1 2 3 6 5 4 9 8 7
 ~~~~
@@ -10424,13 +11229,15 @@ pln 1 2 3 6 5 4 9 8 7
 <h4><a id="occt_draw_12_1_4">module</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 module <x> <y> <z>
 ~~~~
 
 Returns module of a vector.
 
-Example: 
+Example:
+
 ~~~~{.php}
 module 1 2 3
 ~~~~
@@ -10438,13 +11245,15 @@ module 1 2 3
 <h4><a id="occt_draw_12_1_5">2dmodule</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 2dmodule <x> <y>
 ~~~~
 
 Returns module of a 2D vector.
 
-Example: 
+Example:
+
 ~~~~{.php}
 2dmodule 1 2
 ~~~~
@@ -10452,13 +11261,15 @@ Example:
 <h4><a id="occt_draw_12_1_6">norm</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 norm <x> <y> <z>
 ~~~~
 
 Returns unified vector from a given 3D vector.
 
-Example: 
+Example:
+
 ~~~~{.php}
 norm 1 2 3
 ~~~~
@@ -10466,13 +11277,15 @@ norm 1 2 3
 <h4><a id="occt_draw_12_1_7">2dnorm</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 2dnorm <x> <y>
 ~~~~
 
 Returns unified vector from a given 2D vector.
 
-Example: 
+Example:
+
 ~~~~{.php}
 2dnorm 1 2
 ~~~~
@@ -10480,13 +11293,15 @@ Example:
 <h4><a id="occt_draw_12_1_8">inverse</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 inverse <x> <y> <z>
 ~~~~
 
 Returns inversed 3D vector.
 
-Example: 
+Example:
+
 ~~~~{.php}
 inverse 1 2 3
 ~~~~
@@ -10494,13 +11309,15 @@ inverse 1 2 3
 <h4><a id="occt_draw_12_1_9">2dinverse</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 2dinverse <x> <y>
 ~~~~
 
 Returns inversed 2D vector.
 
-Example: 
+Example:
+
 ~~~~{.php}
 2dinverse 1 2
 ~~~~
@@ -10508,13 +11325,15 @@ Example:
 <h4><a id="occt_draw_12_1_10">2dort</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 2dort <x> <y>
 ~~~~
 
 Returns 2D vector rotated on 90 degrees.
 
-Example: 
+Example:
+
 ~~~~{.php}
 2dort 1 2
 ~~~~
@@ -10522,13 +11341,15 @@ Example:
 <h4><a id="occt_draw_12_1_11">distpp</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 distpp <x1> <y1> <z1> <x2> <y2> <z2>
 ~~~~
 
 Returns distance between two 3D points.
 
-Example: 
+Example:
+
 ~~~~{.php}
 distpp 1 2 3 4 5 6
 ~~~~
@@ -10536,13 +11357,15 @@ distpp 1 2 3 4 5 6
 <h4><a id="occt_draw_12_1_12">2ddistpp</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 2ddistpp <x1> <y1> <x2> <y2>
 ~~~~
 
 Returns distance between two 2D points.
 
-Example: 
+Example:
+
 ~~~~{.php}
 2ddistpp 1 2 3 4
 ~~~~
@@ -10550,13 +11373,15 @@ Example:
 <h4><a id="occt_draw_12_1_13">distplp</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 distplp <x0> <y0> <z0> <nx> <ny> <nz> <xp> <yp> <zp>
 ~~~~
 
 Returns distance between plane defined by point and normal direction and another point.
 
-Example: 
+Example:
+
 ~~~~{.php}
 distplp 0 0 0 0 0 1 5 6 7
 ~~~~
@@ -10564,13 +11389,15 @@ distplp 0 0 0 0 0 1 5 6 7
 <h4><a id="occt_draw_12_1_14">distlp</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 distlp <x0> <y0> <z0> <dx> <dy> <dz> <xp> <yp> <zp>
 ~~~~
 
 Returns distance between 3D line defined by point and direction and another point.
 
-Example: 
+Example:
+
 ~~~~{.php}
 distlp 0 0 0 1 0 0 5 6 7
 ~~~~
@@ -10578,13 +11405,15 @@ distlp 0 0 0 1 0 0 5 6 7
 <h4><a id="occt_draw_12_1_15">2ddistlp</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 2ddistlp <x0> <y0> <dx> <dy> <xp> <yp>
 ~~~~
 
 Returns distance between 2D line defined by point and direction and another point.
 
-Example: 
+Example:
+
 ~~~~{.php}
 2ddistlp 0 0 1 0 5 6
 ~~~~
@@ -10592,13 +11421,15 @@ Example:
 <h4><a id="occt_draw_12_1_16">distppp</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 distppp <x1> <y1> <z1> <x2> <y2> <z2> <x3> <y3> <z3>
 ~~~~
 
 Returns deviation of point (x2,y2,z2) from segment defined by points (x1,y1,z1) and (x3,y3,z3).
 
-Example: 
+Example:
+
 ~~~~{.php}
 distppp 0 0 0 1 1 0 2 0 0
 ~~~~
@@ -10606,13 +11437,15 @@ distppp 0 0 0 1 1 0 2 0 0
 <h4><a id="occt_draw_12_1_17">2ddistppp</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 2ddistppp <x1> <y1> <x2> <y2> <x3> <y3>
 ~~~~
 
 Returns deviation of point (x2,y2) from segment defined by points (x1,y1) and (x3,y3). The result is a signed value. It is positive if the point (x2,y2) is on the left side of the segment, and negative otherwise.
 
-Example: 
+Example:
+
 ~~~~{.php}
 2ddistppp 0 0 1 -1 2 0
 ~~~~
@@ -10620,13 +11453,15 @@ Example:
 <h4><a id="occt_draw_12_1_18">barycen</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 barycen <x1> <y1> <z1> <x2> <y2> <z2> <par>
 ~~~~
 
 Returns point of a given parameter between two 3D points.
 
-Example: 
+Example:
+
 ~~~~{.php}
 barycen 0 0 0 1 1 1 0.3
 ~~~~
@@ -10634,13 +11469,15 @@ barycen 0 0 0 1 1 1 0.3
 <h4><a id="occt_draw_12_1_19">2dbarycen</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 2dbarycen <x1> <y1> <x2> <y2> <par>
 ~~~~
 
 Returns point of a given parameter between two 2D points.
 
-Example: 
+Example:
+
 ~~~~{.php}
 2dbarycen 0 0 1 1 0.3
 ~~~~
@@ -10648,13 +11485,15 @@ Example:
 <h4><a id="occt_draw_12_1_20">cross</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 cross <x1> <y1> <z1> <x2> <y2> <z2>
 ~~~~
 
 Returns cross product of two 3D vectors.
 
-Example: 
+Example:
+
 ~~~~{.php}
 cross 1 0 0 0 1 0
 ~~~~
@@ -10662,13 +11501,15 @@ cross 1 0 0 0 1 0
 <h4><a id="occt_draw_12_1_21">2dcross</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 2dcross <x1> <y1> <x2> <y2>
 ~~~~
 
 Returns cross product of two 2D vectors.
 
-Example: 
+Example:
+
 ~~~~{.php}
 2dcross 1 0 0 1
 ~~~~
@@ -10676,13 +11517,15 @@ Example:
 <h4><a id="occt_draw_12_1_22">dot</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 dot <x1> <y1> <z1> <x2> <y2> <z2>
 ~~~~
 
 Returns scalar product of two 3D vectors.
 
-Example: 
+Example:
+
 ~~~~{.php}
 dot 1 0 0 0 1 0
 ~~~~
@@ -10690,13 +11533,15 @@ dot 1 0 0 0 1 0
 <h4><a id="occt_draw_12_1_23">2ddot</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 2ddot <x1> <y1> <x2> <y2>
 ~~~~
 
 Returns scalar product of two 2D vectors.
 
-Example: 
+Example:
+
 ~~~~{.php}
 2ddot 1 0 0 1
 ~~~~
@@ -10704,13 +11549,15 @@ Example:
 <h4><a id="occt_draw_12_1_24">scale</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 scale <x> <y> <z> <factor>
 ~~~~
 
 Returns 3D vector multiplied by scalar.
 
-Example: 
+Example:
+
 ~~~~{.php}
 scale 1 0 0 5
 ~~~~
@@ -10718,13 +11565,15 @@ scale 1 0 0 5
 <h4><a id="occt_draw_12_1_25">2dscale</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 2dscale <x> <y> <factor>
 ~~~~
 
 Returns 2D vector multiplied by scalar.
 
-Example: 
+Example:
+
 ~~~~{.php}
 2dscale 1 0 5
 ~~~~
@@ -10736,13 +11585,15 @@ This section describes commands that make possible to provide measurements on a 
 <h4><a id="occt_draw_12_2_1">pnt</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 pnt <object>
 ~~~~
 
 Returns coordinates of point in the given Draw variable. Object can be of type point or vertex. Actually this command is built up from the commands [mkpoint](#occt_draw_7_2_1a) and [coord](#occt_draw_6_6_1).
 
-Example: 
+Example:
+
 ~~~~{.php}
 vertex v 0 1 0
 pnt v
@@ -10751,13 +11602,15 @@ pnt v
 <h4><a id="occt_draw_12_2_2">pntc</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 pntc <curv> <par>
 ~~~~
 
 Returns coordinates of point on 3D curve with given parameter. Actually this command is based on the command [cvalue](#occt_draw_6_6_2).
 
-Example: 
+Example:
+
 ~~~~{.php}
 circle c 0 0 0 10
 pntc c [dval pi/2]
@@ -10766,13 +11619,15 @@ pntc c [dval pi/2]
 <h4><a id="occt_draw_12_2_3">2dpntc</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 2dpntc <curv2d> <par>
 ~~~~
 
 Returns coordinates of point on 2D curve with given parameter. Actually this command is based on the command [2dcvalue](#occt_draw_6_6_2).
 
-Example: 
+Example:
+
 ~~~~{.php}
 circle c 0 0 10
 2dpntc c [dval pi/2]
@@ -10781,13 +11636,15 @@ circle c 0 0 10
 <h4><a id="occt_draw_12_2_4">pntsu</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 pntsu <surf> <u> <v>
 ~~~~
 
 Returns coordinates of point on surface with given parameters. Actually this command is based on the command [svalue](#occt_draw_6_6_3).
 
-Example: 
+Example:
+
 ~~~~{.php}
 cylinder s 10
 pntsu s [dval pi/2] 5
@@ -10796,13 +11653,15 @@ pntsu s [dval pi/2] 5
 <h4><a id="occt_draw_12_2_5">pntcons</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 pntcons <curv2d> <surf> <par>
 ~~~~
 
 Returns coordinates of point on surface defined by point on 2D curve with given parameter. Actually this command is based on the commands [2dcvalue](#occt_draw_6_6_2) and [svalue](#occt_draw_6_6_3).
 
-Example: 
+Example:
+
 ~~~~{.php}
 line c 0 0 1 0
 cylinder s 10
@@ -10812,13 +11671,15 @@ pntcons c s [dval pi/2]
 <h4><a id="occt_draw_12_2_6">drseg</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 drseg <name> <x1> <y1> <z1> <x2> <y2> <z2>
 ~~~~
 
 Creates a linear segment between two 3D points. The new object is given the *name*. The object is drawn in the axonometric view.
 
-Example: 
+Example:
+
 ~~~~{.php}
 drseg s 0 0 0 1 0 0
 ~~~~
@@ -10826,13 +11687,15 @@ drseg s 0 0 0 1 0 0
 <h4><a id="occt_draw_12_2_7">2ddrseg</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 2ddrseg <name> <x1> <y1> <x2> <y2>
 ~~~~
 
 Creates a linear segment between two 2D points. The new object is given the *name*. The object is drawn in the 2D view.
 
-Example: 
+Example:
+
 ~~~~{.php}
 2ddrseg s 0 0 1 0
 ~~~~
@@ -10840,13 +11703,15 @@ Example:
 <h4><a id="occt_draw_12_2_8">mpick</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 mpick
 ~~~~
 
 Prints in the console the coordinates of a point clicked by mouse in a view (axonometric or 2D). This command will wait for mouse click event in a view.
 
-Example: 
+Example:
+
 ~~~~{.php}
 mpick
 ~~~~
@@ -10854,13 +11719,15 @@ mpick
 <h4><a id="occt_draw_12_2_9">mdist</a></h4>
 
 Syntax:
+
 ~~~~{.php}
 mdist
 ~~~~
 
 Prints in the console the distance between two points clicked by mouse in a view (axonometric or 2D). This command will wait for two mouse click events in a view.
 
-Example: 
+Example:
+
 ~~~~{.php}
 mdist
 ~~~~
@@ -10872,6 +11739,7 @@ This section describes commands that make possible to use Inspector.
 <h3><a id="occt_draw_13_1">tinspector</a></h3>
 
 Syntax:
+
 ~~~~{.php}
 tinspector [-plugins {name1 ... [nameN] | all}]
            [-activate name]
@@ -10901,7 +11769,8 @@ DFBrowser: 'name' is an entry of *TDF_Label* and 'name2' (optionally) for *TDF_A
 VInspector: 'object' is an instance of *AIS_InteractiveObject*;
 * *show* sets Inspector view visible or hidden. The first call of this command will show it.
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 pload DCAF INSPECTOR
 
@@ -10914,7 +11783,8 @@ SetInteger Doc ${aLabel} ${aSetAttr1}
 tinspector -plugins dfbrowser -select 0:2 TDataStd_Integer
 ~~~~
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 pload ALL INSPECTOR
 
@@ -10924,7 +11794,8 @@ box b2 100 200 220 100 120 100
 tinspector -plugins shapeview -shape b1 -shape b2 -select b1
 ~~~~
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 pload ALL INSPECTOR
 
@@ -11016,7 +11887,8 @@ For every created plug-in there must be a key. For better readability and compre
 Thus, the resource file must contain a line mapping this name (key) to the library name. The latter should be without file extension (.dll on Windows, .so on Unix/Linux) and without the ;lib; prefix on Unix/Linux. 
 For several plug-ins one resource file can be created. In such case, keys denoting plug-ins can be combined into groups, these groups -- into their groups and so on (thereby creating some hierarchy). Any new parent key must have its value as a sequence of child keys separated by spaces, tabs or commas. Keys should form a tree without cyclic dependencies. 
 
-**Examples** (file MyDrawPlugin): 
+**Examples** (file MyDrawPlugin):
+
 ~~~~{.php}
 ! Hierarchy of plug-ins 
 ALL                : ADVMODELING, MESHING 
@@ -11038,7 +11910,8 @@ Loading a plug-in and activating its commands is described in the [Activation of
 
 The procedure consists in defining the system variables and using the *pload* commands in the Test Harness session. 
 
-**Example:** 
+**Example:**
+
 ~~~~{.php}
 Draw[]> set env(CSF_MyDrawPluginDefaults) /users/test
 Draw[]> pload -MyDrawPlugin ALL
