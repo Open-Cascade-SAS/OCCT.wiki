@@ -49,11 +49,13 @@ The class *Interpolate* from *GeomAPI* package allows building a constrained 3D 
 <img src="images/modeling_data_image003.png" alt="Approximation of a BSpline from scattered points" width="420">
 
 This class may be instantiated as follows:
+
 ~~~~{.cpp}
 GeomAPI_Interpolate Interp(Points); 
 ~~~~
 
-From this object, the BSpline curve may be requested as follows: 
+From this object, the BSpline curve may be requested as follows:
+
 ~~~~{.cpp}
 Handle(Geom_BSplineCurve) C = Interp.Curve(); 
 ~~~~
@@ -66,14 +68,14 @@ The class *PointsToBSpline* from *Geom2dAPI* package allows building a 2DBSpline
 
 The class *PointsToBSpline* from GeomAPI package allows building a 3D BSplinecurve, which approximates a set of points. It is necessary to define the lowest and highest degree of the curve, its continuity and tolerance. The tolerance value is used to check that points are not too close to each other,or that tangential vectors are not too small. 
 
-The resulting BSpline curve will be C2 or second degree continuous, except where a tangency constraint is defined on a point, through which the curve passes. In this case, it will be only C1 continuous. This class is instantiated as follows: 
+The resulting BSpline curve will be C2 or second degree continuous, except where a tangency constraint is defined on a point, through which the curve passes. In this case, it will be only C1 continuous. This class is instantiated as follows:
 
 ~~~~{.cpp}
 GeomAPI_PointsToBSpline 
 Approx(Points,DegMin,DegMax,Continuity, Tol); 
 ~~~~
 
-From this object, the BSpline curve may be requested as follows: 
+From this object, the BSpline curve may be requested as follows:
 
 ~~~~{.cpp}
 Handle(Geom_BSplineCurve) K = Approx.Curve(); 
@@ -360,12 +362,14 @@ or a 3D curve from the package Geom (in case of an Adaptor_Curve curve), and the
 The adapted curve is created in the following way:
 
 **2D case:**
+
 ~~~~{.cpp}
   Handle(Geom2d_Curve) mycurve = ... ;
   Geom2dAdaptor_Curve C (mycurve);
 ~~~~
 
 **3D case:**
+
 ~~~~{.cpp}
   Handle(Geom_Curve) mycurve = ... ;
   GeomAdaptor_Curve C (mycurve);
@@ -955,6 +959,7 @@ For example, an edge of a solid is generally referenced by two faces.
 To process objects only once, they have to be placed in a Map.
 
 **Example**
+
 ~~~~{.cpp}
   void TopExp::MapShapes (const TopoDS_Shape& S,
                           const TopAbs_ShapeEnum T,

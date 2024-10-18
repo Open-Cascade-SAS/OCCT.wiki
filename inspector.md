@@ -549,6 +549,7 @@ In general, the following steps should be taken:
 
 
 Here is an example of C++ implementation:
+
 ~~~~{.cpp}
 
 #include <inspector/TInspector_Communicator.hxx>

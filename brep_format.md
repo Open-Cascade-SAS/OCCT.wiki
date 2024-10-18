@@ -292,7 +292,7 @@ The example record is interpreted as a line which  passes through a point *P*=(1
 ```
  
 **BNF-like Definition**
- 
+
 ~~~~{.cpp}
     <3D curve record 2> = "2" <_> <3D circle center> <_> <3D circle N> <_> <3D circle Dx> <_> <3D circle Dy> <_> <3D circle radius> <_\n>;  
      
@@ -362,7 +362,7 @@ $$ C(u) = (1,2,3) + 5 \cdot cos(u) \cdot(1,0,0) + 4 \cdot sin(u) \cdot (0,1,0) $
     4 1 2 3 0 0 1 1 0 -0 -0 1 0  16  
 ```
  
-**BNF-like Definition**  
+**BNF-like Definition**
 
 ~~~~{.cpp}
     <3D curve record 4> = "4" <_> <3D parabola origin> <_> <3D parabola N> <_> <3D parabola Dx> <_> <3D parabola Dy> <_> <3D parabola focal length> <_\n>;  
@@ -397,7 +397,7 @@ The  example record is interpreted as a parabola in plane which passes through a
     5 1 2 3 0 0 1 1 0 -0 -0 1 0 5  4  
 ```
  
-**BNF-like Definition**  
+**BNF-like Definition**
 
 ~~~~{.cpp}
     <3D curve record 5> = "5" <_> <3D hyperbola origin> <_> <3D hyperbola N> <_> <3D hyperbola Dx> <_> <3D hyperbola Dy> <_> <3D hyperbola Kx> <_> <3D hyperbola Ky> <_\n>;  
@@ -552,7 +552,7 @@ $$
     1 1 2 3 1 0 0   
 ```
  
-**BNF-like Definition**  
+**BNF-like Definition**
 
 ~~~~{.cpp}
 	<3D curve record 8> = "8" <_> <3D trimmed curve u min> <_> <3D trimmed curve u max> <_\n> <3D curve record>;

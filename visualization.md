@@ -994,6 +994,7 @@ There are only a few conventions and functions to be familiar with:
 
 Highlighting of detected and selected entities is automatically managed by the Interactive Context.
 The Highlight colors are those dealt with above. You can nonetheless disconnect this automatic mode if you want to manage this part yourself:
+
 ~~~~{.cpp}
   AIS_InteractiveContext::SetAutomaticHilight
   AIS_InteractiveContext::AutomaticHilight
@@ -1128,6 +1129,7 @@ The point data is packed into vertex buffer object for performance.
 <img src="images/point_cloud.png" alt="A random colored cloud of points" width="240">
 
 Example:
+
 ~~~~{.cpp}
 Handle(Graphic3d_ArrayOfPoints) aPoints = new Graphic3d_ArrayOfPoints (2000, Standard_True);
 aPoints->AddVertex (gp_Pnt(-40.0, -40.0, -40.0), Quantity_Color (Quantity_NOC_BLUE1));
@@ -1181,6 +1183,7 @@ You can choose between the builders to represent the object in a different way.
 Moreover, you can redefine the base builder class and provide your own presentation builder.
 
 You can add/remove builders using the following methods:
+
 ~~~~{.cpp}
   MeshVS_Mesh::AddBuilder (const Handle(MeshVS_PrsBuilder)& theBuilder, Standard_Boolean theToTreatAsHilighter);
   MeshVS_Mesh::RemoveBuilder (const Standard_Integer theIndex);
@@ -1190,6 +1193,7 @@ You can add/remove builders using the following methods:
 There is a set of reserved display and highlighting mode flags for *MeshVS_Mesh*.
 Mode value is a number of bits that allows selecting additional display parameters and combining the following mode flags,
 which allow displaying mesh in wireframe, shading and shrink modes:
+
 ~~~~{.cpp}
   MeshVS_DMF_WireFrame
   MeshVS_DMF_Shading
@@ -1197,6 +1201,7 @@ which allow displaying mesh in wireframe, shading and shrink modes:
 ~~~~
 
 It is also possible to display deformed mesh in wireframe, shading or shrink modes using:
+
 ~~~~{.cpp}
   MeshVS_DMF_DeformedPrsWireFrame
   MeshVS_DMF_DeformedPrsShading
@@ -1204,6 +1209,7 @@ It is also possible to display deformed mesh in wireframe, shading or shrink mod
 ~~~~
 
 The following methods represent different kinds of data:
+
 ~~~~{.cpp}
   MeshVS_DMF_VectorDataPrs
   MeshVS_DMF_NodalColorDataPrs
@@ -1213,6 +1219,7 @@ The following methods represent different kinds of data:
 ~~~~
 
 The following methods provide selection and highlighting:
+
 ~~~~{.cpp}
   MeshVS_DMF_SelectionPrs
   MeshVS_DMF_HilightPrs
@@ -1425,6 +1432,7 @@ aGroup->SetGroupPrimitivesAspect (myDrawer->ShadingAspect()->Aspect());
 
 The text attributes for the group could be defined with the *Graphic3d_AspectText3d* attributes group.
 To add any text to the graphic structure you can use the following methods:
+
 ~~~~{.cpp}
 void Graphic3d_Group::AddText (const Handle(Graphic3d_Text)& theTextParams,
                                const Standard_Boolean theToEvalMinMax);
@@ -1435,6 +1443,7 @@ You can pass FALSE as *theToEvalMinMax* if you do not want the Graphic3d structu
 **Note** that the text orientation angle can be defined by *Graphic3d_AspectText3d* attributes.
 
 See the example:
+
 ~~~~{.cpp}
 // get the group
 Handle(Graphic3d_Group) aGroup = thePrs->NewGroup();
@@ -1610,6 +1619,7 @@ The camera is defined by the following properties:
 Most common view manipulations (panning, zooming, rotation) are implemented as convenience methods of *V3d_View* class or by *AIS_ViewController* tool.
 However *Graphic3d_Camera* class can also be used directly by application developers.
 Example:
+
 ~~~~{.cpp}
 // rotate camera by X axis on 30.0 degrees
 gp_Trsf aTrsf;
@@ -1691,6 +1701,7 @@ aView->Update();
 
 Other 3D displays are also supported, including row-interlaced with passive glasses and anaglyph glasses - see *Graphic3d_StereoMode* enumeration.
 Example to activate another stereoscopic display:
+
 ~~~~{.cpp}
 Handle(V3d_View) theView;
 theView->Camera()->SetProjectionType (Graphic3d_Camera::Projection_Stereo);
@@ -1714,11 +1725,13 @@ The following features support this method:
 There are several types of background styles available for *V3d_View*: solid color, gradient color, image and environment cubemap.
 
 To set solid color for the background you can use the following method:
+
 ~~~~{.cpp}
 void V3d_View::SetBackgroundColor (const Quantity_Color& theColor);
 ~~~~
 
 The gradient background style could be set up with the following method:
+
 ~~~~{.cpp}
 void V3d_View::SetBgGradientColors (const Quantity_Color& theColor1,
                                     const Quantity_Color& theColor2,
@@ -1729,6 +1742,7 @@ void V3d_View::SetBgGradientColors (const Quantity_Color& theColor1,
 The *theColor1* and *theColor2* parameters define the boundary colors of interpolation, the *theFillStyle* parameter defines the direction of interpolation.
 
 To set the image as a background and change the background image style you can use the following method:
+
 ~~~~{.cpp}
 void V3d_View::SetBackgroundImage (const Standard_CString theFileName,
                                    const Aspect_FillMethod theFillStyle,
@@ -1746,6 +1760,7 @@ The methods are:
 
 The 3D scene displayed in the view can be dumped into image file with resolution independent from window size (using offscreen buffer).
 The *V3d_View* has the following methods for dumping the 3D scene:
+
 ~~~~{.cpp}
 Standard_Boolean V3d_View::Dump (const Standard_CString theFile,
                                  const Image_TypeOfImage theBufferType);
@@ -1791,6 +1806,7 @@ There are several ray-tracing options that user can switch on/off:
 * Transparency shadow effects
 
 Example:
+
 ~~~~{.cpp}
 Graphic3d_RenderingParams& aParams = aView->ChangeRenderingParams();
 // specifies rendering mode
@@ -1845,6 +1861,7 @@ You can get the options using getter from *V3d_Viewer*.
 It returns *Graphic3d_ZLayerSettings* for a given *LayerId*.
 
 Example:
+
 ~~~~{.cpp}
 // change z-layer settings
 Graphic3d_ZLayerSettings aSettings = aViewer->ZLayerSettings (anId);
@@ -1913,6 +1930,7 @@ gp_Pln Graphic3d_ClipPlane::ToPlane() const
 ~~~~
 
 The clipping planes can be activated with the following method:
+
 ~~~~{.cpp}
 void Graphic3d_ClipPlane::SetOn (const Standard_Boolean theIsOn)
 ~~~~
@@ -1926,6 +1944,7 @@ Standard_Integer aMaxClipPlanes = aView->Viewer()->Driver()->InquireLimit (Graph
 ~~~~
 
 Let us see for example how to create a new clipping plane with custom parameters and add it to a view or to an object:
+
 ~~~~{.cpp}
 // create a new clipping plane
 Handle(Graphic3d_ClipPlane) aClipPlane = new Graphic3d_ClipPlane();
@@ -2011,6 +2030,7 @@ anAspectWhite->SetColor (aWhite);
 ~~~~
 
 Create marker attributes.
+
 ~~~~{.cpp}
 Handle(Graphic3d_AspectMarker3d aFirebrickMarker = new Graphic3d_AspectMarker3d();
 // marker attributes
@@ -2022,6 +2042,7 @@ aFirebrickMarker->SetMarkerImage (theImage)
 ~~~~
 
 Create facet attributes.
+
 ~~~~{.cpp}
 Handle(Graphic3d_AspectFillArea3d) aFaceAspect = new Graphic3d_AspectFillArea3d();
 Graphic3d_MaterialAspect aBrassMaterial (Graphic3d_NameOfMaterial_Brass);
@@ -2034,6 +2055,7 @@ aFaceAspect->SetBackMaterial  (aBrassMaterial);
 ~~~~
 
 Create text attributes.
+
 ~~~~{.cpp}
 Handle(Graphic3d_AspectText3d) aTextAspect = new Graphic3d_AspectText3d (aForest, Font_NOF_MONOSPACE, 1.0, 0.0);
 ~~~~
@@ -2061,6 +2083,7 @@ a3DViewer->SetDefaultBackgroundColor (Quantity_NOC_BLACK);
 <h4><a id="occt_visu_4_5_3">Create a 3D view (a Windows example)</a></h4>
 
 It is assumed that a valid Windows window may already be accessed via the method *GetSafeHwnd()* (as in case of MFC sample).
+
 ~~~~{.cpp}
 Handle(WNT_Window) aWNTWindow = new WNT_Window (GetSafeHwnd());
 myView = myViewer->CreateView();

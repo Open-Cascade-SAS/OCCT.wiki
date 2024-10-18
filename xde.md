@@ -188,6 +188,7 @@ Make sure that two important environment variables are set as follows:
 Before working with shapes, properties, and other types of information, the global organization of an XDE Document can be queried or completed to determine if an existing Document is actually structured for use with XDE.
 
 To find out if an existing `TDocStd_Document` is suitable for XDE, use:
+
 ~~~~{.cpp}
 Handle(TDocStd_Document) theDoc;
 if (XCAFDoc_DocumentTool::IsXCAFDocument (theDoc)) { .. yes .. }
@@ -198,6 +199,7 @@ However, if a Document is not fully structured for XDE, it must be initialized.
 <h3><a id="occt_xde_2_1_3">Get an Application or an Initialized Document</a></h3>
 
 If you want to retrieve an existing application or an existing document (known to be correctly structured for XDE), use:
+
 ~~~~{.cpp}
 Handle(TDocStd_Document) aDoc;
 Handle(XCAFApp_Application) anApp = XCAFApp_Application::GetApplication(); 
@@ -212,6 +214,7 @@ anApp->NewDocument ("BinXCAF", aDoc);
 
 An XDE Document begins with a `TDocStd_Document`.
 Assuming you have a `TDocStd_Document` already created, you can ensure that it is correctly structured for XDE by initializing the XDE structure as follows:
+
 ~~~~{.cpp}
 Handle(TDocStd_Document) theDoc = ...;
 Handle(XCAFDoc_ShapeTool) myAssembly = XCAFDoc_DocumentTool::ShapeTool (theDoc->Main());
@@ -225,6 +228,7 @@ In our example, a handle is used for the `TDocStd_Document`.
 
 To get a node considered as an Assembly from an XDE structure, you can use the Label of the node.
 Assuming that you have a properly initialized `TDocStd_Document`, use:
+
 ~~~~{.cpp}
 Handle(TDocStd_Document) theDoc = ...;
 Handle(XCAFDoc_ShapeTool) myAssembly = XCAFDoc_DocumentTool::ShapeTool (aLabel); 
@@ -242,6 +246,7 @@ Some actions in this chapter affect the content of the document, considered as a
 As a result, you will sometimes need to update various representations (including the compounds).
 
 To update the representations, use:
+
 ~~~~{.cpp}
 myAssembly->UpdateAssemblies();
 ~~~~
@@ -265,6 +270,7 @@ A shape to be added can be defined as a compound (if required), with the followi
   * If the Shape is not a compound, it is taken as a whole, without breaking it down.
 
 To break down a Compound in the assembly structure, use:
+
 ~~~~{.cpp}
 // True to interpret a Compound as an Assembly, False to take it as a whole
 bool toMakeAssembly = ...;
@@ -279,6 +285,7 @@ They are referred to by a shape instance, which associates a location.
 
 A top-level shape can be changed.
 In this example, no interpretation of compound is performed:
+
 ~~~~{.cpp}
 // identifies the Label (form 0:i:j...)
 // a label must be present
@@ -290,6 +297,7 @@ myAssembly->SetShape (aLabel, aShape);
 <h3><a id="occt_xde_2_2_6">Getting a Shape from a Label</a></h3>
 
 To get a shape from its Label from the top-level, use:
+
 ~~~~{.cpp}
 TDF_Label aLabel = ...;
 // a label must be present
@@ -308,6 +316,7 @@ if (aShape.IsNull())
 <h3><a id="occt_xde_2_2_7">Getting a Label from a Shape</a></h3>
 
 To get a Label, which is attached to a Shape from the top-level, use:
+
 ~~~~{.cpp}
 bool toFindInstance = false; // this is default value
 TDF_Label aLabel = myAssembly->FindShape(aShape [,toFindInstance]);
@@ -326,22 +335,26 @@ Various other queries can be made from a Label within the Main Item of XDE:
 #### Main Shapes
 
 To determine if a Shape is recorded (or not), use:
+
 ~~~~{.cpp}
 if (myAssembly->IsShape (aLabel)) { .. yes .. }
 ~~~~
 
 To determine if the shape is top-level, i.e. was added by the `XCAFDoc_ShapeTool::AddShape` method, use:
+
 ~~~~{.cpp}
 if (myAssembly->IsTopLevel (aLabel)) { .. yes .. }
 ~~~~
 
 To get a list of top-level shapes added by the `XCAFDoc_ShapeTool::AddShape` method, use:
+
 ~~~~{.cpp}
 TDF_LabelSequence aFreeShapes;
 myAssembly->GetShapes (aFreeShapes);
 ~~~~
 
 To get all free shapes at once if the list above has only one item, use:
+
 ~~~~{.cpp}
 TopoDS_Shape result = myAssembly->GetShape (aFreeShapes.First()); 
 ~~~~
@@ -374,6 +387,7 @@ myAssembly->GetFreeShapes (aFreeShapes);
 ~~~~
 
 To get the shapes, which use a given shape as a component, use:
+
 ~~~~{.cpp}
 TDF_LabelSequence aUsers;
 Standard_Integer aNbUsers = myAssembly->GetUsers (aLabel, aUsers);
@@ -383,16 +397,19 @@ The count of `aUsers` is contained with `aNbUsers`. It contains `0` if there are
 #### Assembly and Components
 
 To determine if a label is attached to the main part or to a sub-part (component), use:
+
 ~~~~{.cpp}
 if (myAssembly->IsComponent (aLabel)) { .. yes .. }
 ~~~~
 
 To determine whether a label is a node of a (sub-) assembly or a simple shape, use:
+
 ~~~~{.cpp}
 if (myAssembly->IsAssembly (aLabel)) { .. yes .. }
 ~~~~
 
 If the label is a node of a (sub-) assembly, you can get the count of components, use:
+
 ~~~~{.cpp}
 bool subchilds = false; // default
 Standard_Integer nbc = myAssembly->NbComponents (aLabel [,subchilds]);
@@ -401,6 +418,7 @@ Standard_Integer nbc = myAssembly->NbComponents (aLabel [,subchilds]);
 If `subchilds` is `True`, commands also consider sub-levels. By default, only level one is checked.
 
 To get component Labels themselves, use:
+
 ~~~~{.cpp}
 bool subchilds = false; // default
 TDF_LabelSequence aComps;
@@ -410,21 +428,25 @@ bool isassembly = myAssembly->GetComponents (aLabel, aComps [,subchilds]);
 <h3><a id="occt_xde_2_2_9">Instances and References for Components</a></h3>
 
 To determine if a label is a simple shape, use:
+
 ~~~~{.cpp}
 if (myAssembly->IsSimpleShape (aLabel)) { .. yes .. }
 ~~~~
 
 To determine if a label is a located reference to another one, use:
+
 ~~~~{.cpp}
 if (myAssembly->IsReference (aLabel)) { .. yes .. }
 ~~~~
 
 If the label is a located reference, you can get the location, use:
+
 ~~~~{.cpp}
 TopLoc_Location aLoc = myAssembly->GetLocation (aLabel);
 ~~~~
 
 To get the label of a referenced original shape (also tests if it is a reference), use:
+
 ~~~~{.cpp}
 TDF_Label aRefLabel;
 bool isRef = myAssembly->GetReferredShape (aLabel, aRefLabel);
@@ -437,6 +459,7 @@ bool isRef = myAssembly->GetReferredShape (aLabel, aRefLabel);
 In addition to the previously described `AddShape` and `SetShape`, several shape edits are possible.
 
 To remove a Shape, and all its sub-labels, use:
+
 ~~~~{.cpp}
 bool isRemoved = myAssembly->RemoveShape (aLabel);
 // isRemoved is returned True if done 
@@ -444,6 +467,7 @@ bool isRemoved = myAssembly->RemoveShape (aLabel);
 This operation will fail if the shape is neither free nor top level.
 
 To add a Component to the Assembly, from a new shape, use:
+
 ~~~~{.cpp}
 bool toExpand = false; // default
 TDF_Label aLabel = myAssembly->AddComponent (aShape [,toExpand]); 
@@ -451,6 +475,7 @@ TDF_Label aLabel = myAssembly->AddComponent (aShape [,toExpand]);
 If `toExpand` is `True` and `aShape` is a Compound, `aShape` is broken down to produce sub-components, one for each of its sub-shapes.
 
 To add a component to the assembly, from a previously recorded shape (the new component is defined by the label of the reference shape, and its location), use:
+
 ~~~~{.cpp}
 TDF_Label  aRefLabel = ...; // the label of reference shape
 TopLoc_Location aLoc = ...; // the desired location
@@ -458,6 +483,7 @@ TDF_Label aLabel = myAssembly->AddComponent (aRefLabel, aLoc);
 ~~~~
 
 To remove a component from the assembly, use:
+
 ~~~~{.cpp}
 myAssembly->RemoveComponent (aLabel);
 ~~~~
@@ -468,11 +494,13 @@ In addition to components of a (sub-)assembly, it is possible to have individual
 Therefore, you can attach specific attributes such as Colors.
 Some additional actions can be performed on sub-shapes that are neither top-level, nor components.
 To add a sub-shape to a given Label, use:
+
 ~~~~{.cpp}
 TDF_Label aSubLabel = myAssembly->AddSubShape (aLabel, aSubShape);
 ~~~~
 
 To find the Label attached to a given sub-shape, use:
+
 ~~~~{.cpp}
 TDF_Label aSubLabel; // new label to be computed
 if (myAssembly-> FindSubShape (aLabel, aSubShape, aSubLabel)) { .. yes .. }
@@ -480,6 +508,7 @@ if (myAssembly-> FindSubShape (aLabel, aSubShape, aSubLabel)) { .. yes .. }
 If the sub-shape is found (yes), `aSubLabel` is filled by the correct value.
 
 To find the top-level simple shape (not a compound whether free or not), which contains a given sub-shape, use:
+
 ~~~~{.cpp}
 TDF_Label aMainLabel = myAssembly->FindMainShape (aSubShape);
 ~~~~
@@ -487,6 +516,7 @@ TDF_Label aMainLabel = myAssembly->FindMainShape (aSubShape);
 In any case, the search stops on the first one found.
 
 To get the sub-shapes of a shape, which are recorded under a label, use:
+
 ~~~~{.cpp}
 TDF_LabelSequence aSubshapes;
 bool hasSubshapes = myAssembly->GetSubShapes (aLabel, aSubShapes);
@@ -531,6 +561,7 @@ These considerations are not specific to XDE.
 What is specific to data exchange is the way names are attached to entities.
 
 To get the name attached to a label (as a reminder using OCAF), use:
+
 ~~~~{.cpp}
 Handle(TDataStd_Name) aNameAttr;
 if (!aLabel.FindAttribute (TDataStd_Name::GetID(), aNameAttr))
@@ -543,6 +574,7 @@ TCollection_ExtendedString aName = aNameAttr->Get();
 Don't forget to consider Extended String as ASCII, for the exchange file.
 
 To set a name to a label (as a reminder using OCAF), use:
+
 ~~~~{.cpp}
 TCollection_ExtendedString aName = ...;
 // contains the desired name for this Label (ASCII)
@@ -563,6 +595,7 @@ Otherwise, these values can be considered irrelevant.
 A centroid can be determined at any level of an assembly, thereby allowing a check of both individual simple shapes and their combinations including locations.
 
 To get a Centroid attached to a Shape, use:
+
 ~~~~{.cpp}
 gp_Pnt aPos;
 Handle(XCAFDoc_Centroid) aCentAttr;
@@ -571,6 +604,7 @@ if (!aCentAttr.IsNull()) aPos = aCentAttr->Get();
 ~~~~
 
 To set a Centroid to a Shape, use:
+
 ~~~~{.cpp}
 gp_Pnt aPos (X, Y, Z);
 // the position previously computed for the centroid
@@ -585,6 +619,7 @@ This notion has been introduced in STEP but it is usually disregarded for a Soli
 In addition, it is attached to simple shapes, not to assemblies.
 
 To get an area attached to a Shape, use:
+
 ~~~~{.cpp}
 Standard_Real anArea = 0.0;
 Handle(XCAFDoc_Area) anAreaAttr;
@@ -593,6 +628,7 @@ if (!anAreaAttr.IsNull()) anArea = anAreaAttr->Get();
 ~~~~
 
 To set an area value to a Shape, use:
+
 ~~~~{.cpp}
 // value previously computed for the area
 Standard_Real anArea = ...;
@@ -607,6 +643,7 @@ This notion has been introduced in STEP.
 It may be attached to simple shapes or their assemblies for computing cumulated volumes and centers of gravity.
 
 To get a Volume attached to a Shape, use:
+
 ~~~~{.cpp}
 Standard_Real aVolume = 0.0;
 Handle(XCAFDoc_Volume) aVolAttr;
@@ -615,6 +652,7 @@ if (!aVolAttr.IsNull()) aVolume = aVolAttr->Get();
 ~~~~
 
 To set a volume value to a Shape, use:
+
 ~~~~{.cpp}
 // value previously computed for the volume
 Standard_Real aVolume = ...;
@@ -655,6 +693,7 @@ These definitions are common to various exchange formats, at least for STEP and 
 <h3><a id="occt_xde_2_6_1">Initialization</a></h3>
 
 To query, edit, or initialize a Document to handle Colors of XCAF, use:
+
 ~~~~{.cpp}
 Handle(XCAFDoc_ColorTool) myColors = XCAFDoc_DocumentTool::ColorTool (theDoc->Main()); 
 ~~~~
@@ -671,6 +710,7 @@ There are two ways to add a color. You can:
 When the Color is added by its value `Quantity_Color`, it is added only if it has not yet been recorded (same RGB values) in the Document.
 
 To set a Color to a Shape using a label, use:
+
 ~~~~{.cpp}
 Quantity_Color aCol (red, green, blue);
 // Can take one of these values:
@@ -682,6 +722,7 @@ myColors->SetColor (aLabel, aCol, aColType);
 ~~~~
 
 Alternately, the Shape can be designated directly, without using its label, use:
+
 ~~~~{.cpp}
 myColors->SetColor (aShape, aCol, aColType);
 // creating and Adding a Color, explicitly
@@ -691,6 +732,7 @@ TDF_Label aColLabel = myColors->AddColor (aCol);
 **Note** that this Color can then be named, allowing later retrieval by its Name instead of its Value.
 
 To set a Color, identified by its Label and already recorded, to a Shape, use:
+
 ~~~~{.cpp}
 XCAFDoc_ColorType aColType = ...; // see above
 if (myColors->SetColors (aLabel, aColLabel, aColType)) {.. it is done .. }
@@ -703,6 +745,7 @@ Various queries can be performed on colors.
 However, only specific queries are included in this section, not general queries using names.
 
 To determine if a Color is attached to a Shape, for a given color type (`aColType`), use:
+
 ~~~~{.cpp}
 if (myColors->IsSet (aLabel, aColType))
 {
@@ -713,6 +756,7 @@ if (myColors->IsSet (aLabel, aColType))
 In this example, `aLabel` can be replaced by `aShape` directly.
 
 To get the Color attached to a Shape (for any color type), use:
+
 ~~~~{.cpp}
 Quantity_Color aCol;
 // will receive the recorded value (if there is some)
@@ -726,6 +770,7 @@ Color name can also be queried from `aCol.StringName` or `aCol.Name`.
 In this example, `aLabel` can be replaced by `aShape` directly.
 
 To get the Color attached to a Shape, with a specific color type, use:
+
 ~~~~{.cpp}
 XCAFDoc_ColorType aColType = ...;
 Quantity_Color aCol;
@@ -737,6 +782,7 @@ if (!myColors->GetColor (aLabel, aColType, aCol))
 ~~~~
 
 To get all the Colors recorded in the Document, use:
+
 ~~~~{.cpp}
 TDF_LabelSequence aColLabels;
 myColors->GetColors (aColLabels);
@@ -749,6 +795,7 @@ for (TDF_LabelSequence::Iterator aColIter (aColLabels); aColIter.More(); aColIte
 ~~~~
 
 To find a Color from its Value, use:
+
 ~~~~{.cpp}
 Quantity_Color aCol (red, green, blue);
 TDF_Label aColLabel = myColors->FindColor (aCol);
@@ -760,6 +807,7 @@ if (!aColLabel.IsNull()) { .. found .. }
 Besides adding colors, the following attribute edits can be made:
 
 To unset a Color on a Shape, use:
+
 ~~~~{.cpp}
 // desired type (XCAFDoc_ColorGen for all ) 
 XCAFDoc_ColorType aColType = ...;
@@ -767,6 +815,7 @@ myColors->UnSetColor (aLabel, aColType);
 ~~~~
 
 To remove a Color and all the references to it (so that the related shapes will become colorless), use:
+
 ~~~~{.cpp}
 myColors->RemoveColor (aColLabel);
 ~~~~
@@ -800,6 +849,7 @@ These definitions are common to various exchange formats, at least for STEP.
 <h3><a id="occt_xde_2_7_1">Initialization</a></h3>
 
 To query, edit, or initialize a Document to handle GD\&Ts of XCAF, use:
+
 ~~~~{.cpp}
 Handle(XCAFDoc_DimTolTool) myDimTolTool = XCAFDoc_DocumentTool::DimTolTool (theDoc->Main());
 ~~~~
@@ -818,6 +868,7 @@ This definition is used for all later GD\&T calls and is not repeated for them.
 All methods create a sub-label for the corresponding GD\&T entity of the tool master label and attach an attribute specific for the created entity.
 
 Here is an example of adding a new dimension:
+
 ~~~~{.cpp}
 TDF_Label aDimLabel = myDimTolTool->AddDimension();
 if (!aDimLabel.IsNull())
@@ -832,6 +883,7 @@ A similar approach can be used for other GD\&T types.
 
 A newly added GD\&T entity is empty.
 To set its data a corresponding access object should be used as it is demonstrated below, where the dimension becomes a linear distance between two points.
+
 ~~~~{.cpp}
 Handle(XCAFDoc_Dimension) aDimAttr;
 aDimLabel.FindAttribute (XCAFDoc_Dimension::GetID(), aDimAttr);
@@ -861,6 +913,7 @@ These methods can take a single label or a sequence of labels.
 All previous links will be removed.
 
 The example below demonstrates linking of a dimension to sequences of shape labels:
+
 ~~~~{.cpp}
 TDF_LabelSequence aShapes1, aShapes2;
 aShapes1.Append (aShape11);
@@ -903,6 +956,7 @@ Clipping planes are stored in a child of the starting document label `0.1.8`, wh
 `TDataStd_Name` attribute is used for naming.
 
 To query, edit, or initialize a Document to handle clipping planes of XCAF, use:
+
 ~~~~{.cpp}
 Handle(XCAFDoc_ClippingPlaneTool) myClipPlaneTool = XCAFDoc_DocumentTool::ClippingPlaneTool (theDoc->Main());
 ~~~~
@@ -911,6 +965,7 @@ This call can be used at any time.
 When it is used for the first time, a relevant structure is added to the document.
 
 To add a clipping plane use one of overloaded methods `XCAFDoc_ClippingPlaneTool::AddClippingPlane`, e.g.:
+
 ~~~~{.cpp}
 gp_Pln aPln = ...;
 Standard_Boolean aCapping = ...;
@@ -922,6 +977,7 @@ if (aClipPlnLbl.IsNull())
 ~~~~
 
 To remove a plane use `XCAFDoc_ClippingPlaneTool::RemoveClippingPlane` method, e.g.:
+
 ~~~~{.cpp}
 if (!myClipPlaneTool->RemoveClippingPlane (aClipPlnLbl))
 {
@@ -932,18 +988,21 @@ if (!myClipPlaneTool->RemoveClippingPlane (aClipPlnLbl))
 The plane will not be removed if it is referenced in at least one view.
 
 To change the clipping plane and its name use `XCAFDoc_ClippingPlaneTool::UpdateClippingPlane` method, e.g.:
+
 ~~~~{.cpp}
 gp_Pln aPln = ...;
 myClipPlaneTool->UpdateClippingPlane (aClipPlnLbl, aPln, "New name of plane");
 ~~~~
 
 Capping property can be changed using `XCAFDoc_ClippingPlaneTool::SetCapping` method, e.g.:
+
 ~~~~{.cpp}
 Standard_Boolean aCapping = ...;
 myClipPlaneTool->SetCapping (aClipPlnLbl, aCapping);
 ~~~~
 
 `XCAFDoc_ClippingPlaneTool` can be used to get all clipping plane labels and to check if a label belongs to the *ClippingPlane table*, e.g.:
+
 ~~~~{.cpp}
 TDF_LabelSequence aClipPlaneLbls;
 myClipPlaneTool->GetClippingPlanes(aClipPlaneLbls);
@@ -974,6 +1033,7 @@ Views are stored in a child of the starting document label `0.1.7`, where a view
 Views and selected shapes, clipping planes, GD\&Ts and notes are related by Graph Nodes.
 
 To query, edit, or initialize a Document to handle views of XCAF, use:
+
 ~~~~{.cpp}
 Handle(XCAFDoc_ViewTool) myViewTool = XCAFDoc_DocumentTool::ViewTool (theDoc->Main());
 ~~~~
@@ -982,6 +1042,7 @@ This call can be used at any time.
 When it is used for the first time, a relevant structure is added to the document.
 
 To add a view use `XCAFDoc_ViewTool::AddView` method and an access `XCAFView_Object` object to set camera parameters, e.g.:
+
 ~~~~{.cpp}
 TDF_Label aViewLbl = myViewTool->AddView();
 if (aViewLbl.IsNull())
@@ -1004,6 +1065,7 @@ if (!aViewAttr.IsNull())
 
 To set shapes, clipping planes, GD\&Ts and notes selected for the view use one of overloaded `SetView` methods of `XCAFDoc_ViewTool`.
 To set only clipping planes one should use `XCAFDoc_ViewTool::SetClippingPlanes` method.
+
 ~~~~{.cpp}
 TDF_LabelSequence aShapes; ...
 TDF_LabelSequence aGDTs; ...
@@ -1015,6 +1077,7 @@ myViewTool->SetClippingPlanes(aClippingPlanes, aViewLbl);
 To remove a view use `XCAFDoc_ViewTool::RemoveView` method.
 
 To get all view labels and check if a label belongs to the View table use:
+
 ~~~~{.cpp}
 TDF_LabelSequence aViewLbls;
 myViewTool->GetViewLabels(aViewLbls);
@@ -1061,6 +1124,7 @@ Notes binding is done through `XCAFDoc_GraphNode` attribute.
 <h3><a id="occt_xde_2_10_1">Initialization</a></h3>
 
 To query, edit, or initialize a Document to handle custom notes of XCAF, use:
+
 ~~~~{.cpp}
 Handle(XCAFDoc_NotesTool) myNotes = XCAFDoc_DocumentTool::NotesTool (theDoc->Main());
 ~~~~
@@ -1076,6 +1140,7 @@ Before annotating a Document item a note must be created using one of the follow
 - `XCAFDoc_NotesTool::CreateBinData`: creates a note with arbitrary binary data, e.g. contents of a file.
 
 Both methods return an instance of `XCAFDoc_Note` class.
+
 ~~~~{.cpp}
 Handle(XCAFDoc_NotesTool) myNotes = ...;
 Handle(XCAFDoc_Note) myNote = myNotes->CreateComment ("User", "Timestamp", "Hello, World!");
@@ -1087,11 +1152,13 @@ This code adds a child label to label `0.1.9.1` with `XCAFDoc_NoteComment` attri
 
 An instance of `XCAFDoc_Note` class can be used for note editing.
 One may change common note data.
+
 ~~~~{.cpp}
 myNote->Set("New User", "New Timestamp");
 ~~~~
 
 To change specific data one needs to down cast `myNote` handle to the appropriate sub-class:
+
 ~~~~{.cpp}
 Handle(XCAFDoc_NoteComment) myCommentNote = Handle(XCAFDoc_NoteComment)::DownCast(myNote);
 if (!myCommentNote.IsNull())
@@ -1109,6 +1176,7 @@ one should use a transfer object `XCAFNoteObjects_NoteObject` by GetObject and S
 - `GetPresentation` and `SetPresentation` methods allow to test for and specify tessellated presentation.
 
 After getting, the transfer object can be edited and set back to the note:
+
 ~~~~{.cpp}
 Handle(XCAFNoteObjects_NoteObject) aNoteObj = myNote->GetObject();
 if (!aNoteObj.IsNull())
@@ -1129,6 +1197,7 @@ Once a note has been created it can be bound to a Document item using the follow
 - `XCAFDoc_NotesTool::AddNoteToSubshape`: binds a note to a sub-shape.
 
 All methods return a pointer to `XCAFDoc_AssemblyItemRef` attribute identifying the annotated item.
+
 ~~~~{.cpp}
 Handle(XCAFDoc_NotesTool) myNotes = ...;
 Handle(XCAFDoc_Note) myNote = ...;
@@ -1168,6 +1237,7 @@ To get all notes of the Document item use the following `XCAFDoc_NotesTool` meth
 - `XCAFDoc_NotesTool::GetAttrSubshape`: outputs a sequence of note labels bound to a sub-shape.
 
 All these methods return the number of notes.
+
 ~~~~{.cpp}
 Handle(XCAFDoc_NotesTool) myNotes = ...;
 TDF_Label theLabel = ...;

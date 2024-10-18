@@ -92,6 +92,7 @@ This rule also applies to complex types constructed by instantiation of template
 Such types should be given own names using *typedef* statement, located in same-named header file.
 
 For example, see definition in the file *TColStd_IndexedDataMapOfStringString.hxx*:
+
 ~~~~{.cpp}
 typedef NCollection_IndexedDataMap<TCollection_AsciiString,TCollection_AsciiString,TCollection_AsciiString> TColStd_IndexedDataMapOfStringString;
 ~~~~
@@ -104,7 +105,6 @@ The term **function** here is defined as:
 - Any non-member procedure or function
 
 It is preferred to start names of public methods from an upper case character and to start names of protected and private methods from a lower case character.
-
 
 ~~~~{.cpp}
 class MyPackage_MyClass
@@ -179,6 +179,7 @@ Standard_Integer MyPackage_MyClass_myGlobalVariable = 0;
 ~~~~
 
 Static constants within the file should be written in upper-case and begin with prefix *THE_*:
+
 ~~~~{.cpp}
 namespace
 {
@@ -1104,6 +1105,7 @@ vdump $imagedir/${casename}.png 512 512
 ~~~~
 
 ### GLSL program:
+
 ~~~~{.cpp}
 vec3 Ambient;  //!< Ambient  contribution of light sources
 vec3 Diffuse;  //!< Diffuse  contribution of light sources

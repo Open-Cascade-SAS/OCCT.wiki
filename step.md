@@ -117,7 +117,8 @@ For further information see 2.4 Mapping STEP entities to Open CASCADE Technology
 <h3><a id="occt_step_2_3">Description of the process</a></h3>
 <h4><a id="occt_step_2_3_1">Loading the STEP file</a></h4>
 
-Before performing any other operation you have to load the file with: 
+Before performing any other operation you have to load the file with:
+
 ~~~~{.cpp}
 STEPControl_Reader reader; 
 IFSelect_ReturnStatus stat = reader.ReadFile("filename.stp");
@@ -125,13 +126,15 @@ IFSelect_ReturnStatus stat = reader.ReadFile("filename.stp");
 Loading the file only memorizes the data, it does not translate it. 
 
 <h4><a id="occt_step_2_3_2">Checking the STEP file</a></h4>
-This step is not obligatory. Check the loaded file with: 
+This step is not obligatory. Check the loaded file with:
+
 ~~~~{.cpp}
 reader.PrintCheckLoad(failsonly,mode); 
 ~~~~
 Error messages are displayed if there are invalid or incomplete STEP entities, giving you the information on the cause of error. 
 
-If *failsonly* is true only fail messages are displayed. All messages are displayed if *failsonly* is false. Your analysis of the file can be either message-oriented or entity-oriented. Choose your preference with: 
+If *failsonly* is true only fail messages are displayed. All messages are displayed if *failsonly* is false. Your analysis of the file can be either message-oriented or entity-oriented. Choose your preference with:
+
 ~~~~{.cpp}
 IFSelect_PrintCount mode = IFSelect_xxx 
 ~~~~
@@ -150,12 +153,13 @@ Defines which precision value will be used during translation (see section 2.5 b
 * *File (0)* -- the precision value is set to length_measure in uncertainty_measure_with_unit from STEP file. 
 * *User (1)* -- the precision value is that of the *read.precision.val* parameter. 
 
-Read this parameter with: 
+Read this parameter with:
 
 ~~~~{.cpp}
 Standard_Integer ic = Interface_Static::IVal("read.precision.mode");  
 ~~~~
-Modify this parameter with: 
+Modify this parameter with:
+
 ~~~~{.cpp}
 if(!Interface_Static::SetIVal("read.precision.mode",1))  
 .. error .. 
@@ -167,11 +171,13 @@ User defined precision value. This parameter gives the precision for shape const
 
 This value is a basic value of tolerance in the processor. The value is in millimeters, independently of the length unit defined in the STEP file. 
 
-Read this parameter with: 
+Read this parameter with:
+
 ~~~~{.cpp}
 Standard_Real rp = Interface_Static::RVal("read.precision.val"); 
 ~~~~
-Modify this parameter with: 
+Modify this parameter with:
+
 ~~~~{.cpp}
 if(!Interface_Static::SetRVal("read.precision.val",0.01))  
 .. error .. 
@@ -185,11 +191,13 @@ Defines the maximum allowed tolerance (in internal units, which are specified in
 It should be not less than the basic value of tolerance set in the processor (either the uncertainty from the file or *read.precision.val*).
 Actually, the maximum between *read.maxprecision.val* and the basis tolerance is used to define the maximum allowed tolerance. 
 
-Read this parameter with: 
+Read this parameter with:
+
 ~~~~{.cpp}
 Standard_Real rp = Interface_Static::RVal("read.maxprecision.val"); 
 ~~~~
-Modify this parameter with: 
+Modify this parameter with:
+
 ~~~~{.cpp}
 if(!Interface_Static::SetRVal("read.maxprecision.val",0.1))  
 .. error .. 
@@ -203,11 +211,13 @@ Defines the mode of applying the maximum allowed tolerance. Its possible values 
 * 0 (Preferred) -- maximum tolerance is used as a limit but sometimes it can be exceeded (currently, only for deviation of a 3D curve and pcurves of an edge, and vertices of such edge) to ensure the shape validity, 
 * 1 (Forced) --    maximum tolerance is used as a rigid limit, i.e. no tolerance can exceed it and if it is the case, the tolerance is trimmed by the maximum tolerance. 
 
-Read this parameter with: 
+Read this parameter with:
+
 ~~~~{.cpp}
 Standard_Integer ic = Interface_Static::IVal("read.maxprecision.mode"); 
 ~~~~
-Modify this parameter with: 
+Modify this parameter with:
+
 ~~~~{.cpp}
 if(!Interface_Static::SetIVal("read.maxprecision.mode",1))  
 .. error .. 
@@ -221,11 +231,13 @@ defines the use of *BRepLib::SameParameter*. Its possible values are:
 * 1 (On) -- *BRepLib::SameParameter* is called. 
 The functionality of *BRepLib::SameParameter* is used through *ShapeFix_Edge::SameParameter*. It ensures that the resulting edge will have the lowest tolerance taking pcurves either unmodified from the STEP file or modified by *BRepLib::SameParameter*.
  
-Read this parameter with: 
+Read this parameter with:
+
 ~~~~{.cpp}
 Standard_Integer mv = Interface_Static::IVal("read.stdsameparameter.mode"); 
 ~~~~
-Modify this parameter with: 
+Modify this parameter with:
+
 ~~~~{.cpp}
 if (!Interface_Static::SetIVal ("read.stdsameparameter.mode",1)) 
 .. error ..; 
@@ -240,11 +252,13 @@ If both 2D and 3D representation of the entity are present, the computation of t
 * *Default (0)* :                 no preference, both curves are taken (default value), 
 * *3DUse_Preferred (3)* :  3D curves are used to rebuild 2D ones. 
 
-Read this parameter with: 
+Read this parameter with:
+
 ~~~~{.cpp}
 Standard_Integer rp = Interface_Static::IVal("read.surfacecurve.mode"); 
 ~~~~
-Modify this parameter with: 
+Modify this parameter with:
+
 ~~~~{.cpp}
 if(!Interface_Static::SetIVal("read.surfacecurve.mode",3))  
 .. error .. 
@@ -254,11 +268,13 @@ Default value is (0).
 <h4>read.encoderegularity.angle</h4>
 
 This parameter is used for call to *BRepLib::EncodeRegularity()* function which is called for the shape read from an IGES or a STEP file at the end of translation process. This function sets the regularity flag of the edge in the shell when this edge is shared by two faces. This flag shows the continuity these two faces are connected with at that edge.  
-Read this parameter with: 
+Read this parameter with:
+
 ~~~~{.cpp}
 Standard_Real era =  Interface_Static::RVal("read.encoderegularity.angle"); 
 ~~~~
-Modify this parameter with: 
+Modify this parameter with:
+
 ~~~~{.cpp}
 if (!Interface_Static::SetRVal ("read.encoderegularity.angle",0.1))  
 .. error ..; 
@@ -292,12 +308,14 @@ Defines the approach used for selection of top-level STEP entities for translati
 * 1 (ON) -- *PRODUCT_DEFINITION* entities are taken as top-level ones; assembly structure is recognized by *NEXT_ASSEMBLY_USAGE_OCCURRENCE* entities. This is regular mode for reading valid STEP files conforming to AP 214, AP203 or AP 209. 
 * 0 (OFF) -- *SHAPE_DEFINITION_REPRESENTATION* entities are taken as top-level ones; assembly is recognized by *CONTEXT_DEPENDENT_SHAPE_REPRESENTATION* entities. This is compatibility mode, which can be used for reading legacy STEP files produced by older versions of STEP translators and having incorrect or incomplete product information. 
 
-Read this parameter with: 
+Read this parameter with:
+
 ~~~~{.cpp}
 Standard_Integer ic = Interface_Static::IVal("read.step.product.mode");  
 ~~~~
 
-Modify this parameter with: 
+Modify this parameter with:
+
 ~~~~{.cpp}
 if(!Interface_Static::SetIVal("read.step.product.mode",1))  
 .. error .. 
@@ -315,12 +333,14 @@ When reading AP 209 STEP files, allows selecting either only `design' or `analys
 
 Note that in AP 203 and AP214 files all products should be marked as `design', so if this mode is set to `analysis', nothing will be read. 
 
-Read this parameter with: 
+Read this parameter with:
+
 ~~~~{.cpp}
 Standard_Integer ic =  Interface_Static::IVal("read.step.product.context");
 ~~~~
   
-Modify this parameter with: 
+Modify this parameter with:
+
 ~~~~{.cpp}
 if(!Interface_Static::SetIVal(;read.step.product.context;,1))  
 .. error .. 
@@ -340,11 +360,13 @@ Specifies preferred type of representation of the shape of the product, in case 
 
 When this option is not equal to 1, for products with multiple representations the representation having a type closest to the selected one in this list will be translated. 
 
-Read this parameter with: 
+Read this parameter with:
+
 ~~~~{.cpp}
 Standard_Integer ic = Interface_Static::IVal("read.step.shape.repr");  
 ~~~~
-Modify this parameter with: 
+Modify this parameter with:
+
 ~~~~{.cpp}
 if(!Interface_Static::SetIVal("read.step.shape.repr",1))  
 .. error .. 
@@ -359,11 +381,13 @@ Specifies which data should be read for the products found in the STEP file:
 * 3 (structure) --  Translate only the assembly structure without shapes (a structure of empty compounds). This mode can be useful as an intermediate step in applications requiring specialized processing of assembly parts. 
 * 4 (shape) --      Translate only shapes associated with the product, ignoring the assembly structure (if any). This can be useful to translate only a shape associated with specific product, as a complement to *assembly* mode. 
 
-Read this parameter with: 
+Read this parameter with:
+
 ~~~~{.cpp}
 Standard_Integer ic =                   Interface_Static::IVal("read.step.assembly.level"); 
 ~~~~
-Modify this parameter with: 
+Modify this parameter with:
+
 ~~~~{.cpp}
 if(!Interface_Static::SetIVal("read.step.assembly.level",1))  
 .. error .. 
@@ -376,11 +400,13 @@ Defines whether shapes associated with the main *SHAPE_DEFINITION_REPRESENTATION
 * 1 (ON) --          translate 
 * 0 (OFF) --        do not translate 
 
-Read this parameter with: 
+Read this parameter with:
+
 ~~~~{.cpp}
 Standard_Integer ic =           Interface_Static::IVal("read.step.shape.relationship");
 ~~~~
-Modify this parameter with: 
+Modify this parameter with:
+
 ~~~~{.cpp}
 if(!Interface_Static::SetIVal(;read.step.shape.relationship;,1))  
 .. error .. 
@@ -393,12 +419,14 @@ Defines whether shapes associated with the *PRODUCT_DEFINITION_SHAPE* entity of 
 * 1 (ON) --          translate 
 * 0 (OFF) --        do not translate 
 
-Read this parameter with: 
+Read this parameter with:
+
 ~~~~{.cpp}
 Standard_Integer ic =                   Interface_Static::IVal("read.step.shape.aspect"); 
 ~~~~
 
-Modify this parameter with: 
+Modify this parameter with:
+
 ~~~~{.cpp}
 if(!Interface_Static::SetIVal(;read.step.shape.aspect;,1))  
 .. error .. 
@@ -462,12 +490,14 @@ Tesselated geometry is attached to shapes as objects of <i>Poly_Triangulation</i
 * 1 (On) --  translate 
 * 2 (OnNoBRep) - tessellation is read only for entities for which there is no BRep representation
 
-Read this parameter with: 
+Read this parameter with:
+
 ~~~~{.cpp}
 Standard_Integer ic = Interface_Static::IVal("read.step.tessellated"); 
 ~~~~
 
-Modify this parameter with: 
+Modify this parameter with:
+
 ~~~~{.cpp}
 if(!Interface_Static::SetIVal("read.step.tessellated",1))  
 .. error .. 
@@ -507,7 +537,8 @@ The following methods are used for translation:
 <h4><a id="occt_step_2_3_5">Getting the translation results</a></h4>
 Each successful translation operation outputs one shape. A series of translations gives a set of shapes. 
 
-Each time you invoke *TransferOne(), TransferRoot()* or *TransferList()*, their results are accumulated and the counter of results increases. You can clear the results with: 
+Each time you invoke *TransferOne(), TransferRoot()* or *TransferList()*, their results are accumulated and the counter of results increases. You can clear the results with:
+
 ~~~~{.cpp}
 reader.ClearShapes(); 
 ~~~~
@@ -527,7 +558,8 @@ between two translation operations, if you do not, the results from the next tra
 If several individual translations follow each other, the results give a list that can be purged with *reader.ClearShapes()*, which erases the existing results. 
 
 <h5>Checking that translation was correctly performed</h5>
-Each time you invoke *Transfer* or *TransferRoots()*,  you can display the related messages with the help of: 
+Each time you invoke *Transfer* or *TransferRoots()*,  you can display the related messages with the help of:
+
 ~~~~{.cpp}
 reader.PrintCheckTransfer(failsonly,mode); 
 ~~~~
@@ -545,7 +577,8 @@ There are three selection possibilities. You can select:
   
 <h5>The whole file</h5>
 
-Transferring the whole file means transferring all root entities. The number of roots can be evaluated when the file is loaded: 
+Transferring the whole file means transferring all root entities. The number of roots can be evaluated when the file is loaded:
+
 ~~~~{.cpp}
 Standard_Integer NbRoots = reader.NbRootsForTransfer(); 
 Standard_Integer num = reader.TransferRoots(); 
@@ -554,7 +587,8 @@ Standard_Integer num = reader.TransferRoots();
 <h5>List of entities</h5>
 A list of entities can be formed by invoking *STEP214Control_Reader::GiveList* (this is a method of the parent class). 
 
-Here is a simple example of how a list is translated: 
+Here is a simple example of how a list is translated:
+
 ~~~~{.cpp}
 Handle(TColStd_HSequenceOfTransient) list = reader.GiveList(); 
 ~~~~
@@ -562,12 +596,14 @@ The result is a *TColStd_HSequenceOfTransient*.
 You can either translate a list entity by entity or all at once. An entity-by-entity operation lets you check each individual entity translated. 
 
 <h5>Translating a whole list in one operation</h5>
+
 ~~~~{.cpp}
 Standard_Integer nbtrans = reader.TransferList (list); 
 ~~~~
 *nbtrans* gives the number of items in the list that produced a shape. 
 
 <h5>Translating a list entity by entity:</h5>
+
 ~~~~{.cpp}
 Standard_Integer i,nb = list->Length();
 for (i = 1; i <= nb; i ++) {
@@ -598,19 +634,22 @@ Cumulative lists can be used as well.
 You can select an entity either by its rank or by its handle (an entity's handle can be obtained by invoking the *StepData_StepModel::Entity* function). 
 
 <h5>Selection by rank</h5>
-Use method *StepData_StepModel::NextNumberForLabel* to find its rank with the following: 
+Use method *StepData_StepModel::NextNumberForLabel* to find its rank with the following:
+
 ~~~~{.cpp}
 Standard_CString label = `#...'; 
 StepData_StepModel model = reader.StepModel(); 
 rank = model->NextNumberForLabe(label, 0, Standard_False); 
 ~~~~
-Translate an entity specified by its rank: 
+Translate an entity specified by its rank:
+
 ~~~~{.cpp}
 Standard_Boolean ok = reader.Transfer (rank); 
 ~~~~
 
 <h5>Direct selection of an entity</h5>
-*ent* is the entity. The argument is a *Handle(Standard_Transient)*. 
+*ent* is the entity. The argument is a *Handle(Standard_Transient)*.
+
 ~~~~{.cpp}
 Standard_Boolean ok = reader.TransferEntity (ent); 
 ~~~~
@@ -816,6 +855,7 @@ The following diagram illustrates the structure of calls in reading STEP. The hi
 <img src="images/step_image003.png" alt="The structure of calls in reading STEP" width="420">
   
 <h3><a id="occt_step_2_7">Example</a></h3>
+
 ~~~~{.cpp}
 #include <STEPControl_Reader.hxx> 
 #include <TopoDS_Shape.hxx> 
@@ -874,7 +914,8 @@ See also [Mapping OCCT shapes to STEP entities](#occt_step_3_4).
 
 <h3><a id="occt_step_3_3">Description of the process</a></h3>
 <h4><a id="occt_step_3_3_1">Initializing the process</a></h4>
-Before performing any other operation you have to create a writer object: 
+Before performing any other operation you have to create a writer object:
+
 ~~~~{.cpp}
 STEPControl_Writer writer; 
 ~~~~
@@ -893,7 +934,8 @@ writes the precision value.
 Read this parameter with: 
 
 Standard_Integer ic = Interface_Static::IVal("write.precision.mode"); 
-Modify this parameter with: 
+Modify this parameter with:
+
 ~~~~{.cpp}
 if(!Interface_Static::SetIVal("write.precision.mode",1))  
 .. error .. 
@@ -907,12 +949,14 @@ a user-defined precision value. This parameter gives the uncertainty for STEP en
 
 This value is stored in shape_representation in a STEP file as an uncertainty. 
 
-Read this parameter with: 
+Read this parameter with:
+
 ~~~~{.cpp}
 Standard_Real rp = Interface_Static::RVal("write.precision.val");  
 ~~~~
 
-Modify this parameter with: 
+Modify this parameter with:
+
 ~~~~{.cpp}
 if(!Interface_Static::SetRVal("write.precision.val",0.01))  
 .. error .. 
@@ -925,11 +969,13 @@ writing assembly mode.
 * 1 (On) : writes all shapes in the form of STEP assemblies. 
 * 2 (Auto) : writes shapes having a structure of (possibly nested) *TopoDS_Compounds* in the form of STEP assemblies, single shapes are written without assembly structures. 
 
-Read this parameter with: 
+Read this parameter with:
+
 ~~~~{.cpp}
 Standard_Integer rp = Interface_Static::IVal("write.step.assembly"); 
 ~~~~
-Modify this parameter with: 
+Modify this parameter with:
+
 ~~~~{.cpp}
 if(!Interface_Static::SetIVal("write.step.assembly",1))  
 .. error .. 
@@ -944,11 +990,13 @@ defines the version of schema used for the output STEP file:
     * 4 or *AP214IS*: AP214, IS version (dated 2002) 
     * 5 or *AP242DIS*: AP242, DIS version. 
 
-Read this parameter with: 
+Read this parameter with:
+
 ~~~~{.cpp}
 TCollection_AsciiString schema = Interface_Static::CVal("write.step.schema"); 
 ~~~~
-Modify this parameter with: 
+Modify this parameter with:
+
 ~~~~{.cpp}
 if(!Interface_Static::SetCVal("write.step.schema","DIS"))  
 .. error .. 
@@ -967,11 +1015,13 @@ This parameter indicates whether parametric curves (curves in parametric space o
 * Off (0) :            writes STEP files without pcurves. This mode decreases the size of the resulting STEP file . 
 * On (1) : (default) writes pcurves to STEP file 
 
-Read this parameter with: 
+Read this parameter with:
+
 ~~~~{.cpp}
 Standard_Integer wp = Interface_Static::IVal("write.surfacecurve.mode"); 
 ~~~~
-Modify this parameter with: 
+Modify this parameter with:
+
 ~~~~{.cpp}
 if(!Interface_Static::SetIVal("write.surfacecurve.mode",1))  
 .. error .. 
@@ -997,11 +1047,13 @@ This parameter indicates which of free vertices writing mode is switch on.
 * 0 (One Compound) : (default)  All free vertices are united into one compound and exported in one SHAPE DEFINITION REPRESENTATION (vertex name and style are lost). 
 * 1 (Single Vertex) : Each vertex exported in its own SHAPE DEFINITION REPRESENTATION (vertex name and style are not lost, but size of STEP file increases). 
 
-Read this parameter with: 
+Read this parameter with:
+
 ~~~~{.cpp}
 Standard_Integer ic = Interface_Static::IVal("write.step.vertex.mode"); 
 ~~~~
-Modify this parameter with: 
+Modify this parameter with:
+
 ~~~~{.cpp}
 if(!Interface_Static::SetIVal("write.step.vertex.mode",1))  
 .. error .. 
@@ -1023,12 +1075,14 @@ Tesselated geometry is taken as objects of <i>Poly_Triangulation type</i> from t
 * 1 (On) --  write 
 * 2 (OnNoBRep) - tessellation is written only for entities for which there is no BRep representation
 
-Read this parameter with: 
+Read this parameter with:
+
 ~~~~{.cpp}
 Standard_Integer ic = Interface_Static::IVal("write.step.tessellated"); 
 ~~~~
 
-Modify this parameter with: 
+Modify this parameter with:
+
 ~~~~{.cpp}
 if(!Interface_Static::SetIVal("write.step.tessellated",1))  
 .. error .. 
@@ -1061,14 +1115,16 @@ The following list shows which shapes can be translated in which mode:
 
 If *TopoDS_Compound* contains any other types besides the ones mentioned in the table, these sub-shapes will be ignored. 
 
-In case if an OCCT shape cannot be translated according to its mode the result of translation is void. 
+In case if an OCCT shape cannot be translated according to its mode the result of translation is void.
+
 ~~~~{.cpp}
 STEP214Control_StepModelTope mode = STEP214Control_ManifoldSolidBrep; 
 IFSelect_ReturnStatus stat = writer.Transfer(shape,mode); 
 ~~~~
 
 <h4><a id="occt_step_3_3_4">Writing the STEP file</a></h4>
-Write the STEP file with: 
+Write the STEP file with:
+
 ~~~~{.cpp}
 IFSelect_ReturnStatus stat = writer.Write("filename.stp"); 
 ~~~~
@@ -1184,6 +1240,7 @@ The highlighted classes are intended to translate geometry.
 
     
 <h3><a id="occt_step_3_7">Example</a></h3>
+
 ~~~~{.cpp}
 #include <STEPControl.hxx> 
 #include <STEPControl_Writer.hxx> 
@@ -1508,7 +1565,8 @@ In addition to the translation of shapes implemented in basic translator, it pro
 <h3><a id="occt_step_7_1">Reading from STEP</a></h3>
 
 ### Load a STEP file
-Before performing any other operation, you must load a STEP file with: 
+Before performing any other operation, you must load a STEP file with:
+
 ~~~~{.cpp}
 STEPCAFControl_Reader reader(XSDRAW::Session(), Standard_False); 
 IFSelect_ReturnStatus stat = reader.ReadFile("filename.stp"); 
@@ -1523,12 +1581,14 @@ This step is not obligatory. See a description of this step in section [Checking
 See a description of this step in section [Setting the translation parameters](#occt_step_2_3_3). 
 
 In addition, the following parameters can be set for XDE translation of attributes: 
-  *  Parameter for transferring colors: 
+  *  Parameter for transferring colors:
+
 ~~~~{.cpp}
 reader.SetColorMode(mode); 
 // mode can be Standard_True or Standard_False 
 ~~~~
-  *  Parameter for transferring names: 
+  *  Parameter for transferring names:
+
 ~~~~{.cpp}
 reader.SetNameMode(mode); 
 // mode can be Standard_True or Standard_False 
@@ -1536,7 +1596,8 @@ reader.SetNameMode(mode);
 
 ### Translate a STEP file to XDE
 
-The following function performs a translation of the whole document: 
+The following function performs a translation of the whole document:
+
 ~~~~{.cpp}
 Standard_Boolean ok = reader.Transfer(doc); 
 ~~~~
@@ -1659,7 +1720,8 @@ Attributes can be read for shapes at levels:
 
 <h3><a id="occt_step_7_3">Writing to STEP</a></h3>
 
-The translation from XDE to STEP can be initialized as follows: 
+The translation from XDE to STEP can be initialized as follows:
+
 ~~~~{.cpp}
 STEPCAFControl_Writer aWriter(XSDRAW::Session(),Standard_False); 
 ~~~~
@@ -1667,12 +1729,14 @@ STEPCAFControl_Writer aWriter(XSDRAW::Session(),Standard_False);
 ### Set parameters for translation from XDE to STEP
 
 The following parameters can be set for a translation of attributes to STEP: 
-  *  For transferring colors: 
+  *  For transferring colors:
+
 ~~~~{.cpp}
 aWriter.SetColorMode(mode); 
 // mode can be Standard_True or Standard_False 
 ~~~~
-  *  For transferring names: 
+  *  For transferring names:
+
 ~~~~{.cpp}
 aWriter.SetNameMode(mode); 
 // mode can be Standard_True or Standard_False 
@@ -1680,7 +1744,8 @@ aWriter.SetNameMode(mode);
 
 ### Translate an XDE document to STEP
 
-You can perform the translation of document by calling the function: 
+You can perform the translation of document by calling the function:
+
 ~~~~{.cpp}
 IFSelect_ReturnStatus aRetSt = aWriter.Transfer(doc); 
 ~~~~
@@ -1688,11 +1753,13 @@ where *doc*  is a variable, which contains a handle to the input document for tr
 
 ### Write a STEP file
 
-Write a STEP file with: 
+Write a STEP file with:
+
 ~~~~{.cpp}
 IFSelect_ReturnStatus statw = aWriter.WriteFile("filename.stp"); 
 ~~~~
-or 
+or
+
 ~~~~{.cpp}
 IFSelect_ReturnStatus statw = writer.WriteFile (S); 
 ~~~~
@@ -1724,10 +1791,12 @@ All entities, which can be imported from STEP, can be exported too.
 See the same item in section [Reading from STEP](#occt_step_7_1) to find more information.
 
 Note: OCCT use AP214 by default, so for GD&T exporting AP242 should be set manually:
+
 ~~~~{.cpp}
 Interface_Static::SetCVal("write.step.schema", "AP242DIS"));  
 ~~~~
 or
+
 ~~~~{.cpp}
 Interface_Static::SetIVal("write.step.schema", 5));  
 ~~~~

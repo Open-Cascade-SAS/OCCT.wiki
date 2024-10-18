@@ -121,12 +121,14 @@ A combination of these tools can fix most of the problems that shapes may have.
 The sequence of actions is as follows:
 
 1. Create tool *ShapeFix_Shape* and initialize it by shape:
+
 ~~~~{.cpp}
   Handle(ShapeFix_Shape) aFixShape = new ShapeFix_Shape();
   aFixShape->Init (theShape);
 ~~~~
 
 2. Set the basic precision, the maximum allowed tolerance, the minimal allowed tolerance:
+
 ~~~~{.cpp}
   aFixShape->SetPrecision (thePrec);
   aFixShape->SetMaxTolerance (theMaxTol);
@@ -145,11 +147,13 @@ The sequence of actions is as follows:
      See [Link](#occt_shg_2_3_7) for details.
 
 3. Launch fixing:
+
 ~~~~{.cpp}
   aFixShape->Perform();
 ~~~~
 
 4. Get the result:
+
 ~~~~{.cpp}
   TopoDS_Shape aResult = aFixShape->Shape();
 ~~~~
@@ -157,31 +161,37 @@ The sequence of actions is as follows:
    It is possible to use tools for merging and removing small edges and fixing gaps between 2D and 3D curves.
 
 5. Create *ShapeFix_Wireframe* tool and initialize it by shape:
+
 ~~~~{.cpp}
   Handle(ShapeFix_Wireframe) aFixWire = new ShapeFix_Wireframe (theShape);
 ~~~~
    or:
+
 ~~~~{.cpp}
   Handle(ShapeFix_Wireframe) aFixWire = new ShapeFix_Wireframe();
   aFixWire->Load (theShape);
 ~~~~
 6. Set the basic precision and the maximum allowed tolerance:
+
 ~~~~{.cpp}
   aFixWire->SetPrecision (thePrec);
   aFixWire->SetMaxTolerance (theMaxTol);
 ~~~~
 See the description for *thePrec* and *theMaxTol* above.
 7. Merge and remove small edges:
+
 ~~~~{.cpp}
   aFixWire->DropSmallEdgesMode() = true;
   aFixWire->FixSmallEdges();
 ~~~~
 **Note:** Small edges are not removed with the default mode, but in many cases removing small edges is very useful for fixing a shape.
 8. Fix gaps for 2D and 3D curves
+
 ~~~~{.cpp}
   aFixWire->FixWireGaps();
 ~~~~
 9. Get the result
+
 ~~~~{.cpp}
   TopoDS_Shape aResult = aFixWire->Shape();
 ~~~~
@@ -250,11 +260,13 @@ The following sequence of actions should be applied to perform fixes:
 6. Get the result in two ways:
 	- with help of a special method *Shape(), Face(), Wire(), Edge()*.
 	- from the rebuilding tool by method *Apply()* (for access to rebuilding tool use method *Context()*):
+
 ~~~~{.cpp}
 	TopoDS_Shape aResultShape = aFixTool->Context()->Apply (theInitialShape);
 ~~~~
 
 Modification history for the shape and its sub-shapes can be obtained from the tool for shape re-building (*ShapeBuild_ReShape*).
+
 ~~~~{.cpp}
     TopoDS_Shape aModifSubshape = aFixTool->Context()->Apply (theInitSubShape);
 ~~~~
@@ -268,6 +280,7 @@ The name of the flag corresponds to the fixing procedure that is controlled. For
 To set a flag to the desired value, get a tool containing this flag and set the flag to the required value.
 
 For example, it is possible to forbid performing fixes to remove small edges - *FixSmall*:
+
 ~~~~{.cpp}
 Handle(ShapeFix_Shape) aFixShape = new ShapeFix_Shape (theShape);
 aFixShape->FixWireTool()->FixSmallMode() = 0;
@@ -283,6 +296,7 @@ Class *ShapeFix_Shape* allows using repairing tools for all sub-shapes of a shap
 It provides access to all repairing tools for fixing sub-shapes of the specified shape and to all control flags from these tools.
 
 For example, it is possible to force the removal of invalid 2D curves from a face:
+
 ~~~~{.cpp}
 TopoDS_Face theFace = ...; // face with invalid 2D curves.
 // creation of tool and its initialization by shape
@@ -486,6 +500,7 @@ This mode is off by default. Independently of the additional mode described abov
 #### Example: A custom set of fixes
 
 Let us create a custom set of fixes as an example:
+
 ~~~~{.cpp}
 TopoDS_Face theFace = ...;
 TopoDS_Wire theWire = ...;
@@ -647,6 +662,7 @@ Class ShapeFix_FixSmallFaceThis tool is intended for dropping small faces from t
 * Strip face: if the size of the face in one dimension is less then the given precision.
 
 The sequence of actions for performing the fix is the same as for the fixes described above:
+
 ~~~~{.cpp}
 // creation of a tool
 Handle(ShapeFix_FixSmallFace) aFixSmallFace = new ShapeFix_FixSmallFace (theShape);
@@ -926,12 +942,14 @@ This class works on two distinct types of shapes when analyzing their free bound
   This analysis can be applied to a compound of faces.
   The analyzer of the sewing algorithm is used to forecast what free bounds would be obtained after the sewing of these faces is performed.
   The following method should be used for this analysis:
+
 ~~~~{.cpp}
   ShapeAnalysis_FreeBounds aCheckFreeBnd (theShape, theToler);
 ~~~~
 * Analysis of already existing free bounds.
   Actual free bounds (edges shared by the only face in the shell) are output in this case.
   *ShapeAnalysis_Shell* is used for that.
+
 ~~~~{.cpp}
   ShapeAnalysis_FreeBounds aCheckFreeBnd (theShape);
 ~~~~
@@ -940,12 +958,14 @@ When connecting edges into wires this algorithm tries to build wires of maximum 
 Two options are provided for the user to extract closed sub-contours out of closed and/or open contours.
 Free bounds are returned as two compounds, one for closed and one for open wires.
 To obtain a result it is necessary to use methods:
+
 ~~~~{.cpp}
 TopoDS_Compound aClosedWires = aCheckFreeBnd.GetClosedWires();
 TopoDS_Compound anOpenWires  = aCheckFreeBnd.GetOpenWires();
 ~~~~
 
 This class also provides some static methods for advanced use: connecting edges/wires to wires, extracting closed sub-wires from wires, distributing wires into compounds for closed and open wires.
+
 ~~~~{.cpp}
 TopoDS_Shape theShape = ...;
 // tolerance for sewing
@@ -1069,6 +1089,7 @@ The usual way to use these tools exception for the tool of converting a C0 BSpli
   * the history of modification of the initial shape and its sub-shapes is output (this step is optional).
 
 Let us, for example, split all surfaces and all 3D and 2D curves having a continuity of less the C2:
+
 ~~~~{.cpp}
 // create a tool and initializes it by shape
 ShapeUpgrade_ShapeDivideContinuity aShDivCont (theInitShape);
@@ -1225,6 +1246,7 @@ To create new tools for geometry splitting it is enough to inherit a new tool fr
 according to the specified criterion in them (method *Compute*).
 
 Header file for the tool for surface splitting by continuity:
+
 ~~~~{.cpp}
 class ShapeUpgrade_SplitSurfaceContinuity : public ShapeUpgrade_SplitSurface
 {
@@ -1308,6 +1330,7 @@ This tool provides access to various flags for conversion of different types of 
 	* *GetBSplineMode*.
 
 Let us attempt to produce a conversion of planes to Bezier surfaces.
+
 ~~~~{.cpp}
 // creation and initialization of a tool
 ShapeUpgrade_ShapeConvertToBezier aConvToBez (theShape);
@@ -1432,6 +1455,7 @@ It uses the tool *ShapeCustom_TrsfModification*.
 If the approximation result cannot be achieved with the specified continuity, the latter can be reduced.
 
 The method with all parameters looks as follows:
+
 ~~~~{.cpp}
 ShapeCustom::BsplineRestriction()
   TopoDS_Shape ShapeCustom::BSplineRestriction (const TopoDS_Shape& theShape,
@@ -1500,6 +1524,7 @@ If, in addition to the resulting shape, you want to get the history of modificat
 3. To get the history and to keep the assembly structure use the method *ShapeCustom::ApplyModifier*.
 
 The general calling syntax for scaling is
+
 ~~~~{.cpp}
 TopoDS_Shape aScaledShape = ShapeCustom::ScaleShape (theShape, theScale);
 ~~~~
@@ -1660,6 +1685,7 @@ The common methods of this tool are as follows:
     The same goes for the faces.
 
 The example of the usage is given below:
+
 ~~~~{.cpp}
  // 'theSh' is the initial shape
  // UnifyFaces mode on, UnifyEdges mode on, ConcatBSplines mode on
@@ -1766,6 +1792,7 @@ Operations of circular permutation and reversing (both orientations of all edges
 This class also provides a method to check if the edge in the wire is a seam (if the wire lies on a face).
 
 Let us remove edges from the wire and define whether it is seam edge:
+
 ~~~~{.cpp}
 TopoDS_Wire theInitWire = ...;
 Handle(ShapeExtend_Wire) anExtendWire = new ShapeExtend_Wire (theInitWire);
@@ -1888,21 +1915,25 @@ TopoDS_Shape aResult = XSAlgo::AlgoContainer()->ProcessShape (theShape, thePrec,
 Let us create a custom sequence of operations:
 
 1. Create a resource file with the name *ResourceFile*, which includes the following string:
+
 ~~~~{.cpp}
   NameSequence.exec.op: MyOper
 ~~~~
   where *MyOper* is the name of operation.
 2. Input a custom parameter for this operation in the resource file, for example:
+
 ~~~~{.cpp}
   NameSequence.MyOper.Tolerance: 0.01
 ~~~~
   where *Tolerance* is the name of the parameter and 0.01 is its value.
 3. Add the following string into *void ShapeProcess_OperLibrary::Init()*:
+
 ~~~~{.cpp}
   ShapeProcess::RegisterOperator (MyOper, new ShapeProcess_UOperator (myFunction));
 ~~~~
   where *myFunction* is a function which implements the operation.
 4. Create this function in *ShapeProcess_OperLibrary* as follows:
+
 ~~~~{.cpp}
 static bool myFunction (const Handle(ShapeProcess_Context)& theContext)
 {
@@ -1914,6 +1945,7 @@ static bool myFunction (const Handle(ShapeProcess_Context)& theContext)
   aCtx->GetReal (Tolerance, aToler);
 ~~~~
 5. Make the necessary operations with *aShape* using the received value of parameter *Tolerance* from the resource file.
+
 ~~~~{.cpp}
   return true;
 }
@@ -1922,6 +1954,7 @@ static bool myFunction (const Handle(ShapeProcess_Context)& theContext)
 7. Perform the required sequence using the specified name of operations and values of parameters in the resource file.
 
 For example: input of the following string:
+
 ~~~~{.cpp}
 NameSequence.exec.op: MyOper1,MyOper3
 ~~~~
@@ -2204,6 +2237,7 @@ Your message string goes here
 ### Loading the message file
 
 A custom file can be loaded into memory using the method *Message_MsgFile::LoadFile*, taking as an argument the path to your file as in the example below:
+
 ~~~~{.cpp}
 Standard_CString aMsgFilePath = "(path)/sample.file";
 Message_MsgFile::LoadFile (aMsgFilePath);

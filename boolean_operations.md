@@ -1196,6 +1196,7 @@ It is based on the General Fuse  algorithm, thus all options of the General Fuse
 <h4><a id="specification__boolean_8_3_1">API</a></h4>
 
 On the low level the Splitter algorithm is implemented in class *BOPAlgo_Splitter*. The usage of this algorithm looks as follows:
+
 ~~~~{.cpp}
 BOPAlgo_Splitter aSplitter;
 // Setting arguments and tools
@@ -1220,6 +1221,7 @@ const TopoDS_Shape& aResult = aSplitter.Shape(); // result of the operation
 <h4><a id="specification__boolean_8_3_2">DRAW</a></h4>
 
 The command *bsplit* implements the Splitter algorithm in DRAW. Similarly to the *bbuild* command for the General Fuse algorithm, the *bsplit* command should be used after the Pave Filler is filled.
+
 ~~~~{.cpp}
 # s1 s2 s3 - objects
 # t1 t2 t3 - tools
@@ -2179,6 +2181,7 @@ This option is useful e.g. for building a solid from the faces of one shell or f
 
 #### C++ Level
 The usage of the algorithm on the API level:
+
 ~~~~{.cpp}
 BOPAlgo_MakerVolume aMV;
 // Set the arguments

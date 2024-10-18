@@ -45,20 +45,24 @@ The session is a global or static DE_Wrapper object that stores registered DE co
 Working with a DE session requires a DE_Wrapper object to be loaded or created first.
 
 Getting the global DE_Wrapping object:
+
 ~~~~{.cpp}
 Handle(DE_Wrapper) aSession = DE_Wrapper::GlobalWrapper();
 ~~~~
 Creating a local DE_Wrapper:
+
 ~~~~{.cpp}
 Handle(DE_Wrapper) aSession = new DE_Wrapper();
 ~~~~
 It is recommended to create a local one-time copy to work with the session, if no global changes are intended.
+
 ~~~~{.cpp}
 Handle(DE_Wrapper) aOneTimeSession = aSession->Copy();
 ~~~~
 <h3><a id="occt_de_wrapper_3_2">Configuration resource</a></h3>
 
 Configuration resource is an external file or string of the following format:
+
 ~~~~{.cpp}
 global.priority.STEP :   OCC DTK
 global.general.length.unit :     1
@@ -92,6 +96,7 @@ There are two options for loading a resource: recursive and global parameters on
 <h4><a id="occt_de_wrapper_3_2_3">Loading configuration resources. Code sample</a></h4>
 
 Configuring using a resource string:
+
 ~~~~{.cpp}
   Handle(DE_Wrapper) aSession = DE_Wrapper::GlobalWrapper();
   TCollection_AsciiString aString =
@@ -105,6 +110,7 @@ Configuring using a resource string:
   }
 ~~~~
 Configuring using a resource file:
+
 ~~~~{.cpp}
   Handle(DE_Wrapper) aSession = DE_Wrapper::GlobalWrapper();
   TCollection_AsciiString aPathToFile = "";
@@ -117,6 +123,7 @@ Configuring using a resource file:
 <h4><a id="occt_de_wrapper_3_2_4">Loading configuration resources. DRAW sample</a></h4>
 
 Configuring using a resource string:
+
 ~~~~{.cpp}
 set conf "
 global.priority.STEP :   OCC
@@ -129,6 +136,7 @@ LoadConfiguration ${conf} -recursive on
 ~~~~
 
 Configuring using a resource file:
+
 ~~~~{.cpp}
 set pathToFile ""
 LoadConfiguration ${pathToFile} -recursive on
@@ -146,6 +154,7 @@ It is possible to filter what vendors or providers to save by providing the corr
 <h4><a id="occt_de_wrapper_3_2_6">Saving configuration resources. Code sample</a></h4>
 
 Dump to resource string. If the vendors list is empty, saves all vendors. If the providers list is empty, saves all providers of valid vendors.
+
 ~~~~{.cpp}
   Handle(DE_Wrapper) aSession = DE_Wrapper::GlobalWrapper();
   TColStd_ListOfAsciiString aFormats;
@@ -156,6 +165,7 @@ Dump to resource string. If the vendors list is empty, saves all vendors. If the
   TCollection_AsciiString aConf = aSession->aConf->Save(aIsRecursive, aFormats, aVendors);
 ~~~~
 Configure using a resource file. If the vendors list is empty, saves all vendors. If the providers list is empty, saves all providers of valid vendors.
+
 ~~~~{.cpp}
   Handle(DE_Wrapper) aSession = DE_Wrapper::GlobalWrapper();
   TCollection_AsciiString aPathToFile = "";
@@ -172,6 +182,7 @@ Configure using a resource file. If the vendors list is empty, saves all vendors
 <h4><a id="occt_de_wrapper_3_2_7">Saving configuration resources. DRAW sample</a></h4>
 
 Dump configuration to string. If no list of vendors is passed or it is empty, all vendors are saved. If no providers list is passed or it is empty, all providers of valid vendors are saved.
+
 ~~~~{.cpp}
 set vendors "OCC"
 set format "STEP"
@@ -179,6 +190,7 @@ set dump_conf [DumpConfiguration -recursive on -format ${format} -vendor ${vendo
 ~~~~
 
 Dump configuration to file. If no vendors list are set as an argument or it is empty, saves all vendors. If no providers list as argument or it is empty, saves all providers of valid vendors:
+
 ~~~~{.cpp}
 set vendors "OCC"
 set format "STEP"
@@ -195,6 +207,7 @@ All registered providers are set to the map with information about its vendor an
 <h4><a id="occt_de_wrapper_3_3_1">Registering providers. Code sample</a></h4>
 
 It is nesessary to register only one ConfigurationNode for all needed formats.
+
 ~~~~{.cpp}
 Handle(DE_Wrapper) aSession = DE_Wrapper::GlobalWrapper();
 Handle(DE_ConfigurationNode) aNode = new STEPCAFControl_ConfigurationNode();
@@ -203,6 +216,7 @@ aSession->Bind(aNode);
 <h4><a id="occt_de_wrapper_3_3_2">Registering providers. DRAW Sample</a></h4>
 
 Use DRAW with all providers registered by the following command:
+
 ~~~~{.cpp}
 pload XDE
 ~~~~
@@ -257,6 +271,7 @@ If the high priority vendor's provider is not supported, a transfer operation is
 <h4><a id="occt_de_wrapper_3_4_2">Priority of Vendors. DRAW Sample</a></h4>
 
 It is recommended to disable recursion and update only global parameters.
+
 ~~~~{.cpp}
 set conf "
 global.priority.STEP :   OCC DTK
@@ -273,6 +288,7 @@ The format of input/output file is automatically determined by its extension or 
 <h3><a id="occt_de_wrapper_4_1">Transfer of CAD files. Code samples</a></h3>
 
 Reading STEP file to Shape.
+
 ~~~~{.cpp}
   Handle(DE_Wrapper) aSession = DE_Wrapper::GlobalWrapper();
   TCollection_AsciiString aPathToFile = "example.stp";
@@ -284,6 +300,7 @@ Reading STEP file to Shape.
 ~~~~
 
 Writing Shape to STEP file.
+
 ~~~~{.cpp}
   Handle(DE_Wrapper) aSession = DE_Wrapper::GlobalWrapper();
   TCollection_AsciiString aPathToFile = "example.stp";
@@ -295,6 +312,7 @@ Writing Shape to STEP file.
 ~~~~
 
 Reading STEP file into XCAF document.
+
 ~~~~{.cpp}
   Handle(DE_Wrapper) aSession = DE_Wrapper::GlobalWrapper();
   TCollection_AsciiString aPathToFile = "example.stp";
@@ -306,6 +324,7 @@ Reading STEP file into XCAF document.
 ~~~~
 
 Writing XCAF document into STEP.
+
 ~~~~{.cpp}
   Handle(DE_Wrapper) aSession = DE_Wrapper::GlobalWrapper();
   TCollection_AsciiString aPathToFile = "example.stp";
@@ -319,24 +338,28 @@ Writing XCAF document into STEP.
 <h3><a id="occt_de_wrapper_4_2">Transfer of CAD files. DRAW samples</a></h3>
 
 Reading a STEP file into a Shape.
+
 ~~~~{.cpp}
 set fileName "sample.stp"
 readfile shape ${fileName}
 ~~~~
 
 Writing a Shape into STEP.
+
 ~~~~{.cpp}
 set fileName "sample.stp"
 writefile shape ${fileName}
 ~~~~
 
 Reading STEP into XCAF document.
+
 ~~~~{.cpp}
 set fileName "sample.stp"
 ReadFile D ${fileName}
 ~~~~
 
 Writing XCAF document into STEP.
+
 ~~~~{.cpp}
 set fileName "sample.stp"
 WriteFile D ${fileName}
@@ -370,6 +393,7 @@ It is possible to change the configuration of only one transfer operation. To av
 <h4><a id="occt_de_wrapper_4_4_1">Temporary configuration via transfer. Code sample</a></h4>
 
 Code sample to configure via transfer.
+
 ~~~~{.cpp}
   Handle(DE_Wrapper) aSession = DE_Wrapper::GlobalWrapper()->Copy();
   TCollection_AsciiString aString =
@@ -391,12 +415,14 @@ Code sample to configure via transfer.
 <h4><a id="occt_de_wrapper_4_4_2">Temporary configuration via transfer. DRAW sample</a></h4>
 
 Code sample to configure via transfer within DRAW command.
+
 ~~~~{.cpp}
 set fileName "sample.stp"
 readfile S5 $filename -conf "global.general.length.unit : 1000 "
 ~~~~
 
 Code sample to configure via transfer as variable.
+
 ~~~~{.cpp}
 set fileName "sample.stp"
 set conf "

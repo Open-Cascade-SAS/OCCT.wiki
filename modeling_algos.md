@@ -36,11 +36,13 @@ The algorithm returns a  point in the case of an intersection and a segment in t
 <h4><a id="occt_modalg_2_2_1">Intersection of two curves</a></h4>
 
 *Geom2dAPI_InterCurveCurve* class may be instantiated for intersection of curves *C1* and *C2*.
+
 ~~~~{.cpp}
 Geom2dAPI_InterCurveCurve Intersector(C1,C2,tolerance); 
 ~~~~
 
 or for self-intersection of curve *C3*.
+
 ~~~~{.cpp}
 Geom2dAPI_InterCurveCurve Intersector(C3,tolerance); 
 ~~~~
@@ -50,17 +52,20 @@ Standard_Integer N = Intersector.NbPoints();
 ~~~~
 Calls the number of intersection points
 
-To select the desired intersection point, pass an integer index value in argument. 
+To select the desired intersection point, pass an integer index value in argument.
+
 ~~~~{.cpp}
 gp_Pnt2d P = Intersector.Point(Index); 
 ~~~~
 
 To call the number of intersection segments, use
+
 ~~~~{.cpp}
 Standard_Integer M = Intersector.NbSegments(); 
 ~~~~
 
-To select the desired intersection segment pass integer index values in argument. 
+To select the desired intersection segment pass integer index values in argument.
+
 ~~~~{.cpp}
 Handle(Geom2d_Curve) Seg1, Seg2; 
 Intersector.Segment(Index,Seg1,Seg2); 
@@ -69,7 +74,7 @@ Intersector.Segment(Index,Seg1);
 // if self-intersection of a curve 
 ~~~~
 
-If you need access to a wider range of functionalities the following method will return the algorithmic  object for the calculation of intersections: 
+If you need access to a wider range of functionalities the following method will return the algorithmic  object for the calculation of intersections:
 
 ~~~~{.cpp}
 Geom2dInt_GInter& TheIntersector = Intersector.Intersector(); 
@@ -79,16 +84,17 @@ Geom2dInt_GInter& TheIntersector = Intersector.Intersector();
 
 The *GeomAPI_IntCS* class  is used to compute the intersection points between a curve and a surface. 
 
-This class is  instantiated as follows: 
+This class is  instantiated as follows:
+
 ~~~~{.cpp}
 GeomAPI_IntCS Intersector(C, S); 
 ~~~~
 
 To call the number of intersection points, use:
+
 ~~~~{.cpp}
 Standard_Integer nb = Intersector.NbPoints(); 
 ~~~~
-
 
 ~~~~{.cpp}
 gp_Pnt& P = Intersector.Point(Index); 
@@ -99,11 +105,12 @@ Where *Index* is an  integer between 1 and *nb*, calls the intersection points.
 <h4><a id="occt_modalg_2_2_3">Intersection of two Surfaces</a></h4>
 The *GeomAPI_IntSS* class  is used to compute the intersection of two surfaces from *Geom_Surface* with  respect to a given tolerance. 
 
-This class is  instantiated as follows: 
+This class is  instantiated as follows:
+
 ~~~~{.cpp}
 GeomAPI_IntSS Intersector(S1, S2, Tolerance); 
 ~~~~
-Once the *GeomAPI_IntSS* object has been created, it can be interpreted. 
+Once the *GeomAPI_IntSS* object has been created, it can be interpreted.
 
 ~~~~{.cpp}
 Standard_Integer nb = Intersector. NbLines(); 
@@ -131,7 +138,8 @@ The validity of the function built is never checked: the Law package does not kn
 
 <h4><a id="occt_modalg_2_3_1">Geom2dAPI_Interpolate</a></h4>
 This class is used to  interpolate a BSplineCurve passing through an array of points. If tangency is  not requested at the point of interpolation, continuity will be *C2*. If  tangency is requested at the point, continuity will be *C1*. If  Periodicity is requested, the curve will be closed and the junction will be the  first point given. The curve will then have a continuity of *C1* only. 
-This class may be  instantiated as follows: 
+This class may be  instantiated as follows:
+
 ~~~~{.cpp}
 Geom2dAPI_Interpolate 
 (const  Handle_TColgp_HArray1OfPnt2d& Points, 
@@ -143,12 +151,13 @@ Geom2dAPI_Interpolate Interp(Points, Standard_False,
 ~~~~
 
 
-It is possible to call the BSpline curve from the object defined  above it. 
+It is possible to call the BSpline curve from the object defined  above it.
+
 ~~~~{.cpp}
 Handle(Geom2d_BSplineCurve) C = Interp.Curve(); 
 ~~~~
 
-Note that the *Handle(Geom2d_BSplineCurve)* operator has been redefined by the method *Curve()*. Consequently, it is  unnecessary to pass via the construction of an intermediate object of the *Geom2dAPI_Interpolate* type and the following syntax is correct. 
+Note that the *Handle(Geom2d_BSplineCurve)* operator has been redefined by the method *Curve()*. Consequently, it is  unnecessary to pass via the construction of an intermediate object of the *Geom2dAPI_Interpolate* type and the following syntax is correct.
 
 ~~~~{.cpp}
 Handle(Geom2d_BSplineCurve) C = 
@@ -159,7 +168,8 @@ Geom2dAPI_Interpolate(Points,
 
 <h4><a id="occt_modalg_2_3_2">GeomAPI_Interpolate</a></h4>
 
-This class may be  instantiated as follows: 
+This class may be  instantiated as follows:
+
 ~~~~{.cpp}
 GeomAPI_Interpolate 
 (const  Handle_TColgp_HArray1OfPnt& Points, 
@@ -170,7 +180,8 @@ GeomAPI_Interpolate Interp(Points, Standard_False,
                                     Precision::Confusion()); 
 ~~~~
 
-It is possible to call the BSpline curve from the object defined  above it. 
+It is possible to call the BSpline curve from the object defined  above it.
+
 ~~~~{.cpp}
 Handle(Geom_BSplineCurve) C = Interp.Curve(); 
 ~~~~
@@ -181,7 +192,8 @@ Handle(Geom_BSplineCurve) C =
 						Standard_False,
 						1.0e-7); 
 
-Boundary conditions may  be imposed with the method Load. 
+Boundary conditions may  be imposed with the method Load.
+
 ~~~~{.cpp}
 GeomAPI_Interpolate AnInterpolator 
 (Points, Standard_False, 1.0e-5); 
@@ -231,6 +243,7 @@ line by geometric constraints. Four qualifiers are used:
   * **Unqualified** -- the relative position is not qualified, i.e. all solutions apply.
     
 It is possible to create expressions using the qualifiers,  for example:
+
 ~~~~{.cpp}
 GccAna_Circ2d2TanRad 
 	Solver(GccEnt::Outside(C1), 
@@ -322,6 +335,7 @@ Tangent and Including C1.
 Tangent and Exterior to C2. 
 
 Syntax:
+
 ~~~~{.cpp}
 GccAna_Lin2d2Tan 
 	Solver(GccEnt::Enclosing(C1), 
@@ -337,6 +351,7 @@ Tangent and Exterior to  C1.
 Tangent and Including  C2. 
 
 Syntax:
+
 ~~~~{.cpp}
 GccAna_Lin2d2Tan 
 	Solver(GccEnt::Outside(C1), 
@@ -353,6 +368,7 @@ Tangent and Undefined  with respect to C1.
 Tangent and Undefined  with respect to C2. 
 
 Syntax:
+
 ~~~~{.cpp}
 GccAna_Lin2d2Tan 
 	Solver(GccEnt::Unqualified(C1), 
@@ -371,6 +387,7 @@ Tangent and Exterior to  C1.
 Tangent and Exterior to  C2. 
 
 Syntax:
+
 ~~~~{.cpp}
 GccAna_Circ2d2TanRad 
 	Solver(GccEnt::Outside(C1), 
@@ -386,6 +403,7 @@ Tangent and Exterior to  C1.
 Tangent and Included by  C2. 
 
 Syntax:
+
 ~~~~{.cpp}
 GccAna_Circ2d2TanRad 
 	Solver(GccEnt::Outside(C1), 
@@ -400,6 +418,7 @@ Tangent and Exterior to  C1.
 Tangent and Including  C2. 
 
 Syntax:
+
 ~~~~{.cpp}
 GccAna_Circ2d2TanRad 
 	Solver(GccEnt::Outside(C1), 
@@ -414,6 +433,7 @@ Tangent and Enclosing  C1.
 Tangent and Enclosing  C2. 
 
 Syntax:
+
 ~~~~{.cpp}
 GccAna_Circ2d2TanRad 
 	Solver(GccEnt::Enclosing(C1), 
@@ -422,7 +442,7 @@ GccAna_Circ2d2TanRad
 
 **Example 2 Case 5**
 
-The following syntax  will give all the circles of radius *Rad*, which are tangent to *C1* and *C2* without discrimination of relative position: 
+The following syntax  will give all the circles of radius *Rad*, which are tangent to *C1* and *C2* without discrimination of relative position:
 
 ~~~~{.cpp}
 GccAna_Circ2d2TanRad  Solver(GccEnt::Unqualified(C1), 
@@ -513,7 +533,7 @@ Constraint orders of 0, 1 and 2 can be used. The algorithm minimizes tension, sa
 
 The function *Curve* returns  the result as a 2D BSpline curve. 
 
-If you want to give a  specific length to a batten curve, use: 
+If you want to give a  specific length to a batten curve, use:
 
 ~~~~{.cpp}
 b.SetSlidingFactor(L / b.SlidingOfReference()) 
@@ -615,7 +635,7 @@ The class *MakeApprox* allows converting a *GeomPlate* surface into a *Geom_BSpl
 
 <img src="images/modeling_algos_image060.png" alt="Surface generated from four curves and a point" width="360">
 
-Let us create a Plate surface  and approximate it from a polyline as a curve constraint and a point constraint 
+Let us create a Plate surface  and approximate it from a polyline as a curve constraint and a point constraint
 
 ~~~~{.cpp}
 Standard_Integer NbCurFront=4, 
@@ -686,7 +706,7 @@ Projections provide for computing the following:
 
 The  curve does not have to be a *Geom2d_TrimmedCurve*. The algorithm will function with any class inheriting *Geom2d_Curve*. 
 
-The class *Geom2dAPI_ProjectPointOnCurve* may be instantiated as in the following example: 
+The class *Geom2dAPI_ProjectPointOnCurve* may be instantiated as in the following example:
 
 ~~~~{.cpp}
 gp_Pnt2d P; 
@@ -695,7 +715,8 @@ Handle(Geom2d_BezierCurve) C =
 Geom2dAPI_ProjectPointOnCurve Projector (P, C); 
 ~~~~
 
-To restrict the search  for normals to a given domain <i>[U1,U2]</i>, use the following constructor: 
+To restrict the search  for normals to a given domain <i>[U1,U2]</i>, use the following constructor:
+
 ~~~~{.cpp}
 Geom2dAPI_ProjectPointOnCurve Projector (P, C, U1, U2); 
 ~~~~
@@ -709,20 +730,21 @@ Standard_Integer NumSolutions = Projector.NbPoints();
 
 #### Calling the location of a solution point
 
-The solutions are  indexed in a range from *1* to *Projector.NbPoints()*. The point,  which corresponds to a given *Index* may be found: 
+The solutions are  indexed in a range from *1* to *Projector.NbPoints()*. The point,  which corresponds to a given *Index* may be found:
+
 ~~~~{.cpp}
 gp_Pnt2d Pn = Projector.Point(Index); 
 ~~~~
 
 #### Calling the parameter of a solution point
 
-For a given point  corresponding to a given *Index*: 
+For a given point  corresponding to a given *Index*:
 
 ~~~~{.cpp}
 Standard_Real U = Projector.Parameter(Index); 
 ~~~~
 
-This can also be  programmed as: 
+This can also be  programmed as:
 
 ~~~~{.cpp}
 Standard_Real U; 
@@ -731,7 +753,7 @@ Projector.Parameter(Index,U);
 
 #### Calling the distance between the start and end points
 
-We can find the distance  between the initial point and a point, which corresponds to the given *Index*: 
+We can find the distance  between the initial point and a point, which corresponds to the given *Index*:
 
 ~~~~{.cpp}
 Standard_Real D = Projector.Distance(Index); 
@@ -740,7 +762,8 @@ Standard_Real D = Projector.Distance(Index);
 #### Calling the nearest solution point
 
 
-This class offers a  method to return the closest solution point to the starting point. This  solution is accessed as follows: 
+This class offers a  method to return the closest solution point to the starting point. This  solution is accessed as follows:
+
 ~~~~{.cpp}
 gp_Pnt2d P1 = Projector.NearestPoint(); 
 ~~~~
@@ -761,31 +784,33 @@ Standard_Real D = Projector.LowerDistance();
 
 Some operators have been  redefined to find the closest solution. 
 
-*Standard_Real()* returns  the minimum distance from the point to the curve. 
+*Standard_Real()* returns  the minimum distance from the point to the curve.
 
 ~~~~{.cpp}
 Standard_Real D = Geom2dAPI_ProjectPointOnCurve (P,C); 
 ~~~~
 
-*Standard_Integer()* returns the number of solutions. 
+*Standard_Integer()* returns the number of solutions.
 
 ~~~~{.cpp}
 Standard_Integer N = 
 Geom2dAPI_ProjectPointOnCurve (P,C); 
 ~~~~
 
-*gp_Pnt2d()* returns the  nearest solution point. 
+*gp_Pnt2d()* returns the  nearest solution point.
 
 ~~~~{.cpp}
 gp_Pnt2d P1 = Geom2dAPI_ProjectPointOnCurve (P,C); 
 ~~~~
 
-Using these operators  makes coding easier when you only need the nearest point. Thus: 
+Using these operators  makes coding easier when you only need the nearest point. Thus:
+
 ~~~~{.cpp}
 Geom2dAPI_ProjectPointOnCurve Projector (P, C); 
 gp_Pnt2d P1 = Projector.NearestPoint(); 
 ~~~~
-can be written more  concisely as: 
+can be written more  concisely as:
+
 ~~~~{.cpp}
 gp_Pnt2d P1 = Geom2dAPI_ProjectPointOnCurve (P,C); 
 ~~~~
@@ -794,7 +819,7 @@ However, note that in  this second case no intermediate *Geom2dAPI_ProjectPointO
 
 #### Access to lower-level functionalities
 
-If you want to use the  wider range of functionalities available from the *Extrema* package, a call to  the *Extrema()* method will return the algorithmic object for calculating  extrema. For example: 
+If you want to use the  wider range of functionalities available from the *Extrema* package, a call to  the *Extrema()* method will return the algorithmic object for calculating  extrema. For example:
 
 ~~~~{.cpp}
 Extrema_ExtPC2d& TheExtrema = Projector.Extrema(); 
@@ -802,7 +827,7 @@ Extrema_ExtPC2d& TheExtrema = Projector.Extrema();
 
 <h4><a id="occt_modalg_2_6_2">Projection of a 3D Point on a Curve</a></h4>
 
-The class *GeomAPI_ProjectPointOnCurve* is  instantiated as in the following example: 
+The class *GeomAPI_ProjectPointOnCurve* is  instantiated as in the following example:
 
 ~~~~{.cpp}
 gp_Pnt P; 
@@ -811,7 +836,7 @@ Handle(Geom_BezierCurve) C =
 GeomAPI_ProjectPointOnCurve Projector (P, C); 
 ~~~~
 
-If you wish to restrict  the search for normals to the given domain [U1,U2], use the following  constructor: 
+If you wish to restrict  the search for normals to the given domain [U1,U2], use the following  constructor:
 
 ~~~~{.cpp}
 GeomAPI_ProjectPointOnCurve Projector (P, C, U1, U2); 
@@ -826,20 +851,22 @@ Standard_Integer NumSolutions = Projector.NbPoints();
 
 #### Calling the location of a solution point
 
-The solutions are  indexed in a range from 1 to *Projector.NbPoints()*. The point, which corresponds  to a given index, may be found: 
+The solutions are  indexed in a range from 1 to *Projector.NbPoints()*. The point, which corresponds  to a given index, may be found:
+
 ~~~~{.cpp}
 gp_Pnt Pn = Projector.Point(Index); 
 ~~~~
 
 #### Calling the parameter of a solution point
 
-For a given point  corresponding to a given index: 
+For a given point  corresponding to a given index:
 
 ~~~~{.cpp}
 Standard_Real U = Projector.Parameter(Index); 
 ~~~~
 
-This can also be  programmed as: 
+This can also be  programmed as:
+
 ~~~~{.cpp}
 Standard_Real U; 
 Projector.Parameter(Index,U); 
@@ -847,14 +874,16 @@ Projector.Parameter(Index,U);
 
 #### Calling the distance between the start and end point
 
-The distance between the  initial point and a point, which corresponds to a given index, may be found: 
+The distance between the  initial point and a point, which corresponds to a given index, may be found:
+
 ~~~~{.cpp}
 Standard_Real D = Projector.Distance(Index); 
 ~~~~
 
 #### Calling the nearest solution point
 
-This class offers a  method to return the closest solution point to the starting point. This  solution is accessed as follows: 
+This class offers a  method to return the closest solution point to the starting point. This  solution is accessed as follows:
+
 ~~~~{.cpp}
 gp_Pnt P1 = Projector.NearestPoint(); 
 ~~~~
@@ -875,30 +904,32 @@ Standard_Real D =  Projector.LowerDistance();
 
 Some operators have been  redefined to find the nearest solution. 
 
-*Standard_Real()* returns  the minimum distance from the point to the curve. 
+*Standard_Real()* returns  the minimum distance from the point to the curve.
 
 ~~~~{.cpp}
 Standard_Real D = GeomAPI_ProjectPointOnCurve (P,C); 
 ~~~~
 
-*Standard_Integer()* returns  the number of solutions. 
+*Standard_Integer()* returns  the number of solutions.
+
 ~~~~{.cpp}
 Standard_Integer N =  GeomAPI_ProjectPointOnCurve (P,C); 
 ~~~~
 
-*gp_Pnt2d()* returns the  nearest solution point. 
+*gp_Pnt2d()* returns the  nearest solution point.
 
 ~~~~{.cpp}
 gp_Pnt P1 = GeomAPI_ProjectPointOnCurve (P,C); 
 ~~~~
-Using these operators  makes coding easier when you only need the nearest point. In this way, 
+Using these operators  makes coding easier when you only need the nearest point. In this way,
 
 ~~~~{.cpp}
 GeomAPI_ProjectPointOnCurve Projector (P, C); 
 gp_Pnt P1 = Projector.NearestPoint(); 
 ~~~~
 
-can be written more  concisely as: 
+can be written more  concisely as:
+
 ~~~~{.cpp}
 gp_Pnt P1 = GeomAPI_ProjectPointOnCurve (P,C); 
 ~~~~
@@ -906,7 +937,7 @@ In the second case,  however, no intermediate *GeomAPI_ProjectPointOnCurve* obje
 
 #### Access to lower-level functionalities
 
-If you want to use the  wider range of functionalities available from the *Extrema* package, a call to  the *Extrema()* method will return the algorithmic object for calculating the  extrema. For example: 
+If you want to use the  wider range of functionalities available from the *Extrema* package, a call to  the *Extrema()* method will return the algorithmic object for calculating the  extrema. For example:
 
 ~~~~{.cpp}
 Extrema_ExtPC& TheExtrema = Projector.Extrema(); 
@@ -921,7 +952,8 @@ The class *GeomAPI_ProjectPointOnSurf*  allows calculation of all normals  proje
 Note that the  surface does not have to be of *Geom_RectangularTrimmedSurface* type.  
 The algorithm  will function with any class inheriting *Geom_Surface*.
 
-*GeomAPI_ProjectPointOnSurf* is instantiated as in the following  example: 
+*GeomAPI_ProjectPointOnSurf* is instantiated as in the following  example:
+
 ~~~~{.cpp}
 gp_Pnt P; 
 Handle (Geom_Surface) S = new Geom_BezierSurface(args); 
@@ -930,7 +962,8 @@ GeomAPI_ProjectPointOnSurf Proj (P, S);
 
 To restrict the search  for normals within the given rectangular domain [U1, U2, V1, V2], use the  constructor <i>GeomAPI_ProjectPointOnSurf Proj (P, S, U1, U2, V1, V2)</i>
 
-The values of *U1, U2, V1*  and *V2* lie at or within their maximum and minimum limits, i.e.: 
+The values of *U1, U2, V1*  and *V2* lie at or within their maximum and minimum limits, i.e.:
+
 ~~~~{.cpp}
 Umin <=  U1 < U2 <= Umax 
 Vmin <=  V1 < V2 <= Vmax 
@@ -945,7 +978,7 @@ Standard_Integer NumSolutions = Proj.NbPoints();
 
 #### Calling the location of a solution point
 
-The solutions are  indexed in a range from 1 to *Proj.NbPoints()*. The point corresponding to the  given index may be found: 
+The solutions are  indexed in a range from 1 to *Proj.NbPoints()*. The point corresponding to the  given index may be found:
 
 ~~~~{.cpp}
 gp_Pnt Pn = Proj.Point(Index); 
@@ -953,7 +986,7 @@ gp_Pnt Pn = Proj.Point(Index);
 
 #### Calling the parameters of a solution point
 
-For a given point  corresponding to the given index: 
+For a given point  corresponding to the given index:
 
 ~~~~{.cpp}
 Standard_Real U,V; 
@@ -963,14 +996,16 @@ Proj.Parameters(Index, U, V);
 #### Calling the distance between the start and end point
 
 
-The distance between the  initial point and a point corresponding to the given index may be found: 
+The distance between the  initial point and a point corresponding to the given index may be found:
+
 ~~~~{.cpp}
 Standard_Real D = Projector.Distance(Index); 
 ~~~~
 
 #### Calling the nearest solution point
 
-This class offers a  method, which returns the closest solution point to the starting point. This  solution is accessed as follows: 
+This class offers a  method, which returns the closest solution point to the starting point. This  solution is accessed as follows:
+
 ~~~~{.cpp}
 gp_Pnt P1 = Proj.NearestPoint(); 
 ~~~~
@@ -992,32 +1027,32 @@ Standard_Real D = Proj.LowerDistance();
 
 Some operators have been  redefined to help you find the nearest solution. 
 
-*Standard_Real()* returns  the minimum distance from the point to the surface. 
+*Standard_Real()* returns  the minimum distance from the point to the surface.
 
 ~~~~{.cpp}
 Standard_Real D = GeomAPI_ProjectPointOnSurf (P,S); 
 ~~~~
 
-*Standard_Integer()* returns  the number of solutions. 
+*Standard_Integer()* returns  the number of solutions.
 
 ~~~~{.cpp}
 Standard_Integer N = GeomAPI_ProjectPointOnSurf (P,S); 
 ~~~~
 
-*gp_Pnt2d()* returns the  nearest solution point. 
+*gp_Pnt2d()* returns the  nearest solution point.
 
 ~~~~{.cpp}
 gp_Pnt P1 = GeomAPI_ProjectPointOnSurf (P,S); 
 ~~~~
 
-Using these operators  makes coding easier when you only need the nearest point. In this way, 
+Using these operators  makes coding easier when you only need the nearest point. In this way,
 
 ~~~~{.cpp}
 GeomAPI_ProjectPointOnSurface Proj (P, S); 
 gp_Pnt P1 = Proj.NearestPoint(); 
 ~~~~
 
-can be written more concisely as: 
+can be written more concisely as:
 
 ~~~~{.cpp}
 gp_Pnt P1 = GeomAPI_ProjectPointOnSurface (P,S); 
@@ -1027,7 +1062,7 @@ In the second case,  however, no intermediate *GeomAPI_ProjectPointOnSurf* objec
 
 #### Access to lower-level functionalities
 
-If you want to use the  wider range of functionalities available from the *Extrema* package, a call to  the *Extrema()* method will return the algorithmic object for calculating the  extrema as follows: 
+If you want to use the  wider range of functionalities available from the *Extrema* package, a call to  the *Extrema()* method will return the algorithmic object for calculating the  extrema as follows:
 
 ~~~~{.cpp}
 Extrema_ExtPS& TheExtrema = Proj.Extrema(); 
@@ -1040,7 +1075,8 @@ The *To2d* and *To3d* methods are used to;
   * build a 2d curve from a 3d  *Geom_Curve* lying on a *gp_Pln* plane
   * build a 3d curve from a  *Geom2d_Curve* and a *gp_Pln* plane.
 
-These methods are called  as follows: 
+These methods are called  as follows:
+
 ~~~~{.cpp}
 Handle(Geom2d_Curve) C2d = GeomAPI::To2d(C3d, Pln); 
 Handle(Geom_Curve) C3d = GeomAPI::To3d(C2d, Pln); 
@@ -1064,7 +1100,8 @@ There are two root classes for their construction and modification:
 
 <h3><a id="occt_modalg_3_1">Vertex</a></h3>
 
-*BRepBuilderAPI_MakeVertex*  creates a new vertex from a 3D point from gp. 
+*BRepBuilderAPI_MakeVertex*  creates a new vertex from a 3D point from gp.
+
 ~~~~{.cpp}
 gp_Pnt P(0,0,10); 
 TopoDS_Vertex V = BRepBuilderAPI_MakeVertex(P); 
@@ -1076,7 +1113,7 @@ This class always creates a new vertex and has no other methods.
 
 <h4><a id="occt_modalg_3_2_1">Basic edge construction method</a></h4>
 
-Use *BRepBuilderAPI_MakeEdge* to create from a curve and vertices. The basic method constructs an edge from a curve, two vertices, and two parameters. 
+Use *BRepBuilderAPI_MakeEdge* to create from a curve and vertices. The basic method constructs an edge from a curve, two vertices, and two parameters.
 
 ~~~~{.cpp}
 Handle(Geom_Curve) C = ...; // a curve 
@@ -1126,7 +1163,7 @@ There exist supplementary edge construction methods derived from the basic one.
   * The vertices or points can be  omitted if the parameters are given. The points are computed by evaluating the  parameters on the curve.
   * The vertices or points and  the parameters can be omitted. The first and the last parameters of the curve are used.
 
-The five following  methods are thus derived from the basic construction: 
+The five following  methods are thus derived from the basic construction:
 
 ~~~~{.cpp}
 Handle(Geom_Curve) C = ...; // a curve 
@@ -1155,7 +1192,7 @@ Six methods (the five above and the basic method) are also provided for curves f
 *gp_Hypr*    creates a  *Geom_Hyperbola* 
 *gp_Parab*   creates a  *Geom_Parabola* 
 
-There are also two  methods to construct edges from two vertices or two points. These methods  assume that the curve is a line; the vertices or points must have different  locations. 
+There are also two  methods to construct edges from two vertices or two points. These methods  assume that the curve is a line; the vertices or points must have different  locations.
 
 ~~~~{.cpp}
 
@@ -1266,7 +1303,7 @@ Use *BRepBuilderAPI_MakeEdge2d* class to make  edges on a working plane from 2d 
 
 *BRepBuilderAPI_MakePolygon* class is used to build polygonal wires from vertices  or points. Points are automatically changed to vertices as in  *BRepBuilderAPI_MakeEdge*. 
 
-The basic usage of  *BRepBuilderAPI_MakePolygon* is to create a wire by adding vertices or points  using the Add method. At any moment, the current wire can be extracted. The  close method can be used to close the current wire. In the following example, a  closed wire is created from an array of points. 
+The basic usage of  *BRepBuilderAPI_MakePolygon* is to create a wire by adding vertices or points  using the Add method. At any moment, the current wire can be extracted. The  close method can be used to close the current wire. In the following example, a  closed wire is created from an array of points.
 
 ~~~~{.cpp}
 #include <TopoDS_Wire.hxx> 
@@ -1290,11 +1327,13 @@ Short-cuts are provided  for 2, 3, or 4 points or vertices. Those methods have a
 Two examples: 
 
 Example of a closed  triangle from three vertices:
+
 ~~~~{.cpp}
 TopoDS_Wire W =  BRepBuilderAPI_MakePolygon(V1,V2,V3,Standard_True); 
 ~~~~
 
 Example of an open  polygon from four points:
+
 ~~~~{.cpp}
 TopoDS_Wire W = BRepBuilderAPI_MakePolygon(P1,P2,P3,P4); 
 ~~~~
@@ -1309,7 +1348,7 @@ Use *BRepBuilderAPI_MakeFace* class to create a face from a surface and wires. A
 
 <h4><a id="occt_modalg_3_5_1">Basic face construction method</a></h4>
 
-A face can be  constructed from a surface and four parameters to determine a limitation of the  UV space. The parameters are optional, if they are omitted the natural bounds  of the surface are used. Up to four edges and vertices are created with a wire.  No edge is created when the parameter is infinite. 
+A face can be  constructed from a surface and four parameters to determine a limitation of the  UV space. The parameters are optional, if they are omitted the natural bounds  of the surface are used. Up to four edges and vertices are created with a wire.  No edge is created when the parameter is infinite.
 
 ~~~~{.cpp}
 Handle(Geom_Surface) S = ...; // a surface 
@@ -1319,7 +1358,7 @@ TopoDS_Face F =  BRepBuilderAPI_MakeFace(S,umin,umax,vmin,vmax);
 
 <img src="images/modeling_algos_image025.png" alt="Basic Face Construction" width="360">
 
-To make a face from the  natural boundary of a surface, the parameters are not required: 
+To make a face from the  natural boundary of a surface, the parameters are not required:
 
 ~~~~{.cpp}
 Handle(Geom_Surface) S = ...; // a surface 
@@ -1343,7 +1382,7 @@ The two basic  constructions (from a surface and from a surface and parameters) 
 | *gp_Sphere*          |    | *Geom_SphericalSurface* |
 | *gp_Torus*           |    | *Geom_ToroidalSurface* |
 
-Once a face has been  created, a wire can be added using the *Add* method. For example, the following  code creates a cylindrical surface and adds a wire. 
+Once a face has been  created, a wire can be added using the *Add* method. For example, the following  code creates a cylindrical surface and adds a wire.
 
 ~~~~{.cpp}
 gp_Cylinder C = ..; // a cylinder 
@@ -1355,7 +1394,7 @@ TopoDS_Face F = MF;
 
 More than one wire can  be added to a face, provided that they do not cross each other and they define  only one area on the surface. (Note that this is not checked).  
 
-For one wire, a simple  syntax is provided to construct the face from the surface and the wire. The  above lines could be written: 
+For one wire, a simple  syntax is provided to construct the face from the surface and the wire. The  above lines could be written:
 
 ~~~~{.cpp}
 TopoDS_Face F = BRepBuilderAPI_MakeFace(C,W); 
@@ -1385,7 +1424,7 @@ return F;
 } 
 ~~~~
 
-The last use of *MakeFace* is to copy an existing face to  add new wires. For example, the following code adds a new wire to a face: 
+The last use of *MakeFace* is to copy an existing face to  add new wires. For example, the following code adds a new wire to a face:
 
 ~~~~{.cpp}
 TopoDS_Face F = ...; // a face 
@@ -1408,13 +1447,13 @@ The *Error* method returns  an error status, which is a term from the *BRepBuild
 <h3><a id="occt_modalg_3_6">Wire</a></h3>
 The wire is a composite shape built not from a geometry, but by the assembly of edges. *BRepBuilderAPI_MakeWire* class can build a wire from one or more edges or connect new edges to an  existing wire. 
 
-Up to four edges can be used directly, for example: 
+Up to four edges can be used directly, for example:
 
 ~~~~{.cpp}
 TopoDS_Wire W = BRepBuilderAPI_MakeWire(E1,E2,E3,E4); 
 ~~~~
 
-For a higher or unknown  number of edges the Add method must be used; for example, to build a wire from  an array of shapes (to be edges). 
+For a higher or unknown  number of edges the Add method must be used; for example, to build a wire from  an array of shapes (to be edges).
 
 ~~~~{.cpp}
 TopTools_Array1OfShapes theEdges; 
@@ -1425,7 +1464,7 @@ MW.Add(TopoDS::Edge(theEdges(i));
 TopoDS_Wire W = MW; 
 ~~~~
 
-The class can be  constructed with a wire. A wire can also be added. In this case, all the edges  of the wires are added. For example to merge two wires: 
+The class can be  constructed with a wire. A wire can also be added. In this case, all the edges  of the wires are added. For example to merge two wires:
 
 ~~~~{.cpp}
 #include <TopoDS_Wire.hxx> 
@@ -1491,7 +1530,8 @@ The class *BRepPrimAPI_MakeBox* allows building a parallelepiped box. The result
 * From two points, the box  is parallel to the axes and extends on the intervals defined by the coordinates  of the two points. 
 * From a system of axes *gp_Ax2* and three dimensions. Same as the first way but the box is parallel to the given system of axes. 
 
-An error is raised if  the box is flat in any dimension using the default precision. The following  code shows how to create a box: 
+An error is raised if  the box is flat in any dimension using the default precision. The following  code shows how to create a box:
+
 ~~~~{.cpp}
 TopoDS_Solid theBox = BRepPrimAPI_MakeBox(10.,20.,30.); 
 ~~~~
@@ -1529,7 +1569,7 @@ The result of the  OneAxis construction is a Solid, a Shell, or a Face. The face
   * Radius and height, to build a  full cylinder.
   * Radius, height and angle to  build a portion of a cylinder.
 
-The following code  builds the cylindrical face of the figure, which is a quarter of cylinder along  the *Y* axis with the origin at *X,Y,Z* the length of *DY* and radius *R*. 
+The following code  builds the cylindrical face of the figure, which is a quarter of cylinder along  the *Y* axis with the origin at *X,Y,Z* the length of *DY* and radius *R*.
 
 ~~~~{.cpp}
 
@@ -1548,7 +1588,7 @@ BRepPrimAPI_MakeCylinder(axes,R,DY,PI/2.);
   * Two radii and height, to  build a full cone. One of the radii can be null to make a sharp cone.
   * Radii, height and angle to  build a truncated cone.
 
-The following code  builds the solid cone of the figure, which is located in the default system  with radii *R1* and *R2* and height *H*. 
+The following code  builds the solid cone of the figure, which is located in the default system  with radii *R1* and *R2* and height *H*.
 
 ~~~~{.cpp}
 Standard_Real R1 = 30, R2 = 10, H = 15; 
@@ -1565,7 +1605,7 @@ TopoDS_Solid S = BRepPrimAPI_MakeCone(R1,R2,H);
   * From a radius and two angles -- builds a wraparound spherical segment between two latitudes. The angles *a1* and *a2* must follow the relation: <i>PI/2 <= a1 < a2 <= PI/2 </i>. 
   * From a radius and three angles -- a combination of two previous methods builds a portion of spherical segment. 
 
-The following code  builds four spheres from a radius and three angles. 
+The following code  builds four spheres from a radius and three angles.
 
 ~~~~{.cpp}
 Standard_Real R = 30, ang = 
@@ -1591,7 +1631,7 @@ Note that we could  equally well choose to create Shells instead of Solids.
 
 <img src="images/modeling_algos_image032.png" alt="Examples of Tori" width="420">
 
-The following code  builds four toroidal shells from two radii and three angles. 
+The following code  builds four toroidal shells from two radii and three angles.
 
 ~~~~{.cpp}
 Standard_Real R1 = 30, R2 = 10, ang = PI, a1 = 0, 
@@ -1642,7 +1682,7 @@ It is forbidden to sweep  Solids and Composite Solids. A Compound generates a Co
 * A vector allows creating a finite  prism;
 * A direction allows creating an infinite or semi-infinite prism. The semi-infinite or infinite  prism is toggled by a Boolean argument. All constructors have a boolean argument to copy the original  shape or share it (by default). 
 
-The following code creates a finite, an infinite and a semi-infinite solid using a face, a  direction and a length. 
+The following code creates a finite, an infinite and a semi-infinite solid using a face, a  direction and a length.
 
 ~~~~{.cpp}
 TopoDS_Face F = ..; // The swept face 
@@ -1714,7 +1754,7 @@ Boolean Operations have the following types of the arguments and produce the fol
 
 #### Fuse
 
-*BRepAlgoAPI_Fuse* performs the Fuse operation. 
+*BRepAlgoAPI_Fuse* performs the Fuse operation.
 
 ~~~~{.cpp}
 TopoDS_Shape A = ..., B = ...; 
@@ -1723,7 +1763,7 @@ TopoDS_Shape S = BRepAlgoAPI_Fuse(A,B);
 
 #### Common
 
-*BRepAlgoAPI_Common*  performs the Common operation. 
+*BRepAlgoAPI_Common*  performs the Common operation.
 
 ~~~~{.cpp}
 TopoDS_Shape A = ..., B = ...; 
@@ -1731,7 +1771,7 @@ TopoDS_Shape S = BRepAlgoAPI_Common(A,B);
 ~~~~
 
 #### Cut
-*BRepAlgoAPI_Cut* performs the Cut operation. 
+*BRepAlgoAPI_Cut* performs the Cut operation.
 
 ~~~~{.cpp}
 TopoDS_Shape A = ..., B = ...; 
@@ -1777,6 +1817,7 @@ This feature might be useful if you need for instance to restore the shape from 
 
 To make the faces from edges it is, firstly, necessary to create planar wires from the given edges and than create planar faces from each wire.
 The static methods *BOPAlgo_Tools::EdgesToWires* and *BOPAlgo_Tools::WiresToFaces* can be used for that:
+
 ~~~~{.cpp}
 TopoDS_Shape anEdges = ...; /* The input edges */
 Standard_Real anAngTol = 1.e-8; /* The angular tolerance for distinguishing the planes in which the wires are located */
@@ -1876,14 +1917,14 @@ The classes provided by the API have the following features:
   * The class retains different tools used to build objects as fields;
   * The class provides a casting method to obtain the result automatically with a function-like call.   
   
-Let us use the class *BRepBuilderAPI_MakeEdge* to create a linear edge from two  points. 
+Let us use the class *BRepBuilderAPI_MakeEdge* to create a linear edge from two  points.
 
 ~~~~{.cpp}
 gp_Pnt P1(10,0,0), P2(20,0,0); 
 TopoDS_Edge E = BRepBuilderAPI_MakeEdge(P1,P2);
 ~~~~
 
-This is the simplest way to create edge E from two  points P1, P2, but the developer can test for errors when he is not as  confident of the data as in the previous example. 
+This is the simplest way to create edge E from two  points P1, P2, but the developer can test for errors when he is not as  confident of the data as in the previous example.
 
 ~~~~{.cpp}
 #include <gp_Pnt.hxx> 
@@ -1907,7 +1948,7 @@ TopoDS_Edge E = ME;
 
 In this example an  intermediary object ME has been introduced. This can be tested for the  completion of the function before accessing the result. More information on **error  handling** in the topology programming interface can be found in the next section. 
 
-*BRepBuilderAPI_MakeEdge*  provides valuable information. For example, when creating an edge from two  points, two vertices have to be created from the points. Sometimes you may be  interested in getting these vertices quickly without exploring the new edge.  Such information can be provided when using a class. The following example  shows a function creating an edge and two vertices from two points. 
+*BRepBuilderAPI_MakeEdge*  provides valuable information. For example, when creating an edge from two  points, two vertices have to be created from the points. Sometimes you may be  interested in getting these vertices quickly without exploring the new edge.  Such information can be provided when using a class. The following example  shows a function creating an edge and two vertices from two points.
 
 ~~~~{.cpp}
 void MakeEdgeAndVertices(const gp_Pnt& P1, 
@@ -1928,7 +1969,7 @@ V2 = ME.Vertex2();
 
 The class *BRepBuilderAPI_MakeEdge*  provides two methods *Vertex1* and  *Vertex2*, which return two vertices used to create the edge. 
 
-How can *BRepBuilderAPI_MakeEdge* be both a function and a class? It can do this  because it uses the casting capabilities of C++. The *BRepBuilderAPI_MakeEdge* class has a method called Edge; in the previous  example the line <i>E = ME</i> could have been written. 
+How can *BRepBuilderAPI_MakeEdge* be both a function and a class? It can do this  because it uses the casting capabilities of C++. The *BRepBuilderAPI_MakeEdge* class has a method called Edge; in the previous  example the line <i>E = ME</i> could have been written.
 
 ~~~~{.cpp}
 E = ME.Edge(); 
@@ -1994,6 +2035,7 @@ For example, extrusion of the edge in some direction will create a face. This fa
 *BRepTools_History* is the general History tool intended for unification of the histories of different algorithms.
 
 *BRepTools_History* can be created from any algorithm supporting the standard history methods *(IsDeleted(), Modified()* and *Generated())*:
+
 ~~~~{.cpp}
 // The arguments of the operation
 TopoDS_Shape aS = ...;
@@ -2018,11 +2060,13 @@ Handle(BRepTools_History) aHist2 = ...; // History of second operation
 ~~~~
 
 It is possible to merge the second history into the first one:
+
 ~~~~{.cpp}
 aHist1->Merge(aHist2);
 ~~~~
 
 Or create the new history keeping the two histories unmodified:
+
 ~~~~{.cpp}
 Handle(BRepTools_History) aResHistory = new BRepTools_History;
 aResHistory->Merge(aHist1);
@@ -2065,8 +2109,7 @@ A fillet description contains an edge and a  radius. The edge must be shared by 
 
 In the following example  a filleted box with dimensions a,b,c and radius r is created. 
 
-### Constant  radius 
-
+### Constant  radius
 
 ~~~~{.cpp}
 #include <TopoDS_Shape.hxx> 
@@ -2098,7 +2141,6 @@ TopoDS_Shape FilletedBox(const Standard_Real a,
 <img src="images/modeling_algos_image039.png" alt="Fillet with constant radius" width="360">
 
 #### Changing radius
-
 
 ~~~~{.cpp}
 void CSampleTopologicalOperationsDoc::OnEvolvedblend1() 
@@ -2151,6 +2193,7 @@ A chamfer can be calculated with *AddChamfer* method. It can be  described by
 Fillets and chamfers are calculated when addition is  complete. 
 
 If face F2 is created by 2D fillet and chamfer builder from face F1, the builder can be rebuilt (the  builder recovers the status it had before deletion). To do so, use the  following Syntax:
+
 ~~~~{.cpp}
 BRepFilletAPI_MakeFillet2d builder; 
 builder.Init(F1,F2); 
@@ -2220,6 +2263,7 @@ The second algorithm is based on the fact that the offset computation for a sing
 The possible drawback of the simple algorithm is that it leads, in general case, to tolerance increasing. The tolerances have to grow in order to cover the gaps between the neighbor faces in the output. It should be noted that the actual tolerance growth depends on the offset distance and the quality of joints between the input faces. Anyway the good input shell (smooth connections between adjacent faces) will lead to good result.
 
 The snippets below show usage examples:
+
 ~~~~{.cpp}
     BRepOffsetAPI_MakeOffsetShape OffsetMaker1;
     // Computes offset shape using analytical continuation mechanism.
@@ -2282,7 +2326,7 @@ The class is created or  initialized from a shape, then faces to be modified are
   * Angle: value of the angle
   * Neutral plane: intersection  between the face and the neutral plane is invariant.
 
-The following code  places a draft angle on several faces of a shape; the same direction, angle and  neutral plane are used for each face: 
+The following code  places a draft angle on several faces of a shape; the same direction, angle and  neutral plane are used for each face:
 
 ~~~~{.cpp}
 TopoDS_Shape myShape = ... 
@@ -2328,7 +2372,7 @@ else {
 
 *BRepOffsetAPI_MakePipe* class allows creating a pipe from a Spine,  which is a Wire and a Profile which is a Shape. This implementation is limited  to spines with smooth transitions, sharp transitions are processed by  *BRepOffsetAPI_MakePipeShell*. To be more precise the continuity must be G1,  which means that the tangent must have the same direction, though not necessarily the same magnitude, at neighboring edges. 
 
-The angle between the spine and the profile is preserved throughout the pipe. 
+The angle between the spine and the profile is preserved throughout the pipe.
 
 ~~~~{.cpp}
 TopoDS_Wire Spine = ...; 
@@ -2366,7 +2410,7 @@ BRepOffsetAPI_MakeEvolved(Spine,Profile);
 <h4><a id="occt_modalg_3b_1">Transformation</a></h4>
 *BRepBuilderAPI_Transform* class can be used to apply a transformation to a shape (see class  *gp_Trsf*). The methods have a boolean argument to copy or share the  original shape, as long as the transformation allows (it is only possible for  direct isometric transformations). By default, the original shape is shared. 
 
-The following example  deals with the rotation of shapes. 
+The following example  deals with the rotation of shapes.
 
 ~~~~{.cpp}
 
@@ -2388,7 +2432,7 @@ TopoDS_Shape myNewShape2 = theTrsf.Shape()
 <h4><a id="occt_modalg_3b_2">Duplication</a></h4>
 
 Use the  *BRepBuilderAPI_Copy* class to duplicate a shape. A new shape is thus created. 
-In the following example, a  solid is copied: 
+In the following example, a  solid is copied:
 
 ~~~~{.cpp}
 TopoDS Solid MySolid; 
@@ -2410,7 +2454,7 @@ In the first situation,  an exception is also supposed to be raised because the 
 Making those validity  checks on the arguments can be tedious to program and frustrating as you have  probably correctly surmised that the method will perform the test twice. It  does not trust you. 
 As the test involves a  great deal of computation, performing it twice is also time-consuming. 
 
-Consequently, you might be tempted to adopt the highly inadvisable style of programming  illustrated in the following example: 
+Consequently, you might be tempted to adopt the highly inadvisable style of programming  illustrated in the following example:
 
 ~~~~{.cpp}
 #include <Standard_ErrorHandler.hxx> 
@@ -2425,7 +2469,7 @@ catch {
 
 To help the user, the  Topology API classes only raise the exception *StdFail_NotDone*. Any other  exception means that something happened which was unforeseen in the design of  this API. 
 
-The *NotDone* exception  is only raised when the user tries to access the result of the computation and  the original data is corrupted. At the construction of the class instance, if  the algorithm cannot be completed, the internal flag *NotDone* is set. This flag  can be tested and in some situations a more complete description of the error  can be queried. If the user ignores the *NotDone* status and tries to access the  result, an exception is raised. 
+The *NotDone* exception  is only raised when the user tries to access the result of the computation and  the original data is corrupted. At the construction of the class instance, if  the algorithm cannot be completed, the internal flag *NotDone* is set. This flag  can be tested and in some situations a more complete description of the error  can be queried. If the user ignores the *NotDone* status and tries to access the  result, an exception is raised.
 
 ~~~~{.cpp}
 BRepBuilderAPI_MakeEdge ME(P1,P2); 
@@ -2483,7 +2527,7 @@ Each stage of the algorithm or the whole algorithm can be adjusted with the foll
 
 #### Example
 
-To connect a set of *n* contiguous but independent faces, do the following: 
+To connect a set of *n* contiguous but independent faces, do the following:
 
 ~~~~{.cpp}
     BRepBuilderAPI_Sewing Sew;
@@ -2612,7 +2656,7 @@ There are six Perform  methods:
 
 **Note** that *Add* method can be used before *Perform* methods to indicate that a face  generated by an edge slides onto a face of the base shape.
 
-In the following  sequence, a protrusion is performed, i.e. a face of the shape is changed into a  prism. 
+In the following  sequence, a protrusion is performed, i.e. a face of the shape is changed into a  prism.
 
 ~~~~{.cpp}
 TopoDS_Shape Sbase = ...;  // an initial shape 
@@ -2656,7 +2700,7 @@ The shape defining  construction of the draft prism feature can be either the su
 In case of the  supporting edge, this contour can be attached to a face of the basis shape by  binding. When the contour is bound to this face, the information that the  contour will slide on the face becomes available to the relevant class methods. 
 In case of the  concerned area of a face, it is possible to cut it out and move it to a  different height, which will define the limiting face of a protrusion or depression direction . 
 
-The *Perform* methods are the same as for *MakePrism*. 
+The *Perform* methods are the same as for *MakePrism*.
 
 ~~~~{.cpp}
 TopoDS_Shape S = BRepPrimAPI_MakeBox(400.,250.,300.); 
@@ -2709,7 +2753,7 @@ There are four Perform  methods:
 **Note** that *Add* method can be used before *Perform* methods to indicate that a face  generated by an edge slides onto a face of the base shape.
 
 
-In the following sequence, a face is revolved and  the revolution is limited by a face of the base shape. 
+In the following sequence, a face is revolved and  the revolution is limited by a face of the base shape.
 
 ~~~~{.cpp}
 TopoDS_Shape Sbase = ...;  // an initial shape 
@@ -2821,7 +2865,7 @@ A class object is  created or initialized from
   
 **Linear Form**
   
-Linear form is implemented in *MakeLinearForm* class, which creates a rib or a groove  along a planar surface. There is one *Perform()* method, which performs a  prism from the wire along the *direction1* and *direction2* interacting with base shape *Sbase*. The height of the prism is *Magnitude(Direction1)+Magnitude(direction2)*.  
+Linear form is implemented in *MakeLinearForm* class, which creates a rib or a groove  along a planar surface. There is one *Perform()* method, which performs a  prism from the wire along the *direction1* and *direction2* interacting with base shape *Sbase*. The height of the prism is *Magnitude(Direction1)+Magnitude(direction2)*.
 
 ~~~~{.cpp}
 BRepBuilderAPI_MakeWire mkw; 
@@ -2907,7 +2951,7 @@ Three Add methods are  available:
 * *Add(Edge, Face)* -- adds  a new edge on a face of the basic shape. 
 * *Add(EdgeNew, EdgeOld)* -- adds  a new edge on an existing one (the old edge must contain the new edge). 
 
-**Note** The added wires and edges must  define closed wires on faces or wires located between two  existing edges. Existing edges must not be intersected. 
+**Note** The added wires and edges must  define closed wires on faces or wires located between two  existing edges. Existing edges must not be intersected.
 
 ~~~~{.cpp}
 TopoDS_Shape Sbase = ...; // basic shape 
@@ -2983,6 +3027,7 @@ Although, removal of only two faces, keeping one of the transverse faces, will f
 <h4><a id="occt_modalg_defeaturing_usage">Usage</a></h4>
 
 Here is the example of usage of the *BRepAlgoAPI_Defeaturing* algorithm on the C++ level:
+
 ~~~~{.cpp}
 TopoDS_Shape aSolid = ...;               // Input shape to remove the features from
 TopTools_ListOfShape aFeatures = ...;    // Features to remove from the shape
@@ -3012,6 +3057,7 @@ const TopoDS_Shape& aResult = aDF.Shape(); // Result shape
 ~~~~
 
 Use the API history methods to track the history of a shape:
+
 ~~~~{.cpp}
 // Obtain modification of the shape
 const TopTools_ListOfShape& BRepAlgoAPI_Defeaturing::Modified(const TopoDS_Shape& theS);
@@ -3088,6 +3134,7 @@ Such approach will allow repeating the shape, i.e. translating the copy of a sha
 
 For better understanding of what periodicity means lets create a simple prism and make it periodic.
 The following draw script creates the L-shape prism with extensions 10x5x10:
+
 ~~~~{.cpp}
 polyline p 0 0 0 0 0 10 5 0 10 5 0 5 10 0 5 10 0 0 0 0 0
 mkplane f p
@@ -3161,6 +3208,7 @@ For more information on the error/warning reporting system please see the chapte
 
 The algorithm is implemented in the class *BOPAlgo_MakePeriodic*.
 Here is the example of its usage on the API level:
+
 ~~~~{.cpp}
 TopoDS_Shape aShape = ...;                 // The shape to make periodic
 Standard_Boolean bMakeXPeriodic = ...;     // Flag for making or not the shape periodic in X direction
@@ -3204,6 +3252,7 @@ Please note, that the class is based on the options class *BOPAlgo_Options*, whi
 The other options of the base class are not supported here and will have no effect.
 
 All the history information obtained during the operation is stored into *BRepTools_History* object and available through *History()* method:
+
 ~~~~{.cpp}
 // Get the history object
 const Handle(BRepTools_History)& BOPAlgo_MakePeriodic::History();
@@ -3225,6 +3274,7 @@ To have possibility to access the error/warning shapes of the operation use the 
 
 Imagine that you need to make the drills in the plate on the same distance from each other. To model this process it is necessary to make a lot of cylinders (simulating the drills) and cut these cylinders from the plate.
 With the periodicity tool, the process looks very simple:
+
 ~~~~{.cpp}
 # create plate 100 x 100
 box plate -50 -50 0 100 100 1
@@ -3350,7 +3400,6 @@ aHLRToShape.IsoLineHCompound();
 
 ### HLRBRep_PolyAlgo
 
-
 ~~~~{.cpp}
 
 // Build The algorithm object 
@@ -3437,6 +3486,7 @@ After making the shape periodic the material associations are updated to corresp
 
 The algorithm supports history of shapes modifications during the operation. Additionally to standard history method provided by *BRepTools_History* and used here as a history tool, the algorithm also provides the method to track the back connection - from resulting shapes to the input ones.
 The method is called *GetOrigins()*:
+
 ~~~~{.cpp}
 // Returns the list of original shapes from which the current shape has been created.
 const TopTools_ListOfShape& BOPAlgo_MakeConnected::GetOrigins(const TopoDS_Shape& theS);
@@ -3460,6 +3510,7 @@ For more information on the error/warning reporting system please see the chapte
 <h3><a id="occt_modalg_makeconnected_usage">Usage</a></h3>
 
 Here is the example of usage of the *BOPAlgo_MakePeriodic* algorithm on the API level:
+
 ~~~~{.cpp}
 TopTools_ListOfShape anArguments = ...;  // Shapes to make connected
 Standard_Boolean bRunParallel = ...;     // Parallel processing mode
@@ -3518,6 +3569,7 @@ Please note, that the class is based on the options class *BOPAlgo_Options*, whi
 The other options of the base class are not supported here and will have no effect.
 
 All the history information obtained during the operation is stored into *BRepTools_History* object and available through *History()* method:
+
 ~~~~{.cpp}
 // Get the history object
 const Handle(BRepTools_History)& BOPAlgo_MakeConnected::History();

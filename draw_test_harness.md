@@ -10969,7 +10969,8 @@ The following chapters explain how to extend Test Harness with custom commands a
 
 Custom command implementation has not undergone any changes since the introduction of the plug-in mechanism. The syntax of every command should still be like in the following example. 
 
-**Example:** 
+**Example:**
+
 ~~~~{.cpp}
 static Standard_Integer myadvcurve(Draw_Interpretor& di, Standard_Integer n, char** a) 
 { 
@@ -10984,7 +10985,8 @@ For examples of existing commands refer to Open CASCADE Technology (e.g. Geomlit
 
 To become available in the Test Harness the custom command must be registered in it. This should be done as follows. 
 
-**Example:** 
+**Example:**
+
 ~~~~{.cpp}
 void MyPack::CurveCommands(Draw_Interpretor& theCommands) 
 { 
@@ -11005,7 +11007,8 @@ This exported function *PLUGINFACTORY()* must be implemented only once per libra
 
 For convenience the *DPLUGIN* macro (defined in the *Draw_PluginMacro.hxx* file) has been provided. It implements the *PLUGINFACTORY()* function as a call to the *Package::Factory()* method and accepts *Package* as an argument. Respectively, this *Package::Factory()* method must be implemented in the library and activate all implemented commands. 
 
-**Example:** 
+**Example:**
+
 ~~~~{.cpp}
 #include <Draw_PluginMacro.hxx>
 

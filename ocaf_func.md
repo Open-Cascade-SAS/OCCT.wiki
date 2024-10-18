@@ -157,7 +157,7 @@ drivers for a function  driver table with the help of *TFunction_DriverTable* cl
 
 ### Example 1: iteration and execution of functions. 
 
-  This is an example of the code for iteration and execution of functions.  
+  This is an example of the code for iteration and execution of functions.
 
 ~~~~{.cpp}
 
@@ -204,7 +204,7 @@ drivers for a function  driver table with the help of *TFunction_DriverTable* cl
 ### Example 2: Cylinder function driver
 
   This is an example of the code for a cylinder function driver. To make the things clearer, the methods 
-<i>\::Arguments()</i>  and <i>\::Results()</i>  from the base class are also mentioned.   
+<i>\::Arguments()</i>  and <i>\::Results()</i>  from the base class are also mentioned.
 
 ~~~~{.cpp}
 

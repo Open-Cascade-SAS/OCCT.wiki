@@ -299,12 +299,14 @@ It provides a reference counter field, inherited by all its descendant classes, 
 Objects of classes derived (directly or indirectly) from *Transient*, are normally allocated in dynamic memory using operator **new**, and manipulated by handle.
 Handle is defined as template class *opencascade::handle<>*.
 Open CASCADE Technology provides preprocessor macro *Handle()* that is historically used throughout OCCT code to name a handle:
+
 ~~~~{.cpp}
 Handle(Geom_Line) aLine; // "Handle(Geom_Line)" is expanded to "opencascade::handle<Geom_Line>"
 ~~~~
 
 In addition, for most OCCT classes additional *typedef* is defined for a handle, as the name of a class prefixed by *Handle_*.
 For instance, the above example can be also coded as:
+
 ~~~~{.cpp}
 Handle_Geom_Line aLine; // "Handle_Geom_Line" is typedef to "opencascade::handle<Geom_Line>"
 ~~~~
@@ -315,6 +317,7 @@ A handle is characterized by the object it references.
 
 Before performing any operation on a transient object, you must declare the handle.
 For example, if Point and Line are two transient classes from the Geom package, you would write:
+
 ~~~~{.cpp}
 Handle(Geom_Point) p1, p2;
 ~~~~
@@ -335,6 +338,7 @@ To enable this feature, a class declaration should include the declaration of OC
 Header *Standard_Type.hxx* provides two variants of preprocessor macros facilitating this:
 
 * Inline variant, which declares and defines RTTI methods by a single line of code:
+
 ~~~~{.cpp}
 #include <Geom_Surface.hxx>
 class Appli_ExtSurface : public Geom_Surface
@@ -348,6 +352,7 @@ public:
 * Out-of line variant, which uses one macro in the declaration (normally in the header file), and another in the implementation (in C++ source):
 
   In *Appli_ExtSurface.hxx* file:
+
 ~~~~{.cpp}
 #include <Geom_Surface.hxx>
 class Appli_ExtSurface : public Geom_Surface
@@ -359,6 +364,7 @@ public:
 ~~~~
 
    In *Appli_ExtSurface.cxx* file:
+
 ~~~~{.cpp}
 #include <Appli_ExtSurface.hxx>
 IMPLEMENT_STANDARD_RTTIEXT(Appli_ExtSurface,Geom_Surface)
@@ -372,6 +378,7 @@ Note that while inline version is easier to use, for widely used classes this me
 To get the type descriptor for a given class type, use macro *STANDARD_TYPE()* with the name of the class as argument.
 
 Example of usage:
+
 ~~~~{.cpp}
 if (aCurve->IsKind(STANDARD_TYPE(Geom_Line))) // equivalent to "if (dynamic_cast<Geom_Line>(aCurve.get()) != 0)"
 {
@@ -698,11 +705,13 @@ The following paragraphs describe recommended approaches for using exceptions wh
 #### "C++ like" Syntax
 
 The following example:
+
 ~~~~{.cpp}
 throw Standard_DomainError ("Cannot cope with this condition");
 ~~~~
 raises an exception of *Standard_DomainError* type with the associated message "Cannot cope with this condition", the message being optional.
 This exception may be caught by a handler of a *Standard_DomainError* type as follows:
+
 ~~~~{.cpp}
 try
 {
@@ -749,6 +758,7 @@ In this case the above implementation of *Value* is not optimal since the test d
  
 It is a widely used practice to include that kind of protections in a debug build of the program and exclude in release (optimized) build.
 To support this practice, the macros <i>Raise_if()</i> are provided for every OCCT exception class:
+
 ~~~~{.cpp}
 <ErrorTypeName>_Raise_if(condition, "Error message");
 ~~~~
@@ -1046,6 +1056,7 @@ typedef NCollection_Sequence<gp_Pnt> MyPackage_SequenceOfPnt;
 ~~~~
 
 For the case, when sequence itself should be managed by handle, auxiliary macros *DEFINE_HSEQUENCE* can be used:
+
 ~~~~{.cpp}
 #include <NCollection_Sequence.hxx>
 #include <NCollection_DefineHSequence.hxx>
@@ -1435,6 +1446,7 @@ while search with NCollection_UBTree provides logarithmic law access time.
 
 Packages *TShort*, *TColGeom*, *TColGeom2d*, *TColStd*, *TColgp* provide template instantiations (typedefs) of *NCollection* templates to standard OCCT types.
 Classes with *H* prefix in name are handle-based variants and inherit Standard_Transient.
+
 ~~~~{.cpp}
 typedef NCollection_Array1<gp_Vec>                  TColgp_Array1OfVec;
 typedef NCollection_Array1<TCollection_AsciiString> TColStd_Array1OfAsciiString;
@@ -1829,6 +1841,7 @@ This method is used to compare two angles.
 Its current value is *Epsilon(2 *  PI)* i.e. the smallest number *x* such that *2*PI + x* is different of *2\*PI*.
 
 It can be used to check confusion of two angles as follows:
+
 ~~~~{.cpp}
 bool areEqualAngles (double theAngle1, double theAngle2)
 {
@@ -1837,6 +1850,7 @@ bool areEqualAngles (double theAngle1, double theAngle2)
 ~~~~
 
 It is also possible to check parallelism of two vectors as follows:
+
 ~~~~{.cpp}
 bool areParallelVectors (const gp_Vec& theVec1, const gp_Vec& theVec2)
 {
@@ -1846,6 +1860,7 @@ bool areParallelVectors (const gp_Vec& theVec1, const gp_Vec& theVec2)
 
 Note that *Precision::Angular()* can be used on both dot and cross products because for small angles the *Sine* and the *Angle* are equivalent.
 So to test if two directions of type *gp_Dir* are perpendicular, it is legal to use the following code:
+
 ~~~~{.cpp}
 bool arePerpendicular (const gp_Dir& theDir1, const gp_Dir& theDir2)
 {
@@ -1859,6 +1874,7 @@ This method is used to test 3D distances.
 The current value is *1.e-7*, in other words, 1/10 micron if the unit used is the millimeter.
 
 It can be used to check confusion of two points as follows:
+
 ~~~~{.cpp}
 bool areEqualPoints (const gp_Pnt& thePnt1, const gp_Pnt& thePnt2)
 {
@@ -1867,6 +1883,7 @@ bool areEqualPoints (const gp_Pnt& thePnt1, const gp_Pnt& thePnt2)
 ~~~
 
 It is also possible to find a vector of null length:
+
 ~~~~{.cpp}
 bool isNullVector (const gp_Vec& theVec)
 {

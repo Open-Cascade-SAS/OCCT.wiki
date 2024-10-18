@@ -363,6 +363,7 @@ Quadric builder creates a triangulation taking the following parameters:
   (original geometry is defined within some reference coordinate system).
 
 Let's increase number of subdivisions from _10_ to _25_:
+
 ~~~~{.cpp}
 Handle(Graphic3d_ArrayOfTriangles) aTris =
   Prs3d_ToolCylinder::Create (aRadius, aRadius, aHeight, 25, 25, gp_Trsf());

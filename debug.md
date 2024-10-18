@@ -247,7 +247,7 @@ Visual Studio provides a way to customize display of variables of different type
 
 In Visual Studio 2005-2010 the rules for this display are defined in file *autoexp.dat* located in  subfolder *Common7\\Packages\\Debugger* of the Visual Studio installation folder (hint: the path to that folder is given in the corresponding environment variable, e.g. *VS100COMNTOOLS* for vc10). This file contains two sections: *AutoExpand* and *Visualizer*. The following rules can be added to these sections to provide more convenient display of some OCCT data types. 
 
-### \[AutoExpand\] section 
+### \[AutoExpand\] section
 
 ~~~~{.cpp}
 ; Open CASCADE classes

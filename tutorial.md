@@ -322,7 +322,6 @@ An explorer is usually applied in a loop by using its three main methods:
   * *Current()* to know which is the currently explored sub-shape (used only if the *More()* method returns true).
   * *Next()* to move onto the next sub-shape to explore.
 
-  
 ~~~~{.cpp}
     while(anEdgeExplorer.More()){
         TopoDS_Edge anEdge = TopoDS::Edge(anEdgeExplorer.Current());
@@ -559,7 +558,7 @@ To use 2D primitive geometry types of Open CASCADE Technology for defining a poi
   * To define a 2D point from its X and Y coordinates, use the *gp_Pnt2d* class.
   * To define a 2D direction (unit vector) from its X and Y coordinates, use the gp_Dir2d class. The coordinates will automatically be normalized.
   * To define a 2D right-handed coordinate system, use the *gp_Ax2d* class, which is computed from a point (origin of the coordinate system) and a direction - the X direction of the coordinate system. The Y direction will be automatically computed.
-  
+
 ~~~~{.cpp}
     gp_Pnt2d aPnt(2. * M_PI, myNeckHeight / 2.);
     gp_Dir2d aDir(2. * M_PI, myNeckHeight / 4.);

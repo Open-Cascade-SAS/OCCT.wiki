@@ -56,7 +56,8 @@ Administrative data, in the Global Section of the IGES  file (such as the file n
 
 <h3><a id="occt_iges_2_3">Description of the process</a></h3>
 <h4><a id="occt_iges_2_3_1">Loading the IGES file</a></h4>
-Before performing any  other operation, you have to load the file using the syntax below. 
+Before performing any  other operation, you have to load the file using the syntax below.
+
 ~~~~{.cpp}
 IGESControl_Reader reader; 
 IFSelect_ReturnStatus stat  = reader.ReadFile(“filename.igs”); 
@@ -64,15 +65,18 @@ IFSelect_ReturnStatus stat  = reader.ReadFile(“filename.igs”);
 The loading operation  only loads the IGES file into computer memory; it does not translate it. 
 
 <h4><a id="occt_iges_2_3_2">Checking the IGES file</a></h4>
-This step is not obligatory.  Check the loaded file with:  
+This step is not obligatory.  Check the loaded file with:
+
 ~~~~{.cpp}
 Standard_Boolean ok =  reader.Check(Standard_True); 
 ~~~~
-The variable “ok is  True” is returned if no fail message was found; “ok is False” is returned if  there was at least one fail message.  
+The variable “ok is  True” is returned if no fail message was found; “ok is False” is returned if  there was at least one fail message.
+
 ~~~~{.cpp}
 reader.PrintCheckLoad  (failsonly, mode); 
 ~~~~
-Error messages are  displayed if there are invalid or incomplete IGES entities, giving you  information on the cause of the error.  
+Error messages are  displayed if there are invalid or incomplete IGES entities, giving you  information on the cause of the error.
+
 ~~~~{.cpp}
 Standard_Boolean failsonly  = Standard_True or Standard_False; 
 ~~~~
@@ -94,11 +98,13 @@ manages the continuity of BSpline curves (IGES entities  106, 112 and 126) after
 * 1:    if an IGES BSpline, Spline or CopiousData  curve is C0 continuous, it is broken down into pieces of C1 continuous *Geom_BSplineCurve*.  
 * 2:    This option concerns IGES Spline curves only.  IGES Spline curves are broken down into pieces of C2 continuity. If C2 cannot  be ensured, the Spline curves will be broken down into pieces of C1 continuity.   
 
-Read this parameter  with:  
+Read this parameter  with:
+
 ~~~~{.cpp}
 Standard_Integer ic =  Interface_Static::IVal("read.iges.bspline.continuity"); 
 ~~~~
-Modify this value with:  
+Modify this value with:
+
 ~~~~{.cpp}
 if  (!Interface_Static::SetIVal ("read.iges.bspline.continuity",2))  
 .. error ..; 
@@ -113,11 +119,13 @@ reads the precision  value.
 * File  (0)       the precision value is read in the IGES file header (default).  
 * User  (1)     the precision value is that of the read.precision.val parameter.  
 
-Read this parameter  with:  
+Read this parameter  with:
+
 ~~~~{.cpp}
 Standard_Integer ic =  Interface_Static::IVal("read.precision.mode"); 
 ~~~~
-Modify this value with:  
+Modify this value with:
+
 ~~~~{.cpp}
 if  (!Interface_Static::SetIVal ("read.precision.mode",1))  
 .. error ..; 
@@ -129,11 +137,13 @@ User defined precision value. This parameter gives the precision for shape const
 
 This value is in the  measurement unit defined in the IGES file header.  
 
-Read this parameter  with:  
+Read this parameter  with:
+
 ~~~~{.cpp}
 Standard_Real rp =  Interface_Static::RVal("read.precision.val"); 
 ~~~~
-Modify this parameter  with:  
+Modify this parameter  with:
+
 ~~~~{.cpp}
 if  (!Interface_Static::SetRVal ("read.precision.val",0.001))  
 .. error ..; 
@@ -150,11 +160,13 @@ defines the mode of  applying the maximum allowed tolerance. Its possible values
 * *Preferred(0)*           maximum  tolerance is used as a limit but sometimes it can be exceeded (currently, only  for deviation of a 3D curve of an edge from its pcurves and from vertices of  such edge) to ensure shape validity; 
 * *Forced(1)*              maximum  tolerance is used as a rigid limit, i.e. it can not be exceeded and, if this  happens, tolerance is trimmed to suit the maximum-allowable value.  
 
-Read this parameter  with:  
+Read this parameter  with:
+
 ~~~~{.cpp}
 Standard_Integer mv =  Interface_Static::IVal("read.maxprecision.mode"); 
 ~~~~
-Modify this parameter  with:  
+Modify this parameter  with:
+
 ~~~~{.cpp}
 if  (!Interface_Static::SetIVal ("read.maxprecision.mode",1))  
 .. error ..; 
@@ -165,11 +177,13 @@ Default value is  *Preferred (0)*.
 defines the maximum  allowable tolerance (in internal units, which are specified in xstep.cascade.unit) of the shape.
 It should be not less than the basis  value of tolerance set in processor (either Resolution from the file or  *read.precision.val*).
 Actually, the maximum between *read.maxprecision.val* and  basis tolerance is used to define maximum allowed tolerance.  
-Read this parameter  with:  
+Read this parameter  with:
+
 ~~~~{.cpp}
 Standard_Real rp =  Interface_Static::RVal("read.maxprecision.val"); 
 ~~~~
-Modify this parameter with:  
+Modify this parameter with:
+
 ~~~~{.cpp}
 if  (!Interface_Static::SetRVal ("read.maxprecision.val",0.1))  
 .. error ..; 
@@ -181,11 +195,13 @@ defines the using of  *BRepLib\::SameParameter*. Its possible values are:
 * 0 (Off) -- *BRepLib\::SameParameter* is not called,  
 * 1 (On) -- *BRepLib\::SameParameter* is called.  
 *BRepLib\::SameParameter* is used through  *ShapeFix_Edge\::SameParameter*. It ensures that the resulting edge will have the  lowest tolerance taking pcurves either unmodified from the IGES file or  modified by *BRepLib\::SameParameter*.  
-Read this parameter  with:  
+Read this parameter  with:
+
 ~~~~{.cpp}
 Standard_Integer mv =  Interface_Static::IVal("read.stdsameparameter.mode"); 
 ~~~~
-Modify this parameter  with:  
+Modify this parameter  with:
+
 ~~~~{.cpp}
 if  (!Interface_Static::SetIVal ("read.stdsameparameter.mode",1))  
 .. error ..; 
@@ -222,11 +238,13 @@ In any other case, the  2D representation is preferred to the 3D.
 
 If either a 3D or a 2D  contour is absent in the file or cannot be translated, then it is re-computed  from another contour. If the translation of both 2D and 3D contours fails, the  whole curve (type 141 or 142) is not translated. If this curve is used for  trimming a face, the face will be translated without this trimming and will  have natural restrictions.  
 
-Read this parameter  with:  
+Read this parameter  with:
+
 ~~~~{.cpp}
 Standard_Integer ic =  Interface_Static::IVal("read.surfacecurve.mode"); 
 ~~~~
-Modify this value with:  
+Modify this value with:
+
 ~~~~{.cpp}
 if  (!Interface_Static::SetIVal ("read.surfacecurve.mode",3))  
 .. error ..; 
@@ -236,11 +254,13 @@ Default value is  Default (0).
 <h4>read.encoderegularity.angle</h4>
 This parameter is used within the *BRepLib::EncodeRegularity()*  function which is called for a shape read from an IGES or a STEP file at the  end of translation process. This function sets the regularity flag of an edge  in a shell when this edge is shared by two faces. This flag shows the  continuity, which these two faces are connected with at that edge.  
 
-Read this parameter  with:  
+Read this parameter  with:
+
 ~~~~{.cpp}
 Standard_Real era =   Interface_Static::RVal("read.encoderegularity.angle"); 
 ~~~~
-Modify this parameter with:  
+Modify this parameter with:
+
 ~~~~{.cpp}
 if  (!Interface_Static::SetRVal ("read.encoderegularity.angle",0.1))   
 .. error ..; 
@@ -250,11 +270,13 @@ Default value is 0.01.
 <h4>read.iges.bspline.approxd1.mode</h4>
 This parameter is obsolete (it is rarely used in real  practice). If set to True, it affects the translation of bspline curves of  degree 1 from IGES: these curves (which geometrically are polylines) are split  by duplicated points, and the translator attempts to convert each of the  obtained parts to a bspline of a higher continuity.  
 
-Read this parameter with:  
+Read this parameter with:
+
 ~~~~{.cpp}
 Standard_Real bam =   Interface_Static::CVal("read.iges.bspline.approxd1.mode"); 
 ~~~~
-Modify this parameter with:  
+Modify this parameter with:
+
 ~~~~{.cpp}
 if  (!Interface_Static::SetRVal ("read.encoderegularity.angle","On"))   
 .. error ..; 
@@ -281,38 +303,46 @@ Default value is MM.
 <h4><a id="occt_iges_2_3_4">Selecting entities</a></h4>
 
 A list of entities can  be formed by invoking the method *IGESControl_Reader::GiveList*.
+
 ~~~~{.cpp}
 Handle(TColStd_HSequenceOfTransient)  list = reader.GiveList(); 
 ~~~~
 Several predefined  operators can be used to select a list of entities of a specific type. 
 To make a selection, use the method *IGESControl_Reader::GiveList* with the selection type in  quotation marks as an argument. You can also make cumulative selections. For  example, you would use the following Syntax:
-1. Requesting the faces in the  file: 
+1. Requesting the faces in the  file:
+
 ~~~~{.cpp}
 faces =  Reader.GiveList("iges-faces"); 
 ~~~~
-2. Requesting the visible roots  in the file: 
+2. Requesting the visible roots  in the file:
+
 ~~~~{.cpp}
 visibles =  Reader.GiveList(iges-visible-roots); 
 ~~~~
 3.  Requesting the visible faces:
+
 ~~~~{.cpp}
 visfac =  Reader.GiveList(iges-visible-roots,faces); 
 ~~~~
-Using a signature, you  can define a selection dynamically, filtering the string by means of a  criterion. When you request a selection using the method GiveList, you can give  either a predefined selection or a selection by signature. You make your selection  by signature using the predefined signature followed by your criterion in  parentheses as shown in the example below. The syntaxes given are equivalent to  each other. 
+Using a signature, you  can define a selection dynamically, filtering the string by means of a  criterion. When you request a selection using the method GiveList, you can give  either a predefined selection or a selection by signature. You make your selection  by signature using the predefined signature followed by your criterion in  parentheses as shown in the example below. The syntaxes given are equivalent to  each other.
+
 ~~~~{.cpp}
 faces =  Reader.GiveList(“xst-type(SurfaceOfRevolution)”); 
 faces =  Reader.GiveList(“iges-type(120)”); 
 ~~~~
 You can also look for: 
   * values returned by your  signature which match your criterion exactly
+
 ~~~~{.cpp}
 faces =  Reader.GiveList(“xst-type(=SurfaceOfRevolution)”); 
 ~~~~
   * values returned by your  signature which do not contain your criterion
+
 ~~~~{.cpp}
 faces = Reader.GiveList(“xst-type(!SurfaceOfRevolution)”); 
 ~~~~
   * values returned by your  signature which do not exactly match your criterion.
+
 ~~~~{.cpp}
 faces =  Reader.GiveList(“xst-type(!=SurfaceOfRevolution)”); 
 ~~~~
@@ -340,21 +370,25 @@ faces =  Reader.GiveList(“xst-type(!=SurfaceOfRevolution)”);
   
 <h4><a id="occt_iges_2_3_5">Performing the  IGES file translation</a></h4>
 Perform translation  according to what you want to translate:  
-1.  Translate an entity identified  by its rank with:  
+1.  Translate an entity identified  by its rank with:
+
 ~~~~{.cpp}
 Standard_Boolean ok =  reader.Transfer (rank); 
 ~~~~
-2.  Translate an entity  identified by its handle with: 
+2.  Translate an entity  identified by its handle with:
+
 ~~~~{.cpp}
 Standard_Boolean ok =  reader.TransferEntity (ent); 
 ~~~~
-3. Translate a list of entities  in one operation with:  
+3. Translate a list of entities  in one operation with:
+
 ~~~~{.cpp}
 Standard_Integer nbtrans =  reader.TransferList (list); 
 reader.IsDone(); 
 ~~~~
 where *nbtrans* returns the number of items  in the list that produced a shape and    *reader.IsDone()* indicates  whether at least one entity was translated. 
-4. Translate a list of entities,  entity by entity: 
+4. Translate a list of entities,  entity by entity:
+
 ~~~~{.cpp}
 Standard_Integer i,nb =  list-Length();  
 for (i = 1; i  <= nb; i ++) {  
@@ -362,7 +396,8 @@ for (i = 1; i  <= nb; i ++) {
     Standard_Boolean OK = reader.TransferEntity (ent);  
 } 
 ~~~~
-5.  Translate the whole file (all  entities or only visible entities) with:  
+5.  Translate the whole file (all  entities or only visible entities) with:
+
 ~~~~{.cpp}
 Standard_Boolean  onlyvisible = Standard_True or Standard_False;  
 reader.TransferRoots(onlyvisible) 
@@ -370,30 +405,36 @@ reader.TransferRoots(onlyvisible)
 
 <h4><a id="occt_iges_2_3_6">Getting the  translation results</a></h4>
 Each successful  translation operation outputs one shape. A series of translations gives a  series of shapes.  
-Each time you invoke  *TransferEntity, Transfer* or *Transferlist*, their results are accumulated and  NbShapes increases. You can clear the results (Clear function) between two  translation operations, if you do not do this, the results from the next  translation will be added to the accumulation. *TransferRoots* operations  automatically clear all existing results before they start.  
+Each time you invoke  *TransferEntity, Transfer* or *Transferlist*, their results are accumulated and  NbShapes increases. You can clear the results (Clear function) between two  translation operations, if you do not do this, the results from the next  translation will be added to the accumulation. *TransferRoots* operations  automatically clear all existing results before they start.
+
 ~~~~{.cpp}
 Standard_Integer nbs =  reader.NbShapes(); 
 ~~~~
-returns the number of  shapes recorded in the result.  
+returns the number of  shapes recorded in the result.
+
 ~~~~{.cpp}
 TopoDS_Shape shape =  reader.Shape(num);, 
 ~~~~
-returns the result *num*, where *num* is an integer between 1 and *NbShapes*.  
+returns the result *num*, where *num* is an integer between 1 and *NbShapes*.
+
 ~~~~{.cpp}
 TopoDS_Shape shape =  reader.Shape(); 
 ~~~~
-returns the first result  in a translation operation.  
+returns the first result  in a translation operation.
+
 ~~~~{.cpp}
 TopoDS_Shape shape =  reader.OneShape(); 
 ~~~~
 returns all results in a  single shape which is:  
   * a null shape if there are no  results, 
   * in case of a single result, a  shape that is specific to that result, 
-  * a compound that lists the  results if there are several results. 
+  * a compound that lists the  results if there are several results.
+
 ~~~~{.cpp}
 reader.Clear(); 
 ~~~~
-erases the existing  results.  
+erases the existing  results.
+
 ~~~~{.cpp}
 reader.PrintTransferInfo  (failsonly, mode); 
 ~~~~
@@ -488,12 +529,14 @@ If a *TopoDS_Face* is output, its geometrical support is a  *Geom_Surface* and i
 
 <h3><a id="occt_iges_2_5">Messages</a></h3>
 Messages are displayed concerning the normal functioning of  the processor (transfer, loading, etc.).  
-You must declare an include file: 
+You must declare an include file:
+
 ~~~~{.cpp}
 #include \<Interface_DT.hxx\> 
 ~~~~
 
-You have the choice of the following options for messages: 
+You have the choice of the following options for messages:
+
 ~~~~{.cpp}
 IDT_SetLevel (level); 
 ~~~~
@@ -501,10 +544,12 @@ level modifies the level of messages:
   * 0: no messages
   * 1: raise and fail messages are displayed, as are messages  concerning file access,
   * 2: warnings are also displayed.
+
 ~~~~{.cpp}
 IDT_SetFile (“tracefile.log”); 
 ~~~~
-prints the messages in a file, 
+prints the messages in a file,
+
 ~~~~{.cpp}
 IDT_SetStandard(); 
 ~~~~
@@ -663,11 +708,13 @@ The following parameters are used for the OCCT-to-IGES  translation.
 * *write.iges.brep.mode:* allows choosing the  write mode:  
  * "Faces" (0): OCCT *TopoDS_Faces* will be translated into IGES 144 (Trimmed Surface) entities, no BRep entities  will be written to the IGES file,  
  * "BRep" (1): OCCT *TopoDS_Faces*  will be translated into IGES 510 (Face) entities, the IGES file will contain  BRep entities.  
-Read this parameter  with:  
+Read this parameter  with:
+
 ~~~~{.cpp}
 Standard_Integer byvalue =  Interface_Static::IVal("write.iges.brep.mode"); 
 ~~~~
-Modify this parameter  with:  
+Modify this parameter  with:
+
 ~~~~{.cpp}
 Interface_Static::SetIVal  ("write.iges.brep.mode", 1); 
 ~~~~
@@ -698,11 +745,13 @@ Default value is "Faces" (0).
  * Modify this parameter  with <i>if  (!Interface_Static\::SetIVal("write.precision.mode",1))  .. error .. </i>
 * *write.precision.val:* is the user precision value.  This parameter gives the resolution value for an IGES file when the  *write.precision.mode* parameter value is 1.  It is equal to 0.0001 by default, but can take any real positive (non null) value.  
 
-Read this parameter  with:  
+Read this parameter  with:
+
 ~~~~{.cpp}
 Standard_Real rp =  Interface_Static::RVal(;write.precision.val;); 
 ~~~~
-Modify this parameter  with:  
+Modify this parameter  with:
+
 ~~~~{.cpp}
 if  (!Interface_Static::SetRVal(;write.precision.val;,0.01))  
 .. error .. 
@@ -711,7 +760,8 @@ Default value is 0.0001.
 
 <h4>write.iges.resource.name</h4> and <h4>write.iges.sequence</h4> are the same as the corresponding read.iges.\* parameters. Note that the  default sequence for writing contains *DirectFaces* operator, which converts elementary surfaces based on left-hand axes (valid in CASCADE) to right-hand axes (which are valid only in IGES). 
 
-Default values : 
+Default values :
+
 ~~~~{.cpp}
 write.iges.resource.name - IGES,
 write.iges.sequence - ToIGES. 
@@ -719,11 +769,13 @@ write.iges.sequence - ToIGES.
 
 <h4><a id="occt_iges_3_3_3">Performing the Open  CASCADE Technology shape translation</a></h4>
 
-You can perform the  translation in one or several operations. Here is how you translate topological  and geometrical objects:  
+You can perform the  translation in one or several operations. Here is how you translate topological  and geometrical objects:
+
 ~~~~{.cpp}
 Standard_Boolean ok =  writer.AddShape (TopoDS_Shape); 
 ~~~~
-*ok* is True if translation was correctly performed and False if there was at least one entity that was not translated.  
+*ok* is True if translation was correctly performed and False if there was at least one entity that was not translated.
+
 ~~~~{.cpp}
 Standard_Boolean ok =  writer.AddGeom (geom); 
 ~~~~
@@ -731,11 +783,13 @@ where *geom* is *Handle(Geom_Curve)* or *Handle(Geom_Surface)*;
 *ok* is True if the  translation was correctly performed and False if there was at least one entity  whose geometry was not among the allowed types. 
 
 <h4><a id="occt_iges_3_3_4">Writing the IGES  file</a></h4>
-Write the IGES file  with:  
+Write the IGES file  with:
+
 ~~~~{.cpp}
 Standard_Boolean ok =  writer.Write ("filename.igs"); 
 ~~~~
-to give the file name.  
+to give the file name.
+
 ~~~~{.cpp}
 Standard_Boolean ok =  writer.Write (S); 
 ~~~~
@@ -1119,7 +1173,8 @@ Allows writing the prepared model to a file with name *filename.igs*.
 
 ### Load an IGES file
 
-Before performing any other operation, you must load an IGES  file with: 
+Before performing any other operation, you must load an IGES  file with:
+
 ~~~~{.cpp}
 IGESCAFControl_Reader reader(XSDRAW::Session(),  Standard_False); 
 IFSelect_ReturnStatus stat = reader.ReadFile(“filename.igs”); 
@@ -1135,12 +1190,14 @@ This step is not obligatory. See the description of [Checking the IGES file](#oc
 See the description of [Setting translation parameters](#occt_iges_2_3_3) above. 
 
 In  addition, the following parameters can be set for XDE translation of  attributes: 
-* For transferring colors: 
+* For transferring colors:
+
 ~~~~{.cpp}
 reader.SetColorMode(mode); 
 // mode can be Standard_True or Standard_False 
 ~~~~
-* For transferring names: 
+* For transferring names:
+
 ~~~~{.cpp}
 reader.SetNameMode(mode); 
 // mode can be Standard_True or Standard_False 
@@ -1148,7 +1205,8 @@ reader.SetNameMode(mode);
 
 ### Translate an IGES file to XDE
 
-The following function performs a translation of the whole  document: 
+The following function performs a translation of the whole  document:
+
 ~~~~{.cpp}
 Standard_Boolean ok = reader.Transfer(doc);  
 ~~~~
@@ -1157,7 +1215,8 @@ where *doc* is a variable which contains a handle to the output document and sho
 
 <h3><a id="occt_iges_5_2">Writing to IGES</a></h3>
 
-The translation from XDE to IGES can be initialized as follows: 
+The translation from XDE to IGES can be initialized as follows:
+
 ~~~~{.cpp}
 IGESCAFControl_Writer aWriter(XSDRAW::Session(),Standard_False); 
 ~~~~
@@ -1165,12 +1224,14 @@ IGESCAFControl_Writer aWriter(XSDRAW::Session(),Standard_False);
 ### Set parameters for translation from XDE to IGES
 
 The  following parameters can be set for translation of attributes to IGES: 
-* For transferring colors: 
+* For transferring colors:
+
 ~~~~{.cpp}
 aWriter.SetColorMode(mode); 
 // mode can be Standard_True or Standard_False 
 ~~~~
-* For transferring names: 
+* For transferring names:
+
 ~~~~{.cpp}
 aWriter.SetNameMode(mode); 
 // mode can be Standard_True or Standard_False 
@@ -1178,7 +1239,8 @@ aWriter.SetNameMode(mode);
 
 ### Translate an XDE  document to IGES
 
-You can perform the translation of a document by calling the  function: 
+You can perform the translation of a document by calling the  function:
+
 ~~~~{.cpp}
 IFSelect_ReturnStatus aRetSt = aWriter.Transfer(doc); 
 ~~~~
@@ -1186,11 +1248,13 @@ where "doc" is a variable which contains a handle to the input document for tran
  
 ### Write an IGES file
 
-Write an IGES file with: 
+Write an IGES file with:
+
 ~~~~{.cpp}
 IFSelect_ReturnStatus statw =  aWriter.WriteFile("filename.igs"); 
 ~~~~
-or 
+or
+
 ~~~~{.cpp}
 IFSelect_ReturnStatus statw = writer.WriteFile (S); 
 ~~~~
