@@ -13,7 +13,7 @@ It is also possible to add a new types of data taking the existing tools as prot
 
 Finally, the XDE provides reader and writer tools for reading and writing the data supported by XCAF to and from IGES and STEP files.
 
-<img src="images/images646_xde_11_400.png" alt="Shape imported using XDE" width="240">
+<img src="images/646_xde_11_400.png" alt="Shape imported using XDE" width="240">
 
 The XDE component requires [Shape Healing](shape_healing.md#occt_user_guides__shape_healing) toolkit for operation.
 
@@ -97,7 +97,7 @@ In our example, it can be seen that no errors were detected for either area, vol
 XDE supports reading and writing the names of shapes to and from IGES and STEP file formats.
 This functionality can be switched off if you do not need this type of data, thereby reducing the size of the document.
 
-<img src="images/images614_xde_04_400.png" alt="Instance Names" width="360">
+<img src="images/614_xde_04_400.png" alt="Instance Names" width="360">
 
 <h3><a id="occt_xde_1_6">Colors and Layers</a></h3>
 
@@ -663,7 +663,7 @@ XCAFDoc_Volume::Set (aLabel, aVolume);
 
 XDE can read and write colors and layers assigned to shapes or their subparts (down to level of faces and edges) to and from both IGES and STEP formats.
 
-<img src="images/images239_xde_12_400.png" alt="Motor Head" width="240">
+<img src="images/239_xde_12_400.png" alt="Motor Head" width="240">
 
 In an XDE document, colors are managed by the class `XCAFDoc_ColorTool`.
 It works basing on the same principles as ShapeTool works with Shapes.
