@@ -63,7 +63,7 @@ This module also provides a variety of general-purpose services, such as:
   * Progress indication and user break interfaces, giving a possibility even for low-level algorithms to communicate with the user in a universal and convenient way;
   * and many others...
 
-See the details in [Foundation Classes User's Guide](foundation_classes.md#occt_user_guides__foundation_classes)
+See the details in [Foundation Classes User's Guide](foundation_classes#occt_user_guides__foundation_classes)
 
 <h3><a id="intro_overview_moddata">Modeling Data</a></h3>
 
@@ -95,10 +95,10 @@ A shape, which is a basic topological entity, can be divided into components (su
 
 Complex shapes can be defined as assemblies (compounds) of simpler entities.
 
-See the details in [Modeling Data User's Guide](modeling_data.md#occt_user_guides__modeling_data)
+See the details in [Modeling Data User's Guide](modeling_data#occt_user_guides__modeling_data)
 
 3D geometric models can be stored in OCCT native BREP format.
-See [BREP Format Description White Paper](brep_format.md#specification__brep_format) for details on the format.
+See [BREP Format Description White Paper](brep_format#specification__brep_format) for details on the format.
 
 <h3><a id="intro_overview_modalgo">Modeling Algorithms</a></h3>
 
@@ -143,7 +143,7 @@ Top-level API provides the following functionality:
    * *Fuse* contains all points that are in *S1* or *S2*;
    * *Cut* contains all points in that are in *S1* and not in *S2*.
 
-See [Boolean Operations](boolean_operations.md#specification__boolean_operations) User's Guide for detailed documentation.
+See [Boolean Operations](boolean_operations#specification__boolean_operations) User's Guide for detailed documentation.
 
  * Algorithms for local modifications such as:
    * Hollowing;
@@ -155,7 +155,7 @@ See [Boolean Operations](boolean_operations.md#specification__boolean_operations
 
 <img src="images/0004.png" alt="">
  
-See the details in [Modeling Algorithms User's Guide](modeling_algos.md#occt_user_guides__modeling_algos).
+See the details in [Modeling Algorithms User's Guide](modeling_algos#occt_user_guides__modeling_algos).
 
 <h3><a id="intro_overview_mesh">Mesh</a></h3>
 
@@ -208,9 +208,9 @@ Here are a few examples of OCCT Visualization features:
 <img src="images/0002.png" alt="Real time visualization by ray tracing method">
 <img src="images/0012.png" alt="Simulation of a glass cover">
 
-For more details, see [Visualization User's Guide](visualization.md#occt_user_guides__visualization).
+For more details, see [Visualization User's Guide](visualization#occt_user_guides__visualization).
 
-The visualization of OCCT topological shapes by means of VTK library provided by VIS component is described in a separate [VTK Integration Services](vis.md#occt_user_guides__vis) User's Guide.
+The visualization of OCCT topological shapes by means of VTK library provided by VIS component is described in a separate [VTK Integration Services](vis#occt_user_guides__vis) User's Guide.
 
 <h3><a id="intro_overview_de">Data Exchange</a></h3>
 
@@ -224,14 +224,14 @@ This module handles various problems of interoperability between CAD systems, ca
 
 * **Standardized Data Exchange** interfaces allow querying and examining the input file, converting its contents to a CAD model and running validity checks on a fully translated shape.
   The following formats are currently supported:
-  * [STEP](step.md#occt_user_guides__step) (AP203: Mechanical Design, this covers General 3D CAD; AP214: Automotive Design; AP242).
-  * [IGES](iges.md#occt_iges_1) (up to 5.3).
+  * [STEP](step#occt_user_guides__step) (AP203: Mechanical Design, this covers General 3D CAD; AP214: Automotive Design; AP242).
+  * [IGES](iges#occt_iges_1) (up to 5.3).
   * **glTF** 2.0 reader and writer.
   * **OBJ** mesh file reader and writer.
   * **VRML** converter translates Open CASCADE shapes to VRML 1.0 files (Virtual Reality Modeling Language).
   * **STL** converter translates Open CASCADE shapes to STL files.
     STL (STtereoLithography) format is widely used for rapid prototyping (3D printing).
-* [Extended data exchange](xde.md#occt_user_guides__xde) (XDE) allows translating  additional attributes attached to geometric data (colors, layers, names, materials etc).
+* [Extended data exchange](xde#occt_user_guides__xde) (XDE) allows translating  additional attributes attached to geometric data (colors, layers, names, materials etc).
 * <a href="https://www.opencascade.com/content/advanced-data-exchange-components">Advanced Data Exchange Components</a>
   are available in addition to standard Data Exchange interfaces to support interoperability and data adaptation (also using [Shape Healing](#intro_overview_heal)) with CAD software using the following proprietary formats:
 	* <a href="https://www.opencascade.com/content/acis-sat-import-export">ACIS SAT</a>
@@ -274,7 +274,7 @@ Each sub-domain of Shape Healing has its own scope of functionality:
 | Customization | Modifies the shape representation to fit specific needs. | The shape is not modified, only the mathematical form of its internal representation is changed. |
 | Processing | Mechanism of shape modification via a user-editable resource file. | |
 
-For more details, refer to [Shape Healing User's guide](shape_healing.md#occt_user_guides__shape_healing).
+For more details, refer to [Shape Healing User's guide](shape_healing#occt_user_guides__shape_healing).
 
 <h3><a id="intro_overview_ocaf">Application Framework</a></h3>
 
@@ -297,7 +297,7 @@ A shape object becomes the value of *Shape* attribute, in the same way as an int
 
 OCAF organizes and embeds these attributes in a document. OCAF documents, in their turn, are managed by an OCAF application.
 
-For more details, see [OCAF User's Guide](ocaf.md#occt_user_guides__ocaf). 
+For more details, see [OCAF User's Guide](ocaf#occt_user_guides__ocaf). 
 
 <h3><a id="intro_overview_draw">Draw Test Harness</a></h3>
 
@@ -321,7 +321,7 @@ In addition, **Test Harness** provides commands to create and manipulate curves 
 
 You can add custom commands to test or demonstrate any new functionalities, which you develop.
 
-For more details, see [Draw Test Harness Manual](draw_test_harness.md#occt_user_guides__test_harness).
+For more details, see [Draw Test Harness Manual](draw_test_harness#occt_user_guides__test_harness).
 
 <h2><a id="intro_req">Requirements</a></h2>
 
@@ -394,7 +394,7 @@ OCCT can be downloaded from https://dev.opencascade.org/release
 
 In most cases you would want to rebuild OCCT from sources on your platform (OS, compiler) before
 using it in your project, to ensure binary compatibility and appropriate configuration of the library.
-See [Link](build_upgrade.md#build_upgrade) for instructions on building OCCT from sources on supported platforms.
+See [Link](build_upgrade#build_upgrade) for instructions on building OCCT from sources on supported platforms.
 
 The following subsections describe how OCCT can be installed from ready-to-use packages on different platforms.
 
@@ -510,7 +510,7 @@ Open CASCADE Technology and all materials, including this documentation, is
 Copyright (c) 1999-2020 by OPEN CASCADE S.A.S. All rights reserved.
 
 Open CASCADE Technology is free software; you can redistribute it and / or modify it under the terms of the 
-[GNU Lesser General Public License (LGPL) version 2.1](license.md#license_lgpl_21), with additional [exception](license.md#occt_lgpl_exception).
+[GNU Lesser General Public License (LGPL) version 2.1](license#license_lgpl_21), with additional [exception](license#occt_lgpl_exception).
 
 Note that LGPL imposes some obligations on the application linked with Open CASCADE Technology.
 If you wish to use OCCT in a proprietary application, please pay a special attention to address the requirements of LGPL section 6.
@@ -528,7 +528,7 @@ please <a href="https://dev.opencascade.org/webform/contact_us">contact Open CAS
 
 Note that Open CASCADE Technology is provided on an "AS IS" basis, WITHOUT 
 WARRANTY OF ANY KIND. The entire risk related to any use of the OCCT code and 
-materials is on you. See the [license](license.md#occt_public_license) text for formal 
+materials is on you. See the [license](license#occt_public_license) text for formal 
 disclaimer.
 
 <h2><a id="intro_acknowledge">Acknowledgments</a></h2>
