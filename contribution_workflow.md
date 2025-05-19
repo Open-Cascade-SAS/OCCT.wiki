@@ -1,5 +1,7 @@
 # Contribution Workflow <a id="occt_contribution__contribution_workflow" class="anchor"></a>
 
+> **DEPRECATION NOTICE:** This documentation is deprecated. Please visit the official documentation at https://dev.opencascade.org/doc/overview/html/ or download documentation from the release packages (https://github.com/Open-Cascade-SAS/OCCT/releases) or build it manually from the needed version. GitHub Actions triggered by PR also generates overview documentation (see "Build documentation" step in https://github.com/Open-Cascade-SAS/OCCT/actions/workflows/build-and-test-multiplatform.yml).
+
 <h2><a id="occt_contribution_intro">Introduction</a></h2>
 
 The purpose of this document is to describe standard workflow for processing contributions to certified version of OCCT. 
@@ -463,4 +465,6 @@ The category corresponds to the component of OCCT where the issue is found:
   | Suspended             | The issue is postponed (for Acknowledged status).                            |
   | Documentation updated | The documentation has been updated to resolve a misunderstanding causing the issue. |
   | Won’t fix             | It is decided to keep the existing behavior.                                     |
+
+
 

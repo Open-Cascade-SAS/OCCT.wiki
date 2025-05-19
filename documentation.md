@@ -1,5 +1,7 @@
 #  Documentation System <a id="occt_contribution__documentation" class="anchor"></a>
 
+> **DEPRECATION NOTICE:** This documentation is deprecated. Please visit the official documentation at https://dev.opencascade.org/doc/overview/html/ or download documentation from the release packages (https://github.com/Open-Cascade-SAS/OCCT/releases) or build it manually from the needed version. GitHub Actions triggered by PR also generates overview documentation (see "Build documentation" step in https://github.com/Open-Cascade-SAS/OCCT/actions/workflows/build-and-test-multiplatform.yml).
+
 <h2><a id="OCCT_DM_SECTION_1">Introduction</a></h2>
 
 OCCT documentation is provided in several forms:
@@ -509,3 +511,5 @@ that leads to the following result:
 $$
 \sqrt{3x-1}+(1+x)^2
 $$
+
+

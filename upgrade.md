@@ -1,5 +1,7 @@
 # Upgrade from older OCCT versions  <a id="occt__upgrade" class="anchor"></a>
 
+> **DEPRECATION NOTICE:** This documentation is deprecated. Please visit the official documentation at https://dev.opencascade.org/doc/overview/html/ or download documentation from the release packages (https://github.com/Open-Cascade-SAS/OCCT/releases) or build it manually from the needed version. GitHub Actions triggered by PR also generates overview documentation (see "Build documentation" step in https://github.com/Open-Cascade-SAS/OCCT/actions/workflows/build-and-test-multiplatform.yml).
+
 <h2><a id="upgrade_intro">Introduction</a></h2>
 
 This document provides technical details on changes made in particular versions of OCCT. It can help to upgrade user applications based on previous versions of OCCT to newer ones.
@@ -2446,3 +2448,5 @@ The most recommended manager is `JeMalloc`. To use it with a plugin system, like
 `BUILD_OPT_PROFILE` is a new variable to define optimization level. Available profiles:
 * `Default` - specializes only in quality-dependent parameters for the compiler.
 * `Production` - specializes in performance and quality-dependent parameters for the compiler and linker.
+
+

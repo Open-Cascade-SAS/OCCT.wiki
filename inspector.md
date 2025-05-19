@@ -1,5 +1,7 @@
 # Inspector  <a id="occt_user_guides__inspector" class="anchor"></a>
 
+> **DEPRECATION NOTICE:** This documentation is deprecated. Please visit the official documentation at https://dev.opencascade.org/doc/overview/html/ or download documentation from the release packages (https://github.com/Open-Cascade-SAS/OCCT/releases) or build it manually from the needed version. GitHub Actions triggered by PR also generates overview documentation (see "Build documentation" step in https://github.com/Open-Cascade-SAS/OCCT/actions/workflows/build-and-test-multiplatform.yml).
+
 <h2><a id="occt_inspector_1">Introduction</a></h2>
 
 This manual explains how to use the Inspector.
@@ -635,3 +637,5 @@ In MSVC studio, a separate folder contains Inspector projects.
   * DFBrowser,
   * ShapeView,
   * VInspector.
+
+

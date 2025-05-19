@@ -1,5 +1,7 @@
 # Guide to installing and using Git for OCCT development <a id="occt_contribution__git_guide" class="anchor"></a>
 
+> **DEPRECATION NOTICE:** This documentation is deprecated. Please visit the official documentation at https://dev.opencascade.org/doc/overview/html/ or download documentation from the release packages (https://github.com/Open-Cascade-SAS/OCCT/releases) or build it manually from the needed version. GitHub Actions triggered by PR also generates overview documentation (see "Build documentation" step in https://github.com/Open-Cascade-SAS/OCCT/actions/workflows/build-and-test-multiplatform.yml).
+
 <h2><a id="occt_gitguide_1">Overview</a></h2>
 
 <h3><a id="occt_gitguide_1_1">Purpose</a></h3>
@@ -512,5 +514,7 @@ To rebase your branch into a single commit, you need to do the following:
   * To review all changes made in the branch at once, or to compare two arbitrary revisions, select the corresponding commits in the log (e.g. the last commit in the branch and the branching point), ight-click for the context menu, and choose **Compare revisions**.
 
 <img src="images/OCCT_GitGuide_V2_image026.png" alt="" width="320">
+
+
 
 

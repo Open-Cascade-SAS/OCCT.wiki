@@ -1,4 +1,6 @@
-﻿# Draw: Demo Scripts <a id="samples__draw_scripts" class="anchor"></a>
+# Draw: Demo Scripts <a id="samples__draw_scripts" class="anchor"></a>
+
+> **DEPRECATION NOTICE:** This documentation is deprecated. Please visit the official documentation at https://dev.opencascade.org/doc/overview/html/ or download documentation from the release packages (https://github.com/Open-Cascade-SAS/OCCT/releases) or build it manually from the needed version. GitHub Actions triggered by PR also generates overview documentation (see "Build documentation" step in https://github.com/Open-Cascade-SAS/OCCT/actions/workflows/build-and-test-multiplatform.yml).
 
 All demo scripts are provided with OCCT sources and locate in <i>CASROOT/samples/tcl</i>. To play around them please 
 follow the steps below:
@@ -122,3 +124,4 @@ Type pload ALL
 
 1. Type *help* to see all available commands
 2. Type *help \<command_name\>* to find out the arguments for a given command
+

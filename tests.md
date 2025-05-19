@@ -1,5 +1,7 @@
 #  Automated Testing System  <a id="occt_contribution__tests" class="anchor"></a>
 
+> **DEPRECATION NOTICE:** This documentation is deprecated. Please visit the official documentation at https://dev.opencascade.org/doc/overview/html/ or download documentation from the release packages (https://github.com/Open-Cascade-SAS/OCCT/releases) or build it manually from the needed version. GitHub Actions triggered by PR also generates overview documentation (see "Build documentation" step in https://github.com/Open-Cascade-SAS/OCCT/actions/workflows/build-and-test-multiplatform.yml).
+
 <h2><a id="testmanual_intro">Introduction</a></h2>
 
 This document provides OCCT developers and contributors with an overview and practical guidelines for work with OCCT automatic testing system.
@@ -1489,4 +1491,6 @@ Use options <i>-tol_\* </i> for that.
 ~~~~{.php}
 checktrinfo result -defl 1 -tol_abs_defl 0.001
 ~~~~
+
+
 

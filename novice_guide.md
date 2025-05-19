@@ -1,5 +1,7 @@
 # Novice Guide <a id="samples__novice_guide" class="anchor"></a>
 
+> **DEPRECATION NOTICE:** This documentation is deprecated. Please visit the official documentation at https://dev.opencascade.org/doc/overview/html/ or download documentation from the release packages (https://github.com/Open-Cascade-SAS/OCCT/releases) or build it manually from the needed version. GitHub Actions triggered by PR also generates overview documentation (see "Build documentation" step in https://github.com/Open-Cascade-SAS/OCCT/actions/workflows/build-and-test-multiplatform.yml).
+
 <h2><a id="diffs">Modeling with OCCT: Key differences</a></h2>
 
 Open CASCADE Technology (OCCT) is an object-oriented C++ framework designed for rapid production of sophisticated CAD/CAM/CAE applications.
@@ -110,3 +112,5 @@ This may seem overwhelming at first, but if you have the clear understanding of 
 Aside from the Overview documentation itself, the [Reference manual](https://dev.opencascade.org/doc/refman/html/index.html) is present.
 Use it to check classes descriptions, dependencies and examples.
 Additionally, there is a [Forum](https://dev.opencascade.org/forums) where you can contact the OCCT community and developers.
+
+

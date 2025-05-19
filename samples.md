@@ -1,4 +1,5 @@
-﻿- [Tutorials and Demos](#samples__tutorials)
+> **DEPRECATION NOTICE:** This documentation is deprecated. Please visit the official documentation at https://dev.opencascade.org/doc/overview/html/ or download documentation from the release packages (https://github.com/Open-Cascade-SAS/OCCT/releases) or build it manually from the needed version. GitHub Actions triggered by PR also generates overview documentation (see "Build documentation" step in https://github.com/Open-Cascade-SAS/OCCT/actions/workflows/build-and-test-multiplatform.yml).
+- [Tutorials and Demos](#samples__tutorials)
   * [Novice Guide](novice_guide)
     <br>A document providing an introductory information to newcomers.
   * [Draw Scripts](draw_scripts)
@@ -57,3 +58,4 @@
 - [Java Android OCCT](samples_java_android_occt)
 - [iOS UIKit](occt_samples_ios_uikit)
 - [GLFW](occt_samples_glfw)
+

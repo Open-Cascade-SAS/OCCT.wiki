@@ -1,5 +1,7 @@
 # Visualization    <a id="occt_user_guides__visualization" class="anchor"></a>
 
+> **DEPRECATION NOTICE:** This documentation is deprecated. Please visit the official documentation at https://dev.opencascade.org/doc/overview/html/ or download documentation from the release packages (https://github.com/Open-Cascade-SAS/OCCT/releases) or build it manually from the needed version. GitHub Actions triggered by PR also generates overview documentation (see "Build documentation" step in https://github.com/Open-Cascade-SAS/OCCT/actions/workflows/build-and-test-multiplatform.yml).
+
 <h2><a id="occt_visu_1">Introduction</a></h2>
 
 Visualization in Open CASCADE Technology is based on the separation of:
@@ -2246,3 +2248,5 @@ It maintains a map "Attribute ID --> attribute value" and can be easily extended
 
 In all other respects, *MeshVS_Mesh* is very similar to any other class derived from *AIS_InteractiveObject*
 and it should be used accordingly (refer to the description of *AIS package* in the documentation).
+
+

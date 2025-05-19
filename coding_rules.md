@@ -1,5 +1,7 @@
 # Coding Rules <a id="occt_contribution__coding_rules" class="anchor"></a>
 
+> **DEPRECATION NOTICE:** This documentation is deprecated. Please visit the official documentation at https://dev.opencascade.org/doc/overview/html/ or download documentation from the release packages (https://github.com/Open-Cascade-SAS/OCCT/releases) or build it manually from the needed version. GitHub Actions triggered by PR also generates overview documentation (see "Build documentation" step in https://github.com/Open-Cascade-SAS/OCCT/actions/workflows/build-and-test-multiplatform.yml).
+
 <h2><a id="occt_coding_rules_1">Introduction</a></h2>
 
 The purpose of this document is to define a common programming style for Open CASCADE Technology.
@@ -1147,3 +1149,5 @@ void main()
                                   Position);
 }
 ~~~~
+
+

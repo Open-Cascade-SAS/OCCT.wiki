@@ -1,4 +1,6 @@
-﻿# OCAF: Usage Tutorial <a id="samples__ocaf" class="anchor"></a>
+# OCAF: Usage Tutorial <a id="samples__ocaf" class="anchor"></a>
+
+> **DEPRECATION NOTICE:** This documentation is deprecated. Please visit the official documentation at https://dev.opencascade.org/doc/overview/html/ or download documentation from the release packages (https://github.com/Open-Cascade-SAS/OCCT/releases) or build it manually from the needed version. GitHub Actions triggered by PR also generates overview documentation (see "Build documentation" step in https://github.com/Open-Cascade-SAS/OCCT/actions/workflows/build-and-test-multiplatform.yml).
 
 ## Getting Started
 
@@ -584,3 +586,5 @@ The following scenario is used:
 - creating a Fillet (using the selected edges) and pushing the result as a modification of Box1;
 - creating a Cut (Box1, Box2) as a modification of Box1 and push it in DF;
 - recovering the result from DF.
+
+

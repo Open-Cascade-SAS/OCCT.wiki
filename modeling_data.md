@@ -1,5 +1,7 @@
 # Modeling Data <a id="occt_user_guides__modeling_data" class="anchor"></a>
 
+> **DEPRECATION NOTICE:** This documentation is deprecated. Please visit the official documentation at https://dev.opencascade.org/doc/overview/html/ or download documentation from the release packages (https://github.com/Open-Cascade-SAS/OCCT/releases) or build it manually from the needed version. GitHub Actions triggered by PR also generates overview documentation (see "Build documentation" step in https://github.com/Open-Cascade-SAS/OCCT/actions/workflows/build-and-test-multiplatform.yml).
+
 <h2><a id="occt_modat_0">Introduction</a></h2>
 
 Modeling Data supplies data structures to represent 2D and 3D geometric models. 
@@ -1532,3 +1534,5 @@ The package *BRepBndLib* contains methods *BRepBndLib::Add(...), BRepBndLib::Add
    Nevertheless, (in general) the result returned by both algorithms is not always optimal (i.e. sometimes another OBB exists with a smaller surface area).
    Moreover, the first method does not allow computing OBBs of shapes with a complex geometry.
 2. Currently, the algorithm of OBB creation is implemented for objects in 3D space only.
+
+

@@ -1,5 +1,7 @@
 # Build OCCT <a id="build_upgrade__building_occt" class="anchor"></a>
 
+> **DEPRECATION NOTICE:** This documentation is deprecated. Please visit the official documentation at https://dev.opencascade.org/doc/overview/html/ or download documentation from the release packages (https://github.com/Open-Cascade-SAS/OCCT/releases) or build it manually from the needed version. GitHub Actions triggered by PR also generates overview documentation (see "Build documentation" step in https://github.com/Open-Cascade-SAS/OCCT/actions/workflows/build-and-test-multiplatform.yml).
+
 Before building OCCT, make sure to have all required third-party libraries installed.
 The list of required libraries depends on what OCCT modules will be used, and your preferences.
 The typical minimum is **FreeType** (necessary for Visualization) and **Tcl/Tk** (for DRAW).
@@ -405,3 +407,5 @@ To start *DRAWEXE*, which has been built with XCode on Mac OS X, perform the fol
 ~~~~
 
 Option *d* is used if OCCT has been built in **Debug** mode.
+
+

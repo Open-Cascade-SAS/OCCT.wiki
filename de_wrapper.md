@@ -1,5 +1,7 @@
 # Data Exchange Wrapper (DE_Wrapper)  <a id="occt_user_guides__de_wrapper" class="anchor"></a>
 
+> **DEPRECATION NOTICE:** This documentation is deprecated. Please visit the official documentation at https://dev.opencascade.org/doc/overview/html/ or download documentation from the release packages (https://github.com/Open-Cascade-SAS/OCCT/releases) or build it manually from the needed version. GitHub Actions triggered by PR also generates overview documentation (see "Build documentation" step in https://github.com/Open-Cascade-SAS/OCCT/actions/workflows/build-and-test-multiplatform.yml).
+
 <h2><a id="occt_de_wrapper_1">Introduction</a></h2>
 
 This guide explains how to use the **Data Exchange Wrapper** (DE Wrapper).
@@ -435,3 +437,5 @@ provider.STEP.OCC.read.precision.val :   0.0001
 "
 readfile S5 $filename -conf ${conf}
 ~~~~
+
+

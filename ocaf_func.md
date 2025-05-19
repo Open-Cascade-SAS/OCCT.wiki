@@ -1,4 +1,6 @@
-﻿# OCAF: Function Mechanism <a id="samples__ocaf_func" class="anchor"></a>
+# OCAF: Function Mechanism <a id="samples__ocaf_func" class="anchor"></a>
+
+> **DEPRECATION NOTICE:** This documentation is deprecated. Please visit the official documentation at https://dev.opencascade.org/doc/overview/html/ or download documentation from the release packages (https://github.com/Open-Cascade-SAS/OCCT/releases) or build it manually from the needed version. GitHub Actions triggered by PR also generates overview documentation (see "Build documentation" step in https://github.com/Open-Cascade-SAS/OCCT/actions/workflows/build-and-test-multiplatform.yml).
 
 Let us describe the usage of the "Function Mechanism" of Open CASCADE Application Framework on a simple example.  
 This example represents a "nail" composed by a cone and two cylinders of different radius and height:  
@@ -283,3 +285,5 @@ drivers for a function  driver table with the help of *TFunction_DriverTable* cl
       return 0;
     }
 ~~~~
+
+

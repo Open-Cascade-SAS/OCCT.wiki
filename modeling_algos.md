@@ -1,5 +1,7 @@
 # Modeling Algorithms  <a id="occt_user_guides__modeling_algos" class="anchor"></a>
 
+> **DEPRECATION NOTICE:** This documentation is deprecated. Please visit the official documentation at https://dev.opencascade.org/doc/overview/html/ or download documentation from the release packages (https://github.com/Open-Cascade-SAS/OCCT/releases) or build it manually from the needed version. GitHub Actions triggered by PR also generates overview documentation (see "Build documentation" step in https://github.com/Open-Cascade-SAS/OCCT/actions/workflows/build-and-test-multiplatform.yml).
+
 <h2><a id="occt_modalg_1">Introduction</a></h2>
 
 This manual explains how  to use the Modeling Algorithms. It provides basic documentation on modeling  algorithms.
@@ -3607,3 +3609,5 @@ For more details on the connexity commands please refer the [MakeConnected comma
 To track the history of a shape modification during MakeConnected operation the [standard history commands](draw_test_harness#occt_draw_hist) can be used.
 
 To have possibility to access the error/warning shapes of the operation use the *bdrawwarnshapes* command before running the algorithm (see command usage in the [Errors and warnings reporting system](boolean_operations#specification__boolean_ers) of Boolean operations user guide).
+
+

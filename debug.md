@@ -1,5 +1,7 @@
 # Debugging tools and hints <a id="occt__debug" class="anchor"></a>
 
+> **DEPRECATION NOTICE:** This documentation is deprecated. Please visit the official documentation at https://dev.opencascade.org/doc/overview/html/ or download documentation from the release packages (https://github.com/Open-Cascade-SAS/OCCT/releases) or build it manually from the needed version. GitHub Actions triggered by PR also generates overview documentation (see "Build documentation" step in https://github.com/Open-Cascade-SAS/OCCT/actions/workflows/build-and-test-multiplatform.yml).
+
 <h2><a id="occt_debug_intro">Introduction</a></h2>
 
 This manual describes facilities included in OCCT to support debugging, and provides some hints for more efficient debug.
@@ -413,3 +415,5 @@ Known problems (as of CLang 6.0) are:
 <h3><a id="occt_debug_sanitizers_windows">Windows</a></h3>
 
 Though CLang toolset is available in Visual Studio 2015 and newer, sanitizer do not seem to be available out of the box (last tested with VS 2019 16.2.3).
+
+

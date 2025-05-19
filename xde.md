@@ -1,5 +1,7 @@
 # Extended Data Exchange (XDE)  <a id="occt_user_guides__xde" class="anchor"></a>
 
+> **DEPRECATION NOTICE:** This documentation is deprecated. Please visit the official documentation at https://dev.opencascade.org/doc/overview/html/ or download documentation from the release packages (https://github.com/Open-Cascade-SAS/OCCT/releases) or build it manually from the needed version. GitHub Actions triggered by PR also generates overview documentation (see "Build documentation" step in https://github.com/Open-Cascade-SAS/OCCT/actions/workflows/build-and-test-multiplatform.yml).
+
 <h2><a id="occt_xde_1">Introduction</a></h2>
 
 This manual explains how to use the **eXtended Data Exchange** (XDE).
@@ -1381,3 +1383,5 @@ As a result, if an application works on Assemblies, on Colors or Layers, on Vali
 it can rely on all or a part of the XDE definitions, and include them in its own data structure.
 
 In addition, if an application has a data structure far from these notions, it can get data (such as Colors and Names on Shapes) according to its needs, but without having to consider the whole.
+
+
